@@ -61,6 +61,15 @@ window.AppBanner = (function () {
         container = document.getElementById('profile-banner') || document.getElementById('hero-section');
         canvas = document.getElementById('hero-three-canvas');
         if (!container || !canvas || typeof THREE === 'undefined') return;
+        // The profile chapter may be hidden right now (the index is the landing view):
+        // wait until the banner has a size before building the scene.
+        if (!container.offsetWidth || !container.offsetHeight) {
+            const ro = new ResizeObserver(() => {
+                if (container.offsetWidth && container.offsetHeight) { ro.disconnect(); setup(); }
+            });
+            ro.observe(container);
+            return;
+        }
 
         clock = new THREE.Clock();
         width = container.offsetWidth;
@@ -104,8 +113,8 @@ window.AppBanner = (function () {
         const g = c.getContext('2d');
         const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
         grad.addColorStop(0, 'rgba(255,255,255,1)');
-        grad.addColorStop(0.3, 'rgba(255,225,225,0.9)');
-        grad.addColorStop(0.7, 'rgba(239,68,68,0.15)');
+        grad.addColorStop(0.3, 'rgba(255,240,180,0.9)');
+        grad.addColorStop(0.7, 'rgba(255,194,14,0.15)');
         grad.addColorStop(1, 'rgba(0,0,0,0)');
         g.fillStyle = grad;
         g.fillRect(0, 0, 64, 64);
@@ -131,7 +140,7 @@ window.AppBanner = (function () {
         pointPos = new Float32Array(count * 3);
         const pointCol = new Float32Array(count * 3);
         nodes.forEach((n, i) => {
-            const c = n.big ? [1, 1, 1] : [1, 0.78, 0.78];
+            const c = n.big ? [1, 1, 1] : [1, 0.82, 0.2];
             pointCol.set(c, i * 3);
         });
         const pGeom = new THREE.BufferGeometry();
@@ -180,11 +189,11 @@ window.AppBanner = (function () {
                 if (d > LINK_DIST) continue;
                 const a = Math.pow(1 - d / LINK_DIST, 1.6) * 0.8;
                 linePos.set([ax, ay, az, pointPos[j * 3], pointPos[j * 3 + 1], pointPos[j * 3 + 2]], k * 6);
-                // warm white on the left -> soft red on the right, stronger when nodes are closer
+                // white on the left -> signal yellow on the right, stronger when nodes are closer
                 const mix = Math.min(1, Math.max(0, (ax / (halfW * 2)) + 0.5));
                 const lift = 0.55 + a * 0.45;
-                const tint = 0.92 - 0.45 * mix * lift;
-                const r = 1, g = tint, b = tint;
+                const t = mix * lift;
+                const r = 1, g = 0.95 - 0.2 * t, b = 0.88 - 0.82 * t;
                 lineCol.set([r, g, b, r, g, b], k * 6);
                 k++;
             }
@@ -200,7 +209,7 @@ window.AppBanner = (function () {
     }
 
     function onResize() {
-        if (!container || !renderer || !camera) return;
+        if (!container || !renderer || !camera || !container.offsetWidth || !container.offsetHeight) return;
         width = container.offsetWidth;
         height = container.offsetHeight;
         camera.aspect = width / height;

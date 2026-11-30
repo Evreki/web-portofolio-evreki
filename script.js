@@ -36,10 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.AppInteractions.init();
     }
 
-    // 5b. Radial sidebar (rotatable section dial)
-    if (window.AppRadialNav) {
-        window.AppRadialNav.init();
-    }
 
     // 6. Initialize Swiper.js Showcases (Projects & Certificates)
     if (window.AppProjects) {
@@ -59,6 +55,11 @@ document.addEventListener('DOMContentLoaded', () => {
         msgInput.addEventListener('input', () => {
             charCounter.textContent = msgInput.value.length;
         });
+    }
+
+    // 11. Index + chapter router (last: every section has been measured while visible)
+    if (window.AppMenu) {
+        window.AppMenu.init();
     }
 
     // 10. Barba.js Architectural Preparation Hook

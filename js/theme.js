@@ -49,9 +49,9 @@ window.AppTheme = (function () {
     }
 
     function init() {
-        const btn = document.getElementById('theme-toggle');
-        if (!btn || !meta) return;
-        btn.addEventListener('click', toggle);
+        const btns = document.querySelectorAll('.theme-toggle');
+        if (!btns.length || !meta) return;
+        btns.forEach(b => b.addEventListener('click', toggle));
 
         // keep other open tabs in sync
         window.addEventListener('storage', e => {

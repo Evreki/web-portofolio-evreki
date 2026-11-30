@@ -8,16 +8,16 @@
     <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}</script>
     <title>Evreki Wan Refanja | Software Engineer</title>
     <meta name="description" content="Evreki Wan Refanja, S.Kom: Software Engineer, Fullstack & Mobile Developer. Experience, projects, skills and certifications.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=5">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4F2">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D0B0B">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=7">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=7">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=7">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F3F1">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
@@ -48,16 +48,16 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <defs>
             <linearGradient id="logo-e-bg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#DC2626"/><stop offset="1" stop-color="#7F1D1D"/>
+                <stop offset="0" stop-color="#1C1C1C"/><stop offset="1" stop-color="#0A0A0A"/>
             </linearGradient>
             <linearGradient id="logo-e-gloss" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
             </linearGradient>
             <symbol id="logo-e" viewBox="0 0 64 64">
                 <rect width="64" height="64" rx="15" fill="url(#logo-e-bg)"/>
                 <rect width="64" height="64" rx="15" fill="url(#logo-e-gloss)"/>
-                <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
-                <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#FECACA"/>
+                <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#FFC20E" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+                <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#F4F4F2"/>
             </symbol>
         </defs>
     </svg>
@@ -79,8 +79,8 @@
                 <svg class="logo-mark logo-mark--draw" viewBox="0 0 64 64" aria-hidden="true">
                     <rect width="64" height="64" rx="15" fill="url(#logo-e-bg)"/>
                     <rect width="64" height="64" rx="15" fill="url(#logo-e-gloss)"/>
-                    <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
-                    <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#FECACA"/>
+                    <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#FFC20E" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+                    <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#F4F4F2"/>
                 </svg>
             </div>
             <div class="loader-progress-track">
@@ -109,39 +109,52 @@
                     <span class="theme-opt theme-opt--to-dark"><i data-lucide="moon"></i><span class="sr-only">Switch to dark theme</span></span>
                     <span class="theme-opt theme-opt--to-light"><i data-lucide="sun"></i><span class="sr-only">Switch to light theme</span></span>
                 </button>
-                <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="brutal-btn secondary nav-ghost">
-                    <i data-lucide="github"></i><span>GitHub</span>
+                <!-- Compact menu button: back to the index (the editorial menu page) -->
+                <a href="#index" class="menu-btn" id="menu-open">
+                    <span class="menu-btn-label">Index</span>
+                    <span class="menu-btn-icon" aria-hidden="true"><span></span><span></span></span>
                 </a>
-                <a href="#contact" class="brutal-btn nav-cta"><i data-lucide="send"></i><span>Let's Talk</span></a>
             </div>
         </div>
     </nav>
 
-    <!-- ===================== RADIAL SIDEBAR (rotatable section dial) ===================== -->
-    <nav class="radial-nav" id="radial-nav" aria-label="Section navigation" data-lenis-prevent>
-        <div class="radial-dial" id="radial-dial">
-            <div class="radial-ring radial-ring--ticks" aria-hidden="true"></div>
-            <div class="radial-ring radial-ring--inner" aria-hidden="true"></div>
-            <div class="radial-wheel" id="radial-wheel">
-                <button type="button" class="radial-item" data-target="#hero-section"        data-label="Profile"        style="--i:0"><span><i data-lucide="user-round"></i></span></button>
-                <button type="button" class="radial-item" data-target="#about"               data-label="About"          style="--i:1"><span><i data-lucide="notebook-text"></i></span></button>
-                <button type="button" class="radial-item" data-target="#experience"          data-label="Experience"     style="--i:2"><span><i data-lucide="briefcase"></i></span></button>
-                <button type="button" class="radial-item" data-target="#journey"             data-label="Education"      style="--i:3"><span><i data-lucide="graduation-cap"></i></span></button>
-                <button type="button" class="radial-item" data-target="#projects"            data-label="Projects"       style="--i:4"><span><i data-lucide="folder-kanban"></i></span></button>
-                <button type="button" class="radial-item" data-target="#skills"              data-label="Skills"         style="--i:5"><span><i data-lucide="cpu"></i></span></button>
-                <button type="button" class="radial-item" data-target="#certificates"        data-label="Certifications" style="--i:6"><span><i data-lucide="award"></i></span></button>
-                <button type="button" class="radial-item" data-target="#contact"             data-label="Contact"        style="--i:7"><span><i data-lucide="mail"></i></span></button>
-            </div>
-            <div class="radial-pointer" aria-hidden="true"></div>
+    <!-- ===================== INDEX (editorial menu, the landing view) ===================== -->
+    <section id="index" class="site-menu" data-view="index" aria-labelledby="site-menu-title">
+        <div class="site-menu-inner">
+            <header class="site-menu-head">
+                <h2 class="site-menu-brand" id="site-menu-title" tabindex="-1">Evreki<em>.</em></h2>
+                <span class="site-menu-role">Software Engineer · Portfolio</span>
+                <!-- Theme toggle on the index page (the top bar is hidden here) -->
+                <button type="button" class="menu-close theme-toggle">
+                    <span class="theme-opt theme-opt--to-dark"><i data-lucide="moon"></i><span>Dark</span></span>
+                    <span class="theme-opt theme-opt--to-light"><i data-lucide="sun"></i><span>Light</span></span>
+                </button>
+            </header>
+
+            <nav class="site-menu-nav" aria-label="Sections">
+                <ol>
+                    <li style="--i:0"><a href="#hero-section"><span class="sm-num">01</span><span class="sm-label"><span>Profile</span></span><span class="sm-note">Who I am</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
+                    <li style="--i:1"><a href="#about"><span class="sm-num">02</span><span class="sm-label"><span>About</span></span><span class="sm-note">Story &amp; photo</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
+                    <li style="--i:2"><a href="#experience"><span class="sm-num">03</span><span class="sm-label"><span>Experience</span></span><span class="sm-note">3 positions</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
+                    <li style="--i:3"><a href="#journey"><span class="sm-num">04</span><span class="sm-label"><span>Education</span></span><span class="sm-note">UNLA · MAN 2</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
+                    <li style="--i:4"><a href="#projects"><span class="sm-num">05</span><span class="sm-label"><span>Projects</span></span><span class="sm-note">Selected work</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
+                    <li style="--i:5"><a href="#skills"><span class="sm-num">06</span><span class="sm-label"><span>Skills</span></span><span class="sm-note">Tech stack</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
+                    <li style="--i:6"><a href="#certificates"><span class="sm-num">07</span><span class="sm-label"><span>Certificates</span></span><span class="sm-note">4 earned</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
+                    <li style="--i:7"><a href="#contact"><span class="sm-num">08</span><span class="sm-label"><span>Contact</span></span><span class="sm-note">Let's talk</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
+                </ol>
+            </nav>
+
+            <footer class="site-menu-foot">
+                <a href="mailto:evrekiwanrefanja@gmail.com" class="sm-mail">evrekiwanrefanja@gmail.com</a>
+                <div class="sm-social">
+                    <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/Evreki" target="_blank" rel="noopener">GitHub</a>
+                </div>
+                <span class="sm-clock">Bandung · <time id="menu-clock">--:--:--</time> WIB</span>
+            </footer>
         </div>
-        <button class="radial-label" id="radial-label" type="button" aria-live="polite">
-            <span class="radial-label-text">Profile</span>
-            <span class="radial-label-hint">Scroll or drag to rotate</span>
-        </button>
-        <button class="radial-hub" id="radial-hub" type="button" aria-expanded="true" aria-controls="radial-dial" title="Open / close navigation">
-            <i data-lucide="compass"></i>
-        </button>
-    </nav>
+    </section>
 
     <main class="page">
         <div class="page-grid">
@@ -150,7 +163,7 @@
             <div class="page-main">
 
                 <!-- PROFILE (HERO) -->
-                <section class="li-card profile-card hero" id="hero-section" aria-label="Profile">
+                <section class="li-card profile-card hero" id="hero-section" data-view="hero-section" aria-label="Profile">
                     <div class="profile-banner" id="profile-banner">
                         <canvas id="hero-three-canvas" aria-hidden="true"></canvas>
                     </div>
@@ -198,7 +211,7 @@
                 </section>
 
                 <!-- ANALYTICS (STATS) -->
-                <section class="li-card stats-strip" aria-label="Highlights">
+                <section class="li-card stats-strip" data-view="hero-section" aria-label="Highlights">
                     <div class="card-head">
                         <h2 class="card-title">Highlights</h2>
                         <span class="card-sub"><i data-lucide="eye"></i> Private to you · just kidding, it's public</span>
@@ -228,7 +241,7 @@
                 </section>
 
                 <!-- ABOUT -->
-                <section id="about" class="li-card section">
+                <section id="about" data-view="about" class="li-card section">
                     <h2 class="section-header">About</h2>
                     <div class="about-layout">
                     <div class="about-main">
@@ -265,7 +278,7 @@
                 </section>
 
                 <!-- EXPERIENCE -->
-                <section id="experience" class="li-card section experience-section">
+                <section id="experience" data-view="experience" class="li-card section experience-section">
                     <div class="card-head">
                         <h2 class="section-header">Experience</h2>
                         <span class="exp-panel-count"><span class="exp-count-num">3</span> positions</span>
@@ -356,7 +369,7 @@
                 </section>
 
                 <!-- EDUCATION -->
-                <section id="journey" class="li-card section">
+                <section id="journey" data-view="journey" class="li-card section">
                     <h2 class="section-header">Education</h2>
                     <div class="edu-list">
                         <article class="timeline-card edu-item">
@@ -381,7 +394,7 @@
                 </section>
 
                 <!-- PROJECTS (FEATURED) -->
-                <section id="projects" class="li-card section projects-section">
+                <section id="projects" data-view="projects" class="li-card section projects-section">
                     <div class="card-head">
                         <h2 class="section-header">Featured projects</h2>
                         <div class="swiper-head-nav">
@@ -478,7 +491,7 @@
                 </section>
 
                 <!-- SKILLS -->
-                <section id="skills" class="li-card section">
+                <section id="skills" data-view="skills" class="li-card section">
                     <h2 class="section-header">Skills</h2>
                     <div class="skills-grid">
 
@@ -577,7 +590,7 @@
                 </section>
 
                 <!-- CERTIFICATIONS -->
-                <section id="certificates" class="li-card section certs-section">
+                <section id="certificates" data-view="certificates" class="li-card section certs-section">
                     <div class="card-head">
                         <h2 class="section-header">Licenses &amp; certifications</h2>
                         <div class="swiper-head-nav">
@@ -620,7 +633,7 @@
                 </section>
 
                 <!-- CONTACT -->
-                <section id="contact" class="li-card section contact-section">
+                <section id="contact" data-view="contact" class="li-card section contact-section">
                     <h2 class="section-header">Get in touch</h2>
                     <div class="contact-grid">
                         <div class="contact-info-card">
@@ -635,6 +648,20 @@
                                 <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="contact-social-btn" aria-label="LinkedIn" title="LinkedIn"><i data-lucide="linkedin"></i></a>
                                 <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener" class="contact-social-btn" aria-label="Instagram" title="Instagram"><i data-lucide="instagram"></i></a>
                                 <a href="mailto:evrekiwanrefanja@gmail.com" class="contact-social-btn" aria-label="Email" title="Email"><i data-lucide="mail"></i></a>
+                            </div>
+                            <div class="about-info-grid contact-details">
+                                <a href="mailto:evrekiwanrefanja@gmail.com" class="about-info-card" data-copy="evrekiwanrefanja@gmail.com" data-copy-label="Email copied!">
+                                    <span class="about-info-icon"><i data-lucide="mail"></i></span>
+                                    <span class="about-info-text"><span class="about-info-label">Email</span><span class="about-info-value">evrekiwanrefanja@gmail.com</span></span>
+                                </a>
+                                <a href="tel:+6283147499369" class="about-info-card" data-copy="+6283147499369" data-copy-label="Phone copied!">
+                                    <span class="about-info-icon"><i data-lucide="phone"></i></span>
+                                    <span class="about-info-text"><span class="about-info-label">Phone</span><span class="about-info-value">+62 831-4749-9369</span></span>
+                                </a>
+                                <a href="https://maps.google.com/?q=Bandung,Indonesia" target="_blank" rel="noopener" class="about-info-card">
+                                    <span class="about-info-icon"><i data-lucide="map-pin"></i></span>
+                                    <span class="about-info-text"><span class="about-info-label">Location</span><span class="about-info-value">Bandung, Indonesia</span></span>
+                                </a>
                             </div>
                         </div>
 
@@ -660,43 +687,15 @@
                     </div>
                 </section>
             </div>
-
-            <!-- ================= RIGHT SIDEBAR ================= -->
-            <aside class="page-aside" aria-label="Profile details">
-
-                <div class="li-card aside-card">
-                    <h2 class="aside-title">Contact info</h2>
-                    <div class="about-info-grid">
-                        <a href="mailto:evrekiwanrefanja@gmail.com" class="about-info-card" data-copy="evrekiwanrefanja@gmail.com" data-copy-label="Email copied!">
-                            <span class="about-info-icon"><i data-lucide="mail"></i></span>
-                            <span class="about-info-text"><span class="about-info-label">Email</span><span class="about-info-value">evrekiwanrefanja@gmail.com</span></span>
-                        </a>
-                        <a href="tel:+6283147499369" class="about-info-card" data-copy="+6283147499369" data-copy-label="Phone copied!">
-                            <span class="about-info-icon"><i data-lucide="phone"></i></span>
-                            <span class="about-info-text"><span class="about-info-label">Phone</span><span class="about-info-value">+62 831-4749-9369</span></span>
-                        </a>
-                        <a href="https://web-portofolio-evreki.vercel.app" target="_blank" rel="noopener" class="about-info-card">
-                            <span class="about-info-icon"><i data-lucide="globe"></i></span>
-                            <span class="about-info-text"><span class="about-info-label">Website</span><span class="about-info-value">web-portofolio-evreki.vercel.app</span></span>
-                        </a>
-                        <a href="https://maps.google.com/?q=Bandung,Indonesia" target="_blank" rel="noopener" class="about-info-card">
-                            <span class="about-info-icon"><i data-lucide="map-pin"></i></span>
-                            <span class="about-info-text"><span class="about-info-label">Location</span><span class="about-info-value">Bandung, Indonesia</span></span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="li-card aside-card">
-                    <h2 class="aside-title">Languages &amp; stack</h2>
-                    <div class="aside-chips">
-                        <span class="skill-tag">Laravel</span><span class="skill-tag">CodeIgniter</span><span class="skill-tag">Golang</span>
-                        <span class="skill-tag">Vue.js</span><span class="skill-tag">React</span><span class="skill-tag">Flutter</span>
-                        <span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">SQL Server</span><span class="skill-tag">Firebase</span>
-                    </div>
-                </div>
-            </aside>
         </div>
     </main>
+
+    <!-- Chapter pager: previous / index / next (filled in by js/menu.js) -->
+    <nav class="view-pager" id="view-pager" aria-label="Chapters">
+        <a class="pager-link pager-prev" href="#index"><span class="pager-dir"><i data-lucide="arrow-left"></i> Previous</span><span class="pager-title">Index</span></a>
+        <a class="pager-link pager-index" href="#index"><span class="pager-dir">Back to</span><span class="pager-title">Index</span></a>
+        <a class="pager-link pager-next" href="#index"><span class="pager-dir">Next <i data-lucide="arrow-right"></i></span><span class="pager-title">Index</span></a>
+    </nav>
 
     <!-- FOOTER -->
     <footer class="footer">
@@ -763,11 +762,11 @@
 
     <!-- Scripts -->
     <script src="js/theme.js"></script>
+    <script src="js/menu.js"></script>
     <script src="js/core.js"></script>
     <script src="js/hero-three.js"></script>
     <script src="js/animations.js"></script>
     <script src="js/interactions.js"></script>
-    <script src="js/radial-nav.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/modal.js"></script>
     <script src="script.js"></script>
