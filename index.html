@@ -3,17 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <!-- Theme: follows the system by default; a saved override ("light"/"dark") is applied before first paint -->
+    <meta name="color-scheme" content="light dark">
+    <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}</script>
     <title>Evreki Wan Refanja | Software Engineer</title>
     <meta name="description" content="Evreki Wan Refanja, S.Kom: Software Engineer, Fullstack & Mobile Developer. Experience, projects, skills and certifications.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-    <meta name="theme-color" content="#0A66C2">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=5">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4F2">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D0B0B">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
@@ -44,7 +48,7 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <defs>
             <linearGradient id="logo-e-bg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#1A84E8"/><stop offset="1" stop-color="#004182"/>
+                <stop offset="0" stop-color="#DC2626"/><stop offset="1" stop-color="#7F1D1D"/>
             </linearGradient>
             <linearGradient id="logo-e-gloss" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
@@ -53,7 +57,7 @@
                 <rect width="64" height="64" rx="15" fill="url(#logo-e-bg)"/>
                 <rect width="64" height="64" rx="15" fill="url(#logo-e-gloss)"/>
                 <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
-                <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#70B5F9"/>
+                <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#FECACA"/>
             </symbol>
         </defs>
     </svg>
@@ -76,7 +80,7 @@
                     <rect width="64" height="64" rx="15" fill="url(#logo-e-bg)"/>
                     <rect width="64" height="64" rx="15" fill="url(#logo-e-gloss)"/>
                     <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
-                    <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#70B5F9"/>
+                    <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#FECACA"/>
                 </svg>
             </div>
             <div class="loader-progress-track">
@@ -100,6 +104,11 @@
                 </span>
             </a>
             <div class="nav-extra-controls">
+                <!-- Theme toggle: CSS shows the option that fits the current scheme -->
+                <button type="button" class="nav-ctrl-btn theme-toggle" id="theme-toggle">
+                    <span class="theme-opt theme-opt--to-dark"><i data-lucide="moon"></i><span class="sr-only">Switch to dark theme</span></span>
+                    <span class="theme-opt theme-opt--to-light"><i data-lucide="sun"></i><span class="sr-only">Switch to light theme</span></span>
+                </button>
                 <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="brutal-btn secondary nav-ghost">
                     <i data-lucide="github"></i><span>GitHub</span>
                 </a>
@@ -753,6 +762,7 @@
     </div>
 
     <!-- Scripts -->
+    <script src="js/theme.js"></script>
     <script src="js/core.js"></script>
     <script src="js/hero-three.js"></script>
     <script src="js/animations.js"></script>

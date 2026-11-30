@@ -11,6 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
         lucide.createIcons();
     }
 
+    // 1b. Light / dark theme toggle
+    if (window.AppTheme) {
+        window.AppTheme.init();
+    }
+
     // 2. Initialize Core Smooth Scrolling & GSAP integration
     if (window.AppCore) {
         window.AppCore.init();

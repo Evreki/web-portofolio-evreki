@@ -104,8 +104,8 @@ window.AppBanner = (function () {
         const g = c.getContext('2d');
         const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
         grad.addColorStop(0, 'rgba(255,255,255,1)');
-        grad.addColorStop(0.3, 'rgba(200,228,255,0.9)');
-        grad.addColorStop(0.7, 'rgba(112,181,249,0.15)');
+        grad.addColorStop(0.3, 'rgba(255,225,225,0.9)');
+        grad.addColorStop(0.7, 'rgba(239,68,68,0.15)');
         grad.addColorStop(1, 'rgba(0,0,0,0)');
         g.fillStyle = grad;
         g.fillRect(0, 0, 64, 64);
@@ -131,7 +131,7 @@ window.AppBanner = (function () {
         pointPos = new Float32Array(count * 3);
         const pointCol = new Float32Array(count * 3);
         nodes.forEach((n, i) => {
-            const c = n.big ? [1, 1, 1] : [0.62, 0.8, 1];
+            const c = n.big ? [1, 1, 1] : [1, 0.78, 0.78];
             pointCol.set(c, i * 3);
         });
         const pGeom = new THREE.BufferGeometry();
@@ -139,7 +139,7 @@ window.AppBanner = (function () {
         pGeom.setAttribute('color', new THREE.BufferAttribute(pointCol, 3));
         points = new THREE.Points(pGeom, new THREE.PointsMaterial({
             size: 2.2, map: dotTexture(), vertexColors: true, transparent: true,
-            opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false
+            opacity: 0.9, blending: THREE.NormalBlending, depthWrite: false
         }));
         group.add(points);
 
@@ -151,8 +151,8 @@ window.AppBanner = (function () {
         lGeom.setAttribute('color', new THREE.BufferAttribute(lineCol, 3));
         lGeom.setDrawRange(0, 0);
         lines = new THREE.LineSegments(lGeom, new THREE.LineBasicMaterial({
-            vertexColors: true, transparent: true, opacity: 0.75,
-            blending: THREE.AdditiveBlending, depthWrite: false
+            vertexColors: true, transparent: true, opacity: 0.55,
+            blending: THREE.NormalBlending, depthWrite: false
         }));
         group.add(lines);
     }
@@ -180,7 +180,11 @@ window.AppBanner = (function () {
                 if (d > LINK_DIST) continue;
                 const a = Math.pow(1 - d / LINK_DIST, 1.6) * 0.8;
                 linePos.set([ax, ay, az, pointPos[j * 3], pointPos[j * 3 + 1], pointPos[j * 3 + 2]], k * 6);
-                const r = 0.44 * a, g = 0.71 * a, b = 0.98 * a;
+                // warm white on the left -> soft red on the right, stronger when nodes are closer
+                const mix = Math.min(1, Math.max(0, (ax / (halfW * 2)) + 0.5));
+                const lift = 0.55 + a * 0.45;
+                const tint = 0.92 - 0.45 * mix * lift;
+                const r = 1, g = tint, b = tint;
                 lineCol.set([r, g, b, r, g, b], k * 6);
                 k++;
             }
