@@ -1,47 +1,57 @@
 /**
- * PORTFOLIO — INDEX + CHAPTER ROUTER
+ * PORTFOLIO — FULLSCREEN MENU (editorial overlay)
  * Evreki Wan Refanja
  *
- * The editorial menu (#index) is the landing page. Each menu item opens one
- * chapter (a section of the page) on its own screen; a pager at the bottom
- * goes to the previous / next chapter or back to the index.
- *
- *  - URL hash = current chapter (#about, #experience, …), so links, the back
- *    button and reloads all work.
- *  - Same-document View Transitions: the menu word morphs into the chapter
- *    title; chapters slide in the direction you move. Falls back to an
- *    instant swap where unsupported.
- *  - Focus moves to the new chapter heading after every change.
+ * The page is one scrolling page that opens on the hero. The MENU button
+ * opens a native modal <dialog>: the browser handles focus, Esc / back
+ * gesture, the inert page and focus return. This file adds:
+ *  - a fallback for browsers without `command` / `commandfor` buttons
+ *  - an animated exit where the browser can't transition out of the top layer
+ *  - section links that close the menu, then scroll to the section
+ *  - a live Bandung (WIB) clock and the "current section" marker
  */
 
 'use strict';
 
 window.AppMenu = (function () {
-    const CHAPTERS = [
-        { id: 'hero-section', title: 'Profile' },
-        { id: 'about',        title: 'About' },
-        { id: 'experience',   title: 'Experience' },
-        { id: 'journey',      title: 'Education' },
-        { id: 'projects',     title: 'Projects' },
-        { id: 'skills',       title: 'Skills' },
-        { id: 'certificates', title: 'Certificates' },
-        { id: 'contact',      title: 'Contact' }
-    ];
-    const IDS = CHAPTERS.map(c => c.id);
-    const INDEX = 'index';
+    let dialog, clockEl, clockTimer = null;
 
-    let current = null;
-    let clockEl, clockTimer = null;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // ── exit animation support (see animate-to-from-top-layer) ──
+    let displayTransition;
+    function canTransitionDisplay() {
+        if (displayTransition !== undefined) return displayTransition;
+        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) return (displayTransition = false);
+        const probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        displayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return displayTransition;
+    }
+    const supportsTopLayerExit = () => window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
 
-    const isView = id => id === INDEX || IDS.includes(id);
-    const viewFromHash = () => {
-        const id = decodeURIComponent(location.hash.slice(1));
-        return isView(id) ? id : INDEX;
-    };
-    const heading = id => id === INDEX
-        ? document.getElementById('site-menu-title')
-        : document.querySelector(`#${id} h1, #${id} .section-header`);
+    async function closeMenu() {
+        if (!dialog.open) return;
+        if (!supportsTopLayerExit()) {
+            dialog.setAttribute('data-closing', '');
+            const anims = dialog.getAnimations({ subtree: true });
+            if (anims.length) {
+                await Promise.race([
+                    Promise.allSettled(anims.map(a => a.finished)),
+                    new Promise(r => setTimeout(r, 900))
+                ]);
+            }
+            if (!dialog.hasAttribute('data-closing')) return;
+            dialog.removeAttribute('data-closing');
+        }
+        dialog.close();
+    }
+
+    function openMenu() {
+        if (!dialog.open) dialog.showModal();
+    }
 
     // ── clock (Bandung = Asia/Jakarta, WIB) ──
     const timeFmt = new Intl.DateTimeFormat('en-GB', {
@@ -54,140 +64,76 @@ window.AppMenu = (function () {
         clockEl.dateTime = now.toISOString();
     }
 
-    // ── show one view (no animation here) ──
-    function render(id) {
-        document.body.dataset.view = id;
-        document.querySelectorAll('[data-view]').forEach(el => {
-            if (el === document.body) return;
-            el.hidden = el.dataset.view !== id;
-        });
-        document.title = id === INDEX
-            ? 'Evreki Wan Refanja | Software Engineer'
-            : `${CHAPTERS.find(c => c.id === id).title} · Evreki Wan Refanja`;
-
-        // menu marker + pager
-        document.querySelectorAll('.site-menu-nav a').forEach(a => {
-            if (a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'page');
-            else a.removeAttribute('aria-current');
-        });
-        updatePager(id);
-
-        // start at the top of the new view
-        if (window.AppCore) window.AppCore.scrollTo(0, { immediate: true });
-        else window.scrollTo(0, 0);
-
-        // clock only runs on the index
-        clearInterval(clockTimer);
-        if (id === INDEX) { tick(); clockTimer = setInterval(tick, 1000); }
-
-        // things that were measured while hidden need a refresh
-        requestAnimationFrame(() => {
-            window.dispatchEvent(new Event('resize'));
-            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
-            const p = window.AppProjects;
-            if (p) { p.getProjectsSwiper()?.update(); p.getCertsSwiper()?.update(); }
-        });
-    }
-
-    function updatePager(id) {
-        const pager = document.getElementById('view-pager');
-        if (!pager || id === INDEX) return;
-        const i = IDS.indexOf(id);
-        const prev = CHAPTERS[i - 1];
-        const next = CHAPTERS[i + 1];
-        const set = (el, ch) => {
-            el.hidden = !ch;
-            if (!ch) return;
-            el.href = `#${ch.id}`;
-            el.querySelector('.pager-title').textContent = `${String(IDS.indexOf(ch.id) + 1).padStart(2, '0')} ${ch.title}`;
-        };
-        set(pager.querySelector('.pager-prev'), prev);
-        set(pager.querySelector('.pager-next'), next);
-    }
-
-    // ── navigate with a view transition ──
-    function go(id, { push = true } = {}) {
-        if (!isView(id) || id === current) return;
-        const from = current;
-
-        // direction: into a chapter = forward, back to the index = backward,
-        // between chapters = by order
-        let type = 'forward';
-        if (id === INDEX) type = 'backward';
-        else if (from && from !== INDEX && IDS.indexOf(id) < IDS.indexOf(from)) type = 'backward';
-        const morph = (from === INDEX) !== (id === INDEX); // index <-> chapter: the title morphs
-
-        // the menu word and the chapter title share a view-transition-name
-        const menuWord = id => document.querySelector(`.site-menu-nav a[href="#${id}"] .sm-label > span`);
-        const tagged = [];
-        const tag = el => { if (el) { el.style.viewTransitionName = 'chapter-title'; tagged.push(el); } };
-
-        const update = () => {
-            tagged.forEach(el => { el.style.viewTransitionName = ''; });
-            tagged.length = 0;
-            current = id;
-            if (push) history.pushState({ view: id }, '', id === INDEX ? location.pathname + location.search : `#${id}`);
-            render(id);
-            if (morph) tag(id === INDEX ? menuWord(from) : heading(id));
-        };
-
-        const focusNew = () => {
-            tagged.forEach(el => { el.style.viewTransitionName = ''; });
-            const h = heading(id);
-            if (h) {
-                if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
-                h.focus({ preventScroll: true });
-            }
-        };
-
-        if (!document.startViewTransition || reduceMotion.matches || !from) {
-            update();
-            focusNew();
-            return;
-        }
-        if (morph) tag(from === INDEX ? menuWord(id) : heading(from));
-
-        let t;
-        try {
-            t = document.startViewTransition({ update, types: [type, morph ? 'morph' : 'slide'] });
-        } catch (e) {
-            // older implementations only accept a callback
-            t = document.startViewTransition(update);
-        }
-        t.finished.finally(focusNew);
-    }
-
     function init() {
+        dialog = document.getElementById('site-menu');
+        if (!dialog || typeof dialog.showModal !== 'function') return;
         clockEl = document.getElementById('menu-clock');
 
-        // Any in-page link to a view becomes a view change. Captured on the
-        // document so the smooth-scroll anchor handler never sees it.
-        document.addEventListener('click', e => {
-            const a = e.target.closest('a[href^="#"]');
-            if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-            const id = decodeURIComponent(a.getAttribute('href').slice(1));
-            if (!isView(id)) return;
-            e.preventDefault();
-            e.stopPropagation();
-            go(id);
-        }, true);
+        // Fallback for browsers without invoker commands (`command` / `commandfor`)
+        if (!('commandForElement' in HTMLButtonElement.prototype)) {
+            document.querySelectorAll('[commandfor="site-menu"]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.getAttribute('command') === 'show-modal') openMenu();
+                    else closeMenu();
+                });
+            });
+        } else {
+            // native "close" would skip the exit animation where it isn't supported
+            dialog.querySelectorAll('[command="close"]').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    if (!supportsTopLayerExit()) { e.preventDefault(); closeMenu(); }
+                });
+            });
+        }
 
-        window.addEventListener('popstate', () => go(viewFromHash(), { push: false }));
-
-        // Esc on a chapter = back to the index (unless the project modal / lightbox is open)
-        document.addEventListener('keydown', e => {
-            if (e.key !== 'Escape' || current === INDEX) return;
-            if (document.querySelector('#project-modal.modal-open, #image-lightbox.lightbox-open')) return;
-            go(INDEX);
+        // Esc / back gesture also animate out
+        dialog.addEventListener('cancel', e => {
+            if (!supportsTopLayerExit()) { e.preventDefault(); closeMenu(); }
         });
 
-        // first render
-        current = null;
-        const first = viewFromHash();
-        current = first;
-        history.replaceState({ view: first }, '', location.href);
-        render(first);
+        // Pause smooth-scroll and run the clock only while the menu is open
+        dialog.addEventListener('toggle', e => {
+            const open = e.newState === 'open';
+            const lenis = window.AppCore && window.AppCore.getLenis && window.AppCore.getLenis();
+            if (lenis) open ? lenis.stop() : lenis.start();
+            clearInterval(clockTimer);
+            if (open) { tick(); clockTimer = setInterval(tick, 1000); }
+        });
+
+        // Section links: close first, then scroll. Captured on the <nav> so the
+        // page-wide anchor handler doesn't scroll behind the open menu.
+        const nav = dialog.querySelector('.site-menu-nav');
+        nav.addEventListener('click', async e => {
+            const link = e.target.closest('a[href^="#"]');
+            if (!link) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const target = document.querySelector(link.getAttribute('href'));
+            await closeMenu();
+            if (!target) return;
+            // the dialog's "toggle" event (which restarts smooth scroll) arrives a tick later
+            const lenis = window.AppCore && window.AppCore.getLenis && window.AppCore.getLenis();
+            if (lenis) lenis.start();
+            const offset = target.id === 'hero-section' ? -200 : -72;
+            if (window.AppCore) window.AppCore.scrollTo(target, { offset, duration: 1.2 });
+            else target.scrollIntoView({ behavior: 'smooth' });
+        }, true);
+
+        // Mark the section currently on screen
+        const links = [...nav.querySelectorAll('a[href^="#"]')];
+        const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    links.forEach(a => a.removeAttribute('aria-current'));
+                    const a = byId.get(entry.target.id);
+                    if (a) a.setAttribute('aria-current', 'true');
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+            byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+        }
     }
 
-    return { init, go };
+    return { init, open: openMenu, close: closeMenu };
 })();

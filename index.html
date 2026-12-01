@@ -8,9 +8,9 @@
     <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}</script>
     <title>Evreki Wan Refanja | Software Engineer</title>
     <meta name="description" content="Evreki Wan Refanja, S.Kom: Software Engineer, Fullstack & Mobile Developer. Experience, projects, skills and certifications.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=7">
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=7">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=7">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=9">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=9">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=9">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F3F1">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
 
@@ -56,7 +56,7 @@
             <symbol id="logo-e" viewBox="0 0 64 64">
                 <rect width="64" height="64" rx="15" fill="url(#logo-e-bg)"/>
                 <rect width="64" height="64" rx="15" fill="url(#logo-e-gloss)"/>
-                <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#FFC20E" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+                <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#2BD67B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
                 <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#F4F4F2"/>
             </symbol>
         </defs>
@@ -79,7 +79,7 @@
                 <svg class="logo-mark logo-mark--draw" viewBox="0 0 64 64" aria-hidden="true">
                     <rect width="64" height="64" rx="15" fill="url(#logo-e-bg)"/>
                     <rect width="64" height="64" rx="15" fill="url(#logo-e-gloss)"/>
-                    <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#FFC20E" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+                    <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#2BD67B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
                     <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#F4F4F2"/>
                 </svg>
             </div>
@@ -109,25 +109,28 @@
                     <span class="theme-opt theme-opt--to-dark"><i data-lucide="moon"></i><span class="sr-only">Switch to dark theme</span></span>
                     <span class="theme-opt theme-opt--to-light"><i data-lucide="sun"></i><span class="sr-only">Switch to light theme</span></span>
                 </button>
-                <!-- Compact menu button: back to the index (the editorial menu page) -->
-                <a href="#index" class="menu-btn" id="menu-open">
-                    <span class="menu-btn-label">Index</span>
+                <!-- Compact menu button: opens the fullscreen menu (native modal dialog) -->
+                <button type="button" class="menu-btn" id="menu-open" command="show-modal" commandfor="site-menu" aria-haspopup="dialog">
+                    <span class="menu-btn-label">Menu</span>
                     <span class="menu-btn-icon" aria-hidden="true"><span></span><span></span></span>
-                </a>
+                </button>
             </div>
         </div>
     </nav>
 
-    <!-- ===================== INDEX (editorial menu, the landing view) ===================== -->
-    <section id="index" class="site-menu" data-view="index" aria-labelledby="site-menu-title">
+    <!-- ===================== FULLSCREEN MENU (editorial overlay, native modal dialog) ===================== -->
+    <dialog id="site-menu" class="site-menu" aria-labelledby="site-menu-title" data-lenis-prevent>
         <div class="site-menu-inner">
             <header class="site-menu-head">
                 <h2 class="site-menu-brand" id="site-menu-title" tabindex="-1">Evreki<em>.</em></h2>
                 <span class="site-menu-role">Software Engineer · Portfolio</span>
-                <!-- Theme toggle on the index page (the top bar is hidden here) -->
+                <!-- Theme toggle inside the menu -->
                 <button type="button" class="menu-close theme-toggle">
                     <span class="theme-opt theme-opt--to-dark"><i data-lucide="moon"></i><span>Dark</span></span>
                     <span class="theme-opt theme-opt--to-light"><i data-lucide="sun"></i><span>Light</span></span>
+                </button>
+                <button type="button" class="menu-close menu-close--x" command="close" commandfor="site-menu" autofocus>
+                    <span>Close</span> <i data-lucide="x"></i>
                 </button>
             </header>
 
@@ -154,7 +157,7 @@
                 <span class="sm-clock">Bandung · <time id="menu-clock">--:--:--</time> WIB</span>
             </footer>
         </div>
-    </section>
+    </dialog>
 
     <main class="page">
         <div class="page-grid">
@@ -185,6 +188,7 @@
                                     <span class="sub-line-prefix">I'm a</span>
                                     <span class="sub-line-role" id="typed-role">Software Engineer</span><span class="typed-cursor" aria-hidden="true">|</span>
                                 </div>
+                                <p class="profile-pitch">I build web and mobile apps end to end, from Laravel and Golang APIs to Vue.js and Flutter interfaces.</p>
                                 <p class="profile-headline">Fullstack &amp; Mobile Developer · Laravel · CodeIgniter · Golang · Vue.js · Flutter</p>
                                 <p class="profile-meta">
                                     <i data-lucide="map-pin"></i> Bandung, West Java, Indonesia
@@ -689,13 +693,6 @@
             </div>
         </div>
     </main>
-
-    <!-- Chapter pager: previous / index / next (filled in by js/menu.js) -->
-    <nav class="view-pager" id="view-pager" aria-label="Chapters">
-        <a class="pager-link pager-prev" href="#index"><span class="pager-dir"><i data-lucide="arrow-left"></i> Previous</span><span class="pager-title">Index</span></a>
-        <a class="pager-link pager-index" href="#index"><span class="pager-dir">Back to</span><span class="pager-title">Index</span></a>
-        <a class="pager-link pager-next" href="#index"><span class="pager-dir">Next <i data-lucide="arrow-right"></i></span><span class="pager-title">Index</span></a>
-    </nav>
 
     <!-- FOOTER -->
     <footer class="footer">
