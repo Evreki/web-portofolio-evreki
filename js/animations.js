@@ -446,8 +446,7 @@ window.AppAnimations = (function () {
                 if (!reduce) {
                     gsap.from(peek, {
                         x: fromLeft ? -window.innerWidth * 0.6 : window.innerWidth * 0.6,
-                        rotation: fromLeft ? -40 : 40,
-                        opacity: 0,
+                                                opacity: 0,
                         duration: 1,
                         ease: 'back.out(1.7)',
                         clearProps: 'transform,opacity',
@@ -459,14 +458,13 @@ window.AppAnimations = (function () {
 
         if (reduce) return;
         // cards inside sections: alternate left / right
-        const ITEMS = '.exp-item, .edu-item, .skill-card, .contact-info-card, .contact-form, .about-top-skills, .about-ticker';
+        const ITEMS = '.exp-item, .edu-item, .skill-card, .contact-info-card, .contact-form';
         gsap.utils.toArray(ITEMS).forEach((el, i) => {
             gsap.from(el, {
-                x: i % 2 === 0 ? -120 : 120,
-                rotation: i % 2 === 0 ? -4 : 4,
+                x: i % 2 === 0 ? -60 : 60,
                 opacity: 0,
                 duration: 0.8,
-                ease: 'back.out(1.4)',
+                ease: 'power3.out',
                 clearProps: 'transform,opacity',
                 scrollTrigger: { trigger: el, start: 'top 90%', once: true }
             });
@@ -481,24 +479,22 @@ window.AppAnimations = (function () {
         gsap.utils.toArray('.page-main > .li-card:not(.profile-card), .page-aside > .li-card').forEach(card => {
             gsap.from(card, {
                 scrollTrigger: { trigger: card, start: 'top 92%', toggleActions: 'play none none none' },
-                y: 70,
-                rotation: -2.5,
-                scale: 0.96,
+                y: 50,
                 opacity: 0,
-                duration: 0.9,
-                ease: 'back.out(1.5)',
+                duration: 0.7,
+                ease: 'power3.out',
                 clearProps: 'transform,opacity'
             });
         });
 
         // Project & certificate cards: deal in one after another, like cards on a table
         ['.project-card', '.cert-card'].forEach(sel => {
-            gsap.set(sel, { opacity: 0, y: 26, rotation: -1.5 });
+            gsap.set(sel, { opacity: 0, y: 26 });
             ScrollTrigger.batch(sel, {
                 start: 'top 90%',
                 once: true,
                 onEnter: batch => gsap.to(batch, {
-                    opacity: 1, y: 0, rotation: 0,
+                    opacity: 1, y: 0,
                     duration: 0.7, stagger: 0.09, ease: 'back.out(1.4)',
                     clearProps: 'transform,opacity'
                 })
@@ -510,7 +506,7 @@ window.AppAnimations = (function () {
         const photo = document.querySelector('.about-photo');
         if (photo) {
             gsap.from(photo, {
-                y: 50, rotation: -6, opacity: 0,
+                y: 50, opacity: 0,
                 duration: 0.9, ease: 'back.out(1.6)', clearProps: 'transform,opacity',
                 scrollTrigger: { trigger: photo, start: 'top 88%', once: true }
             });

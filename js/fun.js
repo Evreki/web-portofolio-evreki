@@ -142,7 +142,18 @@ window.AppFun = (function () {
         });
     }
 
+    // Looping decorations only run while their block is on (or near) the
+    // screen; off-screen ones are paused so the browser has less to do.
+    function initOffscreenPause() {
+        if (!("IntersectionObserver" in window)) return;
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => e.target.classList.toggle("is-offscreen", !e.isIntersecting));
+        }, { rootMargin: "150px 0px" });
+        document.querySelectorAll(".hero, .marquee-bands, .li-card.section, .stats-strip").forEach(el => io.observe(el));
+    }
+
     function init() {
+        initOffscreenPause();
         // a pause preference saved by the old pause button is no longer used
         try { localStorage.removeItem('motion-paused'); } catch (e) {}
         initGrid();

@@ -14,7 +14,7 @@
 
 window.AppFavicon = (function () {
     const SIZE = 64;
-    const FPS = 12;
+    const FPS = 10;
 
     function roundedRect(ctx, x, y, w, h, r) {
         ctx.beginPath();
@@ -90,13 +90,25 @@ window.AppFavicon = (function () {
         link.type = 'image/png';
         document.head.appendChild(link);
 
+        // Swapping the favicon is not free (PNG encode + the browser re-decodes
+        // the tab icon), so it plays in short bursts: a 1.5 s wiggle every 6 s,
+        // at a low frame rate, instead of running non-stop.
+        const BURST_MS = 1500, GAP_MS = 6000;
         const start = performance.now();
-        const tick = () => {
+        const frame = () => {
             draw(ctx, (performance.now() - start) / 1000);
             link.href = canvas.toDataURL('image/png');
         };
-        tick();
-        setInterval(tick, 1000 / FPS);
+        const burst = () => {
+            const t0 = performance.now();
+            const iv = setInterval(() => {
+                frame();
+                if (performance.now() - t0 > BURST_MS) clearInterval(iv);
+            }, 1000 / FPS);
+        };
+        frame();
+        burst();
+        setInterval(burst, GAP_MS);
     }
 
     return { init };

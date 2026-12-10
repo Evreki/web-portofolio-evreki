@@ -1602,36 +1602,68 @@ body::before {
 #brutal-loader .loader-logo { border-color: #F2EFE6; box-shadow: 6px 6px 0 var(--green); }
 #brutal-loader .loader-progress-track { border-color: #F2EFE6; box-shadow: 4px 4px 0 var(--pink); }
 
-/* ── Skill bars: liquid that keeps flowing (stripes slide, a shine sweeps) ──
-   Only transform/opacity are animated, so it stays smooth. */
+/* ── Skill bars: water flowing inside ──
+   A darker water body with a wavy surface rolls to the right, and a thin
+   white ripple line drifts the other way on top of it. Each wave layer is
+   one period wider than the bar and only moves with transform, so the loop
+   is seamless and runs on the compositor (no repaints per frame). */
 .progress-fill {
     position: relative;
     overflow: hidden;
-    background: var(--bar);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--bar) 70%, #fff), var(--bar) 60%);
 }
-.progress-fill::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 -32px;
-    width: calc(100% + 64px);
-    background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(255, 255, 255, 0.38) 8px 16px);
-}
+.progress-fill::before,
 .progress-fill::after {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
-    translate: -100% 0;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background-repeat: repeat-x;
+    background-position: 0 0;
+    pointer-events: none;
+}
+.progress-fill::before {
+    width: calc(100% + 40px);
+    left: -40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q10 1 20 6 T40 6 V14 H0Z' fill='%23000' fill-opacity='.16'/%3E%3C/svg%3E");
+    background-size: 40px 100%;
+}
+.progress-fill::after {
+    width: calc(100% + 56px);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 14' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q14 0 28 4 T56 4' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='2'/%3E%3C/svg%3E");
+    background-size: 56px 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
-    .progress-fill::before { animation: liquid-flow 0.9s linear infinite; }
-    .progress-fill::after  { animation: liquid-shine 2.6s ease-in-out infinite; }
-    .skill-card:nth-child(2) .progress-fill::after { animation-delay: 0.4s; }
-    .skill-card:nth-child(3) .progress-fill::after { animation-delay: 0.8s; }
-    .skill-item:nth-child(2) .progress-fill::after { animation-delay: 0.25s; }
-    .skill-item:nth-child(3) .progress-fill::after { animation-delay: 0.5s; }
-    .skill-item:nth-child(4) .progress-fill::after { animation-delay: 0.75s; }
+    .progress-fill::before { animation: water-right 1.6s linear infinite; }
+    .progress-fill::after  { animation: water-left 2.4s linear infinite; }
 }
-/* 22.6px = one stripe period (16px) along the 45deg diagonal, so the loop is seamless */
-@keyframes liquid-flow { to { transform: translateX(22.63px); } }
-@keyframes liquid-shine { 0% { translate: -100% 0; } 60%, 100% { translate: 160% 0; } }
+@keyframes water-right { to { transform: translateX(40px); } }
+@keyframes water-left  { to { transform: translateX(-56px); } }
+
+/* ── Performance ── */
+/* looping decorations pause while their block is off screen (js/fun.js) */
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after { animation-play-state: paused !important; }
+
+/* fixed background layers get their own compositor layer, so scrolling
+   never repaints the big gradient + grid */
+body::before, .grid-fx { will-change: transform; contain: strict; }
+
+/* "live" dots: ring scales out instead of animating box-shadow (no repaint) */
+.exp-now-dot::after, .avail-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #111;
+    opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .exp-now-dot, .avail-dot { animation: none; }
+    .exp-now-dot::after, .avail-dot::after { animation: dot-ring 1.6s ease-out infinite; }
+}
+@keyframes dot-ring { 0% { transform: scale(1); opacity: 0.45; } 100% { transform: scale(2.6); opacity: 0; } }
+.progress-bar { height: 22px; }
