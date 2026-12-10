@@ -20,6 +20,7 @@ window.AppAnimations = (function () {
         initExperienceAnimations();
         initMarquees();
         initGenericScrollReveals();
+        initSideReveals();
         initFooterTyping();
     }
 
@@ -51,20 +52,48 @@ window.AppAnimations = (function () {
             if (step >= messages.length - 1) {
                 clearInterval(interval);
                 setTimeout(() => {
+                    // loader fades away, revealing the closed curtain under it
                     gsap.to(loader, {
-                        yPercent: -100,
-                        duration: 0.65,
-                        ease: 'power4.inOut',
+                        opacity: 0,
+                        duration: 0.35,
+                        ease: 'power1.out',
                         onComplete: () => {
                             loader.style.display = 'none';
                             loader.classList.add('loader-hidden');
-                            triggerHeroEntrance();
-                            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                            openCurtain(() => {
+                                triggerHeroEntrance();
+                                if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                            });
                         }
                     });
                 }, 300);
             }
         }, 200);
+    }
+
+    // ── CURTAIN OPENING (after the loader) ──────────────────────
+    // The two velvet panels sweep to the sides like a theatre curtain while
+    // bunching up, then the valance lifts away. Reduced motion: a quick fade.
+    function openCurtain(done) {
+        const curtain = document.getElementById('curtain');
+        if (!curtain) { done(); return; }
+        const finish = () => { curtain.classList.add('is-done'); done(); };
+        const left = curtain.querySelector('.curtain-panel--l');
+        const right = curtain.querySelector('.curtain-panel--r');
+        const valance = curtain.querySelector('.curtain-valance');
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            gsap.to(curtain, { opacity: 0, duration: 0.3, onComplete: finish });
+            return;
+        }
+        const tl = gsap.timeline();
+        tl.to([left, right], { scaleY: 1.02, duration: 0.15, ease: 'power1.out' })
+          .to(left,  { xPercent: -100, scaleX: 0.7, duration: 1.1, ease: 'power3.inOut' }, '<0.1')
+          .to(right, { xPercent: 100,  scaleX: 0.7, duration: 1.1, ease: 'power3.inOut' }, '<')
+          .to(valance, { yPercent: -110, duration: 0.5, ease: 'power2.in' }, '-=0.45');
+        // start the hero entrance while the curtain is still opening
+        tl.call(done, null, 0.75);
+        tl.eventCallback('onComplete', () => curtain.classList.add('is-done'));
     }
 
     // ── HERO ENTRANCE ──────────────────────────────────────────
@@ -387,6 +416,63 @@ window.AppAnimations = (function () {
         animateMarquee();
     }
 
+    // ── SIDE REVEALS: things slide in from the screen edges ────
+    // 1. Each section gets a "peek" sticker that flies in from the left or
+    //    right edge of the screen when the section scrolls into view.
+    // 2. Cards inside a section slide in from alternating sides.
+    function initSideReveals() {
+        if (typeof ScrollTrigger === 'undefined') return;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const PEEKS = {
+            about: '👋 Hi there!',
+            experience: '💼 Work mode',
+            journey: '🎓 Study time',
+            projects: '🚀 Built it!',
+            skills: '⚡ Power ups',
+            certificates: '🏆 Certified',
+            contact: '📬 Say hi!'
+        };
+
+        document.querySelectorAll('.li-card.section').forEach((section, i) => {
+            const fromLeft = i % 2 === 0;
+            const text = PEEKS[section.id];
+            if (text) {
+                const peek = document.createElement('span');
+                peek.className = `peek ${fromLeft ? 'peek--left' : 'peek--right'}`;
+                peek.setAttribute('aria-hidden', 'true');
+                peek.textContent = text;
+                section.appendChild(peek);
+                if (!reduce) {
+                    gsap.from(peek, {
+                        x: fromLeft ? -window.innerWidth * 0.6 : window.innerWidth * 0.6,
+                        rotation: fromLeft ? -40 : 40,
+                        opacity: 0,
+                        duration: 1,
+                        ease: 'back.out(1.7)',
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: { trigger: section, start: 'top 80%', once: true }
+                    });
+                }
+            }
+        });
+
+        if (reduce) return;
+        // cards inside sections: alternate left / right
+        const ITEMS = '.exp-item, .edu-item, .skill-card, .contact-info-card, .contact-form, .about-top-skills, .about-ticker';
+        gsap.utils.toArray(ITEMS).forEach((el, i) => {
+            gsap.from(el, {
+                x: i % 2 === 0 ? -120 : 120,
+                rotation: i % 2 === 0 ? -4 : 4,
+                opacity: 0,
+                duration: 0.8,
+                ease: 'back.out(1.4)',
+                clearProps: 'transform,opacity',
+                scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+            });
+        });
+    }
+
     // ── GENERIC SCROLL REVEALS (ABOUT & CONTACT) ───────────────
     function initGenericScrollReveals() {
         if (typeof ScrollTrigger === 'undefined') return;
@@ -395,11 +481,12 @@ window.AppAnimations = (function () {
         gsap.utils.toArray('.page-main > .li-card:not(.profile-card), .page-aside > .li-card').forEach(card => {
             gsap.from(card, {
                 scrollTrigger: { trigger: card, start: 'top 92%', toggleActions: 'play none none none' },
-                y: 32,
-                scale: 0.985,
+                y: 70,
+                rotation: -2.5,
+                scale: 0.96,
                 opacity: 0,
-                duration: 0.75,
-                ease: 'expo.out',
+                duration: 0.9,
+                ease: 'back.out(1.5)',
                 clearProps: 'transform,opacity'
             });
         });
@@ -418,23 +505,15 @@ window.AppAnimations = (function () {
             });
         });
 
-        // Photo in About: a slow, cinematic reveal
+        // Photo in About: drops in with a little bounce (no clipping, so the
+        // pop-out head and the stickers stay visible during the animation)
         const photo = document.querySelector('.about-photo');
         if (photo) {
-            gsap.fromTo(photo,
-                { clipPath: 'inset(12% 12% 12% 12% round 10px)', opacity: 0 },
-                {
-                    clipPath: 'inset(0% 0% 0% 0% round 10px)', opacity: 1,
-                    duration: 1.1, ease: 'expo.out', clearProps: 'clipPath,opacity',
-                    scrollTrigger: { trigger: photo, start: 'top 88%', once: true }
-                });
-            const img = photo.querySelector('img');
-            if (img) {
-                gsap.fromTo(img, { scale: 1.12 }, {
-                    scale: 1, duration: 1.4, ease: 'expo.out', clearProps: 'transform',
-                    scrollTrigger: { trigger: photo, start: 'top 88%', once: true }
-                });
-            }
+            gsap.from(photo, {
+                y: 50, rotation: -6, opacity: 0,
+                duration: 0.9, ease: 'back.out(1.6)', clearProps: 'transform,opacity',
+                scrollTrigger: { trigger: photo, start: 'top 88%', once: true }
+            });
         }
 
         const about = document.getElementById('about');

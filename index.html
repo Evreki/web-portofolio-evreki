@@ -8,16 +8,16 @@
     <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}</script>
     <title>Evreki Wan Refanja | Software Engineer</title>
     <meta name="description" content="Evreki Wan Refanja, S.Kom: Software Engineer, Fullstack & Mobile Developer. Experience, projects, skills and certifications.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=9">
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=9">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=9">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F3F1">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=10">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=10">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=10">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#D9C9FF">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1C1238">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
@@ -48,16 +48,16 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <defs>
             <linearGradient id="logo-e-bg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#1C1C1C"/><stop offset="1" stop-color="#0A0A0A"/>
+                <stop offset="0" stop-color="#3EF07D"/><stop offset="1" stop-color="#3EF07D"/>
             </linearGradient>
             <linearGradient id="logo-e-gloss" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
             </linearGradient>
             <symbol id="logo-e" viewBox="0 0 64 64">
                 <rect width="64" height="64" rx="15" fill="url(#logo-e-bg)"/>
                 <rect width="64" height="64" rx="15" fill="url(#logo-e-gloss)"/>
-                <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#2BD67B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
-                <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#F4F4F2"/>
+                <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#111111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+                <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#FF6AD5"/>
             </symbol>
         </defs>
     </svg>
@@ -79,8 +79,8 @@
                 <svg class="logo-mark logo-mark--draw" viewBox="0 0 64 64" aria-hidden="true">
                     <rect width="64" height="64" rx="15" fill="url(#logo-e-bg)"/>
                     <rect width="64" height="64" rx="15" fill="url(#logo-e-gloss)"/>
-                    <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#2BD67B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
-                    <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#F4F4F2"/>
+                    <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#111111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+                    <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#FF6AD5"/>
                 </svg>
             </div>
             <div class="loader-progress-track">
@@ -88,6 +88,13 @@
             </div>
             <p class="loader-text">Loading profile…</p>
         </div>
+    </div>
+
+    <!-- CURTAIN: sits under the loader, then swings open onto the page -->
+    <div class="curtain" id="curtain" aria-hidden="true">
+        <span class="curtain-panel curtain-panel--l"></span>
+        <span class="curtain-panel curtain-panel--r"></span>
+        <span class="curtain-valance"></span>
     </div>
 
     <!-- ===================== TOP BAR ===================== -->
@@ -167,21 +174,42 @@
 
                 <!-- PROFILE (HERO) -->
                 <section class="li-card profile-card hero" id="hero-section" data-view="hero-section" aria-label="Profile">
-                    <div class="profile-banner" id="profile-banner">
-                        <canvas id="hero-three-canvas" aria-hidden="true"></canvas>
+                    <!-- Floating decorative shapes -->
+                    <div class="hero-deco" aria-hidden="true">
+                        <span class="deco deco--star">✦</span>
+                        <span class="deco deco--circle"></span>
+                        <span class="deco deco--square"></span>
+                        <span class="deco deco--smile">☺</span>
+                        <span class="deco deco--plus">✚</span>
+                        <svg class="deco deco--squiggle" viewBox="0 0 120 30"><path d="M4 15c10-14 20 14 30 0s20 14 30 0 20 14 30 0 18 10 22 6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+                        <span class="deco deco--zigzag">⚡</span>
                     </div>
-
                     <div class="profile-body">
+                        <!-- Pop-out portrait: the cut-out photo rises out of the top of its card -->
                         <div class="geo-avatar-container">
-                            <div class="geo-avatar" id="hero-avatar">
-                                <img class="avatar-img" id="avatar-human-img" src="foto/profile.jpg" alt="Evreki Wan Refanja" width="160" height="160" fetchpriority="high" decoding="async">
+                            <div class="pop-photo pop-photo--hero geo-avatar" id="hero-avatar">
+                                <span class="pop-card" aria-hidden="true"></span>
+                                <span class="pop-clip">
+                                    <img class="pop-img" src="foto/profile-transparent.png" alt="Evreki Wan Refanja" width="427" height="584" fetchpriority="high" decoding="async">
+                                </span>
+                                <span class="pop-sticker pop-sticker--a draggable-sticker" aria-hidden="true" title="Drag me!">Hello! 👋</span>
+                                <span class="pop-sticker pop-sticker--b draggable-sticker" aria-hidden="true" title="Drag me!">📍 Bandung, ID</span>
+                                <span class="pop-star" aria-hidden="true">✦</span>
+                                <!-- Spinning circular badge -->
+                                <span class="spin-badge" aria-hidden="true">
+                                    <svg viewBox="0 0 120 120">
+                                        <defs><path id="badge-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+                                        <text><textPath href="#badge-circle">SOFTWARE ENGINEER ✦ WEB &amp; MOBILE ✦ </textPath></text>
+                                    </svg>
+                                    <span class="spin-badge-core">⚡</span>
+                                </span>
                             </div>
                         </div>
 
                         <div class="profile-info">
                             <div class="hero-content">
                                 <h1 class="hero-title">
-                                    <span class="hero-title-word">Evreki</span> <span class="hero-title-word">Wan</span> <span class="hero-title-word">Refanja</span><span class="hero-title-suffix">, S.Kom</span>
+                                    <span class="hero-title-word">Evreki</span> <span class="hero-title-word">Wan</span> <span class="hero-title-word">Refanja</span><span class="hero-title-suffix"><span class="sr-only">, </span>S.Kom</span>
                                     <i data-lucide="badge-check" class="verified"></i>
                                 </h1>
                                 <div class="hero-subtitle-line">
@@ -213,6 +241,22 @@
                         </div>
                     </div>
                 </section>
+
+                <!-- Crossing marquee bands -->
+                <div class="marquee-bands" aria-hidden="true">
+                    <div class="marquee-band marquee-band--a">
+                        <div class="marquee-track">
+                            <span>LARAVEL ✦ CODEIGNITER ✦ GOLANG ✦ VUE.JS ✦ REACT ✦ FLUTTER ✦ MYSQL ✦ POSTGRESQL ✦ FIREBASE ✦&nbsp;</span>
+                            <span>LARAVEL ✦ CODEIGNITER ✦ GOLANG ✦ VUE.JS ✦ REACT ✦ FLUTTER ✦ MYSQL ✦ POSTGRESQL ✦ FIREBASE ✦&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="marquee-band marquee-band--b">
+                        <div class="marquee-track">
+                            <span>WEB DEV ★ MOBILE DEV ★ FULLSTACK ★ REST API ★ GIS ★ UI/UX ★ CLEAN CODE ★&nbsp;</span>
+                            <span>WEB DEV ★ MOBILE DEV ★ FULLSTACK ★ REST API ★ GIS ★ UI/UX ★ CLEAN CODE ★&nbsp;</span>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- ANALYTICS (STATS) -->
                 <section class="li-card stats-strip" data-view="hero-section" aria-label="Highlights">
@@ -270,13 +314,18 @@
 
                     <!-- Personal photo (click to view full size) -->
                     <figure class="about-photo polaroid-frame" title="Click to view full size">
-                        <img src="foto/foto%20final%202.jpeg" onerror="this.onerror=null; this.src='foto/foto-final-2.jpeg';"
-                             alt="Evreki Wan Refanja, S.Kom at Universitas Langlangbuana graduation" loading="lazy" decoding="async">
+                        <div class="pop-photo pop-photo--about">
+                            <span class="pop-card" aria-hidden="true"></span>
+                            <span class="pop-clip">
+                                <img class="pop-img" src="foto/about-cutout.png" alt="Evreki Wan Refanja, S.Kom at his Universitas Langlangbuana graduation" width="245" height="689" loading="lazy" decoding="async">
+                            </span>
+                            <span class="pop-sticker pop-sticker--a draggable-sticker" aria-hidden="true" title="Drag me!">🎓 S.Kom</span>
+                            <span class="pop-sticker pop-sticker--b draggable-sticker" aria-hidden="true" title="Drag me!">Class of 2026</span>
+                        </div>
                         <figcaption>
                             <span class="about-photo-title">Evreki Wan Refanja, S.Kom</span>
                             <span class="about-photo-sub"><i data-lucide="graduation-cap"></i> Graduation · Universitas Langlangbuana</span>
                         </figcaption>
-                        <span class="about-photo-zoom" aria-hidden="true"><i data-lucide="maximize-2"></i></span>
                     </figure>
                     </div>
                 </section>
@@ -760,8 +809,9 @@
     <!-- Scripts -->
     <script src="js/theme.js"></script>
     <script src="js/menu.js"></script>
+    <script src="js/fun.js"></script>
+    <script src="js/favicon.js"></script>
     <script src="js/core.js"></script>
-    <script src="js/hero-three.js"></script>
     <script src="js/animations.js"></script>
     <script src="js/interactions.js"></script>
     <script src="js/projects.js"></script>

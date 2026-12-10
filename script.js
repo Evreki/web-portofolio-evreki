@@ -6,6 +6,17 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Safety net: if GSAP didn't load (or something stalls), never leave the
+    // loader / curtain covering the page.
+    const uncover = () => {
+        const loader = document.getElementById('brutal-loader');
+        const curtain = document.getElementById('curtain');
+        if (loader) loader.style.display = 'none';
+        if (curtain) curtain.classList.add('is-done');
+    };
+    if (typeof gsap === 'undefined') uncover();
+    else setTimeout(uncover, 9000);
+
     // 1. Initialize Lucide Icons
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();
@@ -21,10 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.AppCore.init();
     }
 
-    // 3. Initialize the profile banner animation (Three.js)
-    if (window.AppBanner) {
-        window.AppBanner.init();
-    }
 
     // 4. Initialize GSAP Animation Timelines & ScrollTriggers
     if (window.AppAnimations) {
@@ -57,7 +64,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 11. Index + chapter router (last: every section has been measured while visible)
+    // 10b. Playful interactions (pause button, confetti bursts, hero photo)
+    if (window.AppFun) {
+        window.AppFun.init();
+    }
+
+    // 10c. Animated favicon + "come back" tab title
+    if (window.AppFavicon) {
+        window.AppFavicon.init();
+    }
+
+    // 11. Fullscreen menu
     if (window.AppMenu) {
         window.AppMenu.init();
     }
