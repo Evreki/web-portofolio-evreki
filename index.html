@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Theme: follows the system by default; a saved override ("light"/"dark") is applied before first paint.
-         The "js" class lets CSS hide things (loader, reveals) only when the script will bring them back. -->
+         The "js" class and data-phase let CSS switch to the explorable world only when the script will run it. -->
     <meta name="color-scheme" content="light dark">
     <script>
         document.documentElement.classList.add('js');
+        document.documentElement.dataset.phase = 'intro';
         try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}
     </script>
     <title>Evreki Wan Refanja | Software Engineer</title>
@@ -28,6 +29,8 @@
     <script src="js/theme.js" defer></script>
     <script src="js/menu.js" defer></script>
     <script src="js/modal.js" defer></script>
+    <script src="js/blocks.js" defer></script>
+    <script src="js/world.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -77,7 +80,7 @@
 <symbol id="px-coin" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M2 0h4v1h-4zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h4v1h-4z'/><path fill='#FCDB3A' d='M2 1h4v1h-4zM1 2h1v1h-1zM3 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM1 4h3v1h-3zM5 4h1v1h-1zM1 5h5v1h-5zM2 6h1v1h-1z'/><path fill='#FFFFFF' d='M2 2h1v1h-1zM2 3h1v1h-1z'/><path fill='#C7961B' d='M6 2h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/></symbol>
 <symbol id="px-star" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M4 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM0 2h4v1h-4zM5 2h4v1h-4zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM1 8h2v1h-2zM6 8h2v1h-2z'/><path fill='#FCDB3A' d='M4 1h1v1h-1zM4 2h1v1h-1zM1 3h7v1h-7zM2 4h2v1h-2zM5 4h2v1h-2zM3 5h3v1h-3zM2 6h2v1h-2zM5 6h2v1h-2zM2 7h1v1h-1zM6 7h1v1h-1z'/><path fill='#FFFFFF' d='M4 4h1v1h-1z'/></symbol>
 <symbol id="px-logo" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width='16' height='16' fill='#1B1B1B'/><path fill='#86D45B' d='M1 1h14v1h-14zM1 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1z'/><path fill='#5DA93A' d='M2 2h12v1h-12zM2 3h12v1h-12zM2 4h2v1h-2zM11 4h3v1h-3zM2 5h2v1h-2zM11 5h3v1h-3zM2 6h2v1h-2zM6 6h8v1h-8zM2 7h2v1h-2zM10 7h4v1h-4zM2 8h2v1h-2zM10 8h4v1h-4zM2 9h2v1h-2zM6 9h8v1h-8zM2 10h2v1h-2zM11 10h1v1h-1zM2 11h2v1h-2zM11 11h1v1h-1zM2 12h12v1h-12zM2 13h12v1h-12z'/><path fill='#6E472B' d='M14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM14 12h1v1h-1zM14 13h1v1h-1zM1 14h14v1h-14z'/><path fill='#4FE0D6' d='M12 10h2v1h-2zM12 11h2v1h-2z'/></symbol>
-<symbol id="px-cube" viewBox="0 0 16 16"><path d="M8 1 15 4.5 8 8 1 4.5Z" fill="#6DBE45"/><path d="M1 4.5 8 8v7l-7-3.5Z" fill="#A0714A"/><path d="m8 8 7-3.5v7L8 15Z" fill="#6E472B"/><path d="M1 4.5 8 8v2.2L1 6.7Z" fill="#4C9130"/><path d="m8 8 7-3.5v2.2L8 10.2Z" fill="#3F7D27"/><path d="M8 1 15 4.5v7L8 15l-7-3.5v-7Z M1 4.5 8 8l7-3.5M8 8v7" fill="none" stroke="#1B1B1B" stroke-width=".7" stroke-linejoin="round"/></symbol>
+<symbol id="px-tree" viewBox="0 0 10 14" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M2 0h6v1h-6zM1 1h1v1h-1zM8 1h1v1h-1zM0 2h1v6h-1zM9 2h1v6h-1zM1 8h3v1h-3zM6 8h3v1h-3zM3 9h1v5h-1zM6 9h1v5h-1z'/><path fill='#3F8A27' d='M2 1h6v1h-6zM1 2h8v6h-8zM2 8h1v-1h-1z'/><path fill='#5DA93A' d='M2 2h3v1h-3zM1 3h3v2h-3zM5 3h2v1h-2zM6 5h2v1h-2zM2 6h2v1h-2z'/><path fill='#86D45B' d='M2 2h1v1h-1zM1 3h1v1h-1zM6 3h1v1h-1z'/><path fill='#6E472B' d='M4 8h2v6h-2z'/><path fill='#8B5E3C' d='M4 9h1v5h-1z'/></symbol>
 </defs></svg>
 
     <!-- Sky: drifting block clouds by day, stars by night (decorative, fixed behind the page) -->
@@ -88,19 +91,56 @@
         <span class="cloud cloud--3"></span>
     </div>
 
-    <div id="scroll-progress" aria-hidden="true"></div>
+    
     <div id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-circle-check"/></svg> <span id="toast-msg"></span></div>
 
-    <!-- World gate: loader, then the block wall drops away to reveal the page -->
-    <div class="world-gate" id="world-gate" aria-hidden="true">
-        <div class="gate-blocks"></div>
-        <div class="gate-loader">
-            <svg class="gate-logo"><use href="#px-logo"/></svg>
-            <p class="gate-title">Generating world</p>
-            <div class="gate-bar"><span class="gate-bar-fill"></span></div>
-            <p class="gate-text">Loading profile…</p>
-        </div>
+
+    <!-- ===================== WORLD (intro + planet + location bar) =====================
+         With JS the page becomes a small planet: each section is a place you travel to.
+         Without JS everything below stays one normal scrolling page. -->
+    <div class="intro-cubes" aria-hidden="true">
+        <span class="block-icon" data-block="grass" style="--x:9%;--y:34%;--z:64px;--d:-0.4s"></span>
+        <span class="block-icon" data-block="oreDiamond" style="--x:83%;--y:30%;--z:50px;--d:-1.6s"></span>
+        <span class="block-icon" data-block="log" style="--x:17%;--y:66%;--z:42px;--d:-2.2s"></span>
+        <span class="block-icon" data-block="goldBlock" style="--x:78%;--y:62%;--z:46px;--d:-0.9s"></span>
+        <span class="block-icon" data-block="brick" style="--x:4%;--y:82%;--z:38px;--d:-2.8s"></span>
+        <span class="block-icon" data-block="ice" style="--x:91%;--y:80%;--z:40px;--d:-1.2s"></span>
+        <span class="block-icon" data-block="amethyst" style="--x:26%;--y:46%;--z:30px;--d:-3.1s"></span>
+        <span class="block-icon" data-block="bookshelf" style="--x:71%;--y:44%;--z:32px;--d:-2s"></span>
     </div>
+    <section class="intro" id="intro" aria-label="Welcome">
+        <p class="stone-title" aria-label="Evreki Refanja">
+            <span data-text="EVREKI" aria-hidden="true">EVREKI</span>
+            <span data-text="REFANJA" aria-hidden="true">REFANJA</span>
+        </p>
+        <p class="intro-sub">A software engineer building web &amp; mobile apps, block by block.</p>
+        <div class="intro-actions">
+            <button type="button" class="px-btn px-btn--green intro-start" id="intro-start" autofocus>
+                <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg> Start exploring
+            </button>
+            <p class="intro-hint" aria-hidden="true">Press <kbd>Enter</kbd> · then use <kbd>←</kbd> <kbd>→</kbd> or <kbd>1</kbd>–<kbd>8</kbd></p>
+        </div>
+    </section>
+
+    <div class="planet" id="planet" aria-hidden="true">
+        <div class="planet-spin" id="planet-spin">
+            <div class="planet-idle" id="planet-idle">
+                <canvas class="planet-ground" id="planet-ground" width="8" height="8"></canvas>
+                <div class="planet-pins" id="planet-pins"></div>
+            </div>
+        </div>
+        <span class="planet-shade"></span>
+    </div>
+
+    <nav class="hud" id="hud" aria-label="World locations">
+        <button type="button" class="px-btn px-btn--icon hud-arrow" data-step="-1" aria-label="Previous location"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+        <div class="hud-center">
+            <p class="sr-only" id="hud-label" aria-live="polite"></p>
+            <div class="hud-xp" aria-hidden="true"><span class="hud-xp-bar" id="hud-xp"></span><b class="hud-lv" id="hud-lv">0</b></div>
+            <ol class="hud-slots" id="hud-slots"></ol>
+        </div>
+        <button type="button" class="px-btn px-btn--icon hud-arrow" data-step="1" aria-label="Next location"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+    </nav>
 
     <!-- ===================== TOP BAR ===================== -->
     <header class="topbar">
@@ -159,16 +199,19 @@
         <!-- ===================== HERO ===================== -->
         <section class="hero" id="hero-section" aria-label="Profile">
             <div class="hero-items" aria-hidden="true">
-                <svg class="float-item fi--cube"><use href="#px-cube"/></svg>
+                <span class="float-item fi--cube block-icon" data-block="grass"></span>
+                <span class="float-item fi--block2 block-icon" data-block="diamondBlock"></span>
+                <span class="float-item fi--block3 block-icon" data-block="log"></span>
                 <svg class="float-item fi--gem"><use href="#px-gem"/></svg>
                 <svg class="float-item fi--heart"><use href="#px-heart"/></svg>
                 <svg class="float-item fi--star"><use href="#px-star"/></svg>
-                <svg class="float-item fi--coin"><use href="#px-coin"/></svg>
+                <span class="float-item fi--coin block-icon" data-block="goldBlock"></span>
             </div>
 
             <div class="hero-grid">
                 <div class="hero-text">
-                    <p class="hero-kicker"><svg class="ic"><use href="#i-pickaxe"/></svg> Player one has joined</p>
+                    <p class="hero-kicker"><svg class="ic"><use href="#i-pickaxe"/></svg> Evreki joined the game</p>
+                    <p class="hero-hearts" aria-hidden="true"><svg><use href="#px-heart"/></svg><svg><use href="#px-heart"/></svg><svg><use href="#px-heart"/></svg><svg><use href="#px-heart"/></svg><svg><use href="#px-heart"/></svg><span>Lv 24 · Builder class</span></p>
                     <h1 class="hero-title">
                         <span class="ht-word" style="--i:0">Evreki</span>
                         <span class="ht-word" style="--i:1">Wan</span>
@@ -212,52 +255,39 @@
             <div class="ground" aria-hidden="true"></div>
         </section>
 
-        <!-- Crossing marquee bands -->
-        <div class="marquee-bands" aria-hidden="true">
-            <div class="marquee-band marquee-band--a">
-                <div class="marquee-track">
-                    <span>LARAVEL ◆ CODEIGNITER ◆ GOLANG ◆ VUE.JS ◆ REACT ◆ FLUTTER ◆ MYSQL ◆ POSTGRESQL ◆ FIREBASE ◆&nbsp;</span>
-                    <span>LARAVEL ◆ CODEIGNITER ◆ GOLANG ◆ VUE.JS ◆ REACT ◆ FLUTTER ◆ MYSQL ◆ POSTGRESQL ◆ FIREBASE ◆&nbsp;</span>
-                </div>
-            </div>
-            <div class="marquee-band marquee-band--b">
-                <div class="marquee-track">
-                    <span>WEB DEV ★ MOBILE DEV ★ FULLSTACK ★ REST API ★ GIS ★ UI/UX ★ CLEAN CODE ★&nbsp;</span>
-                    <span>WEB DEV ★ MOBILE DEV ★ FULLSTACK ★ REST API ★ GIS ★ UI/UX ★ CLEAN CODE ★&nbsp;</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===================== STATS (hotbar) ===================== -->
-        <section class="hotbar reveal" aria-label="Highlights">
-            <div class="slot" style="--i:0">
-                <svg class="slot-item" aria-hidden="true"><use href="#px-cube"/></svg>
-                <span class="slot-num"><span class="stat-number" data-target="3">3</span>+</span>
-                <span class="slot-label">Projects shipped</span>
-            </div>
-            <div class="slot" style="--i:1">
-                <svg class="slot-item" aria-hidden="true"><use href="#px-coin"/></svg>
-                <span class="slot-num"><span class="stat-number" data-target="3">3</span></span>
-                <span class="slot-label">Work experiences</span>
-            </div>
-            <div class="slot" style="--i:2">
-                <svg class="slot-item" aria-hidden="true"><use href="#px-star"/></svg>
-                <span class="slot-num"><span class="stat-number" data-target="4">4</span>+</span>
-                <span class="slot-label">Certificates earned</span>
-            </div>
-            <div class="slot" style="--i:3">
-                <svg class="slot-item" aria-hidden="true"><use href="#px-heart"/></svg>
-                <span class="slot-num"><span class="stat-number" data-target="100">100</span>%</span>
-                <span class="slot-label">Passion &amp; dedication</span>
-            </div>
-        </section>
+        
+        
 
         <!-- ===================== ABOUT ===================== -->
         <section id="about" class="panel panel--grass reveal">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">02</span>
-                <h2 class="panel-title">About</h2>
+                <h2 class="panel-title"><small class="panel-kicker">Player stats</small>About</h2>
             </div>
+
+                <!-- stats -->
+                <div class="hotbar reveal-item" role="group" aria-label="Highlights">
+                    <div class="slot" style="--i:0">
+                        <span class="slot-item block-icon" data-block="brick" aria-hidden="true"></span>
+                        <span class="slot-num"><span class="stat-number" data-target="3">3</span>+</span>
+                        <span class="slot-label">Projects shipped</span>
+                    </div>
+                    <div class="slot" style="--i:1">
+                        <span class="slot-item block-icon" data-block="oreGold" aria-hidden="true"></span>
+                        <span class="slot-num"><span class="stat-number" data-target="3">3</span></span>
+                        <span class="slot-label">Work experiences</span>
+                    </div>
+                    <div class="slot" style="--i:2">
+                        <span class="slot-item block-icon" data-block="goldBlock" aria-hidden="true"></span>
+                        <span class="slot-num"><span class="stat-number" data-target="4">4</span>+</span>
+                        <span class="slot-label">Certificates earned</span>
+                    </div>
+                    <div class="slot" style="--i:3">
+                        <span class="slot-item block-icon" data-block="redstoneBlock" aria-hidden="true"></span>
+                        <span class="slot-num"><span class="stat-number" data-target="100">100</span>%</span>
+                        <span class="slot-label">Passion &amp; dedication</span>
+                    </div>
+                </div>
             <div class="about-layout">
                 <div class="about-main">
                     <div class="about-text reveal-item">
@@ -300,7 +330,7 @@
         <section id="experience" class="panel panel--stone reveal">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">03</span>
-                <h2 class="panel-title">Experience</h2>
+                <h2 class="panel-title"><small class="panel-kicker">Quest log</small>Experience</h2>
                 <span class="panel-chip">3 positions</span>
             </div>
 
@@ -372,7 +402,7 @@
         <section id="journey" class="panel panel--plank reveal">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">04</span>
-                <h2 class="panel-title">Education</h2>
+                <h2 class="panel-title"><small class="panel-kicker">Training grounds</small>Education</h2>
             </div>
             <div class="edu-list">
                 <article class="edu-item reveal-item">
@@ -400,7 +430,7 @@
         <section id="projects" class="panel panel--diamond reveal carousel" aria-roledescription="carousel" aria-labelledby="projects-title">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">05</span>
-                <h2 class="panel-title" id="projects-title">Featured projects</h2>
+                <h2 class="panel-title" id="projects-title"><small class="panel-kicker">Crafted items</small>Featured projects</h2>
                 <div class="carousel-controls">
                     <button type="button" class="px-btn px-btn--icon" data-direction="previous" aria-label="Previous project"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
                     <button type="button" class="px-btn px-btn--icon" data-direction="next" aria-label="Next project"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
@@ -464,7 +494,7 @@
         <section id="skills" class="panel panel--gold reveal">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">06</span>
-                <h2 class="panel-title">Skills</h2>
+                <h2 class="panel-title"><small class="panel-kicker">Inventory</small>Skills</h2>
             </div>
             <div class="skills-grid">
                 <div class="card skill-card reveal-item" style="--bar: var(--emerald)">
@@ -513,7 +543,7 @@
         <section id="certificates" class="panel panel--redstone reveal carousel" aria-roledescription="carousel" aria-labelledby="certs-title">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">07</span>
-                <h2 class="panel-title" id="certs-title">Licenses &amp; certifications</h2>
+                <h2 class="panel-title" id="certs-title"><small class="panel-kicker">Achievements</small>Licenses &amp; certifications</h2>
                 <div class="carousel-controls">
                     <button type="button" class="px-btn px-btn--icon" data-direction="previous" aria-label="Previous certificate"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
                     <button type="button" class="px-btn px-btn--icon" data-direction="next" aria-label="Next certificate"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
@@ -549,7 +579,7 @@
         <section id="contact" class="panel panel--lapis reveal">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">08</span>
-                <h2 class="panel-title">Get in touch</h2>
+                <h2 class="panel-title"><small class="panel-kicker">Trading post</small>Get in touch</h2>
             </div>
             <div class="contact-grid">
                 <div class="card contact-info reveal-item">
@@ -613,8 +643,6 @@
             </div>
         </div>
     </footer>
-
-    <button type="button" id="back-to-top" class="px-btn px-btn--icon px-btn--gold" aria-label="Back to top"><svg class="ic"><use href="#i-arrow-up"/></svg></button>
 
     <!-- ===================== PROJECT DETAIL (native modal dialog) ===================== -->
     <dialog id="project-modal" class="modal" aria-labelledby="modal-title" closedby="any">

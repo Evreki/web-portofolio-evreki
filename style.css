@@ -232,25 +232,8 @@ p { text-wrap: pretty; }
 .menu-btn-icon { display: grid; gap: 3px; }
 .menu-btn-icon span { display: block; width: 16px; height: 3px; background: currentColor; box-shadow: 1px 1px 0 rgb(0 0 0 / 0.35); }
 
-#scroll-progress {
-    position: fixed;
-    inset: 0 0 auto;
-    height: 6px;
-    z-index: 60;
-    background: repeating-linear-gradient(90deg, var(--emerald) 0 18px, #7BE07F 18px 20px);
-    border-bottom: 2px solid var(--ink);
-    transform-origin: 0 50%;
-    scale: 0 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-        #scroll-progress { animation: grow-progress auto linear both; animation-timeline: scroll(root); }
-    }
-}
-@keyframes grow-progress { from { scale: 0 1; } to { scale: 1 1; } }
-
 /* ── 7. PAGE LAYOUT ────────────────────────────────────────── */
-.page > :not(.hero):not(.marquee-bands) { width: min(1160px, 100% - 32px); margin-inline: auto; }
+.page > :not(.hero) { width: min(1160px, 100% - 32px); margin-inline: auto; }
 .page { display: flex; flex-direction: column; gap: 40px; padding-bottom: 64px; }
 
 /* ── 8. HERO ───────────────────────────────────────────────── */
@@ -329,15 +312,19 @@ p { text-wrap: pretty; }
 /* floating pixel items */
 .hero-items { position: absolute; inset: 0; pointer-events: none; }
 .float-item { position: absolute; width: 48px; height: 48px; filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.3)); }
-.fi--cube  { left: 4%;  top: 20%; width: 56px; height: 56px; }
+.fi--cube  { left: 4%;  top: 20%; width: 56px; height: 60px; }
+.fi--block2 { right: 3%; top: 14%; width: 40px; height: 43px; }
+.fi--block3 { left: 30%; top: 6%; width: 34px; height: 37px; }
 .fi--gem   { left: 46%; top: 16%; width: 40px; }
 .fi--heart { right: 5%; top: 42%; width: 40px; }
 .fi--star  { left: 40%; bottom: 120px; width: 44px; }
-.fi--coin  { right: 38%; top: 30%; width: 34px; }
+.fi--coin  { right: 38%; top: 30%; width: 34px; height: 37px; }
 @media (prefers-reduced-motion: no-preference) {
     .float-item { animation: bob 3.2s ease-in-out infinite; }
     .fi--gem   { animation-delay: -0.8s; animation-duration: 2.8s; }
     .fi--heart { animation-delay: -1.6s; }
+    .fi--block2 { animation-delay: -2.1s; animation-duration: 3.8s; }
+    .fi--block3 { animation-delay: -1.1s; animation-duration: 2.9s; }
     .fi--star  { animation: bob 3.6s ease-in-out -0.4s infinite, spin-y 4s linear infinite; }
     .fi--coin  { animation: spin-y 2.4s linear infinite; }
 }
@@ -477,20 +464,12 @@ p { text-wrap: pretty; }
 }
 @keyframes spin { to { rotate: 360deg; } }
 
-/* ── 10. MARQUEE BANDS ─────────────────────────────────────── */
-.marquee-bands { position: relative; margin-block: -8px 8px; overflow: clip; padding-block: 18px; }
-.marquee-band { border-block: var(--bw) solid var(--ink); overflow: hidden; font-family: var(--font-px); font-weight: 700; }
-.marquee-band--a { background: #241339; color: var(--gold); rotate: -1.8deg; position: relative; z-index: 1; }
-.marquee-band--b { background: linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2)), var(--tex-stone) 0 0 / 48px 48px; color: #FFFFFF; text-shadow: 2px 2px 0 var(--ink); rotate: 1.6deg; margin-top: -6px; }
-.marquee-track { display: flex; width: max-content; padding: 8px 0; font-size: clamp(1.1rem, 2.2vw, 1.6rem); white-space: nowrap; }
-@media (prefers-reduced-motion: no-preference) {
-    .marquee-band--a .marquee-track { animation: marquee 28s linear infinite; }
-    .marquee-band--b .marquee-track { animation: marquee 24s linear infinite reverse; }
-}
+/* ── 10. TICKER KEYFRAMES ──────────────────────────────────── */
 @keyframes marquee { to { translate: -50% 0; } }
 
 /* ── 11. HOTBAR (stats) ────────────────────────────────────── */
 .hotbar {
+    margin-bottom: clamp(20px, 3vw, 28px);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
@@ -511,7 +490,7 @@ p { text-wrap: pretty; }
     transition: background-color 0.2s;
 }
 @media (hover: hover) { .slot:hover { background: light-dark(#A0A0A0, #4A4A57); } }
-.slot-item { width: 46px; height: 46px; filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.35)); }
+.slot-item { width: 46px; height: 50px; filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.35)); }
 .slot-num { font-family: var(--font-px); font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1; text-shadow: 3px 3px 0 #2A2A2A; }
 .slot-label { font-family: var(--font-px); font-size: 0.95rem; color: #F1F1F1; text-shadow: 2px 2px 0 #2A2A2A; }
 
@@ -539,8 +518,16 @@ p { text-wrap: pretty; }
     margin: 0 calc(clamp(16px, 3vw, 32px) * -1) clamp(18px, 3vw, 28px);
     padding: 14px clamp(16px, 3vw, 32px);
     border-bottom: var(--bw) solid var(--ink);
-    background: linear-gradient(var(--shade), var(--shade)), var(--tex-plank) 0 0 / 64px 64px;
+    image-rendering: pixelated;
+    background: linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.12)), linear-gradient(var(--shade), var(--shade)), var(--head-tex, var(--tex-plank)) 0 0 / 64px 64px;
 }
+/* every section has its own block for a roof (textures from js/blocks.js; planks until then) */
+#about .panel-head        { --head-tex: var(--tex-log); }
+#experience .panel-head   { --head-tex: var(--tex-cobble); }
+#journey .panel-head      { --head-tex: var(--tex-bookshelf); }
+#skills .panel-head       { --head-tex: var(--tex-ore-diamond); }
+#certificates .panel-head { --head-tex: var(--tex-brick); }
+#contact .panel-head      { --head-tex: var(--tex-water); }
 .panel-num {
     display: grid;
     place-items: center;
@@ -859,18 +846,7 @@ p { text-wrap: pretty; }
 .footer-copy { color: #D6D6D6; font-size: 0.92rem; }
 .footer-social { display: flex; gap: 8px; }
 
-/* ── 19. BACK TO TOP + TOAST ───────────────────────────────── */
-#back-to-top {
-    position: fixed;
-    right: 18px;
-    bottom: 18px;
-    z-index: 40;
-    opacity: 0;
-    translate: 0 20px;
-    pointer-events: none;
-    transition: opacity 0.3s, translate 0.3s var(--ease-out);
-}
-#back-to-top.is-visible { opacity: 1; translate: 0 0; pointer-events: auto; }
+/* ── 19. TOAST ───────────────────────────────── */
 #toast {
     position: fixed;
     left: 50%;
@@ -1017,52 +993,6 @@ dialog::backdrop { background: rgb(8 10 24 / 0); }
 .lightbox-caption { margin-top: 10px; text-align: center; color: #FFFFFF; font-family: var(--font-px); }
 .lightbox-close { position: absolute; top: -8px; right: 0; z-index: 1; }
 
-/* ── 21. WORLD GATE (loader + block wall) ──────────────────── */
-.world-gate { display: none; }
-.js .world-gate {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-}
-.world-gate.is-done { display: none; }
-.gate-blocks { position: absolute; inset: 0; display: flex; }
-.gate-col {
-    flex: 1;
-    border-right: 2px solid rgb(0 0 0 / 0.35);
-    background: linear-gradient(rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.38)), var(--tex-dirt) 0 0 / 64px 64px;
-    transition: translate 0.75s cubic-bezier(0.55, 0, 0.85, 0.35);
-    transition-delay: var(--delay, 0s);
-}
-.world-gate.is-opening .gate-col { translate: 0 calc(100% + 40px); }
-.gate-loader {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    gap: 12px;
-    padding: 24px 28px;
-    color: #FFFFFF;
-    font-family: var(--font-px);
-    text-align: center;
-    transition: opacity 0.3s, scale 0.3s var(--ease-out);
-}
-.world-gate.is-opening .gate-loader { opacity: 0; scale: 0.9; }
-.gate-logo { width: 72px; height: 72px; }
-@media (prefers-reduced-motion: no-preference) { .gate-logo { animation: bob 1s ease-in-out infinite; } }
-.gate-title { font-size: 1.6rem; font-weight: 700; text-shadow: 3px 3px 0 #000; }
-.gate-bar { width: min(320px, 70vw); height: 18px; border: 3px solid #FFFFFF; background: #222; }
-.gate-bar-fill {
-    display: block;
-    height: 100%;
-    background: repeating-linear-gradient(90deg, var(--emerald) 0 14px, #7BE07F 14px 16px);
-    transform-origin: 0 50%;
-    scale: 0 1;
-    transition: scale 0.25s steps(4);
-}
-.gate-text { color: #CFCFCF; }
-
 /* ── 22. REVEALS (content enters as it scrolls in) ─────────────
    Hidden only when JS runs (.js); the script adds .is-in once. */
 .js .reveal, .js .reveal-item, .js .hotbar .slot { opacity: 0; transition: opacity 0.7s var(--ease-out), translate 0.8s var(--ease-out); }
@@ -1074,7 +1004,7 @@ dialog::backdrop { background: rgb(8 10 24 / 0); }
     .js .hotbar .slot { translate: 0 22px; }
     .js .reveal.is-in, .js .reveal-item.is-in, .js .hotbar.is-in .slot { translate: 0 0; }
 }
-/* hero entrance after the gate opens */
+/* hero entrance once you arrive in the world */
 @media (prefers-reduced-motion: no-preference) {
     .js .ht-word { opacity: 0; translate: 0 -70px; }
     .js .hero-photo-wrap { opacity: 0; translate: 0 80px; }
@@ -1092,6 +1022,7 @@ dialog::backdrop { background: rgb(8 10 24 / 0); }
     height: 40px;
     border: 3px solid var(--ink);
     background: var(--tex) 0 0 / 100% 100%;
+    image-rendering: pixelated;
     box-shadow: inset 3px 3px 0 rgb(255 255 255 / 0.25), inset -3px -3px 0 rgb(0 0 0 / 0.25);
 }
 .fx-bit { position: absolute; width: 10px; height: 10px; background: var(--c); box-shadow: 0 0 0 2px var(--ink); }
@@ -1129,11 +1060,570 @@ dialog::backdrop { background: rgb(8 10 24 / 0); }
     .page { gap: 28px; }
 }
 
-/* ── 25. PERFORMANCE ───────────────────────────────────────── */
-/* looping decorations pause while their block is off screen (js/main.js) */
-.is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
-
 /* grid/flex children never grow past their track because of long or
    non-wrapping content (tickers, long e-mails, URLs) */
 .about-main, .about-photo, .hero-text, .hero-photo-wrap, .contact-info, .contact-form, .skill-card, .exp-body, .panel-head > * { min-width: 0; }
 .about-text, .detail, .exp-company, .exp-meta { overflow-wrap: anywhere; }
+
+/* ── 25. WORLD: intro, planet, then walking inside the world ──
+   Only when js/world.js runs (<html data-phase="intro|zoom|explore">).
+   Sizes (--D planet, --R surface radius, --b block, --horizon, --s / --ty
+   intro scale + offset) are set by the script from the viewport. */
+.intro, .planet, .hud { display: none; }
+:root[data-phase] { overflow: hidden; overscroll-behavior: none; }
+
+/* intro: stone title, tagline, start button */
+[data-phase] .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(7dvh, 32px) 16px max(5dvh, 24px);
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.6s, translate 0.9s cubic-bezier(0.7, 0, 0.25, 1);
+}
+[data-phase="intro"] .intro > * { pointer-events: auto; }
+[data-phase="zoom"] .intro { opacity: 0; translate: 0 -30dvh; }
+[data-phase="explore"] .intro { display: none; }
+
+.stone-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.3em;
+    font-family: var(--font-px);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 1rem + 7.5vw, 6.8rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+}
+/* the span is the extruded side of the letters, ::after the textured stone face */
+.stone-title span {
+    position: relative;
+    color: #8E8E8E;
+    text-shadow: 0 2px 0 #7E7E7E, 0 4px 0 #727272, 0 6px 0 #666666, 0 8px 0 #595959, 0 10px 0 #3A3A3A, 0 18px 16px rgb(0 0 0 / 0.2);
+}
+.stone-title span::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    background: linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.4)), var(--tex-stone) 0 0 / 0.42em 0.42em;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 1.5px rgb(40 40 40 / 0.55);
+}
+.intro-sub {
+    margin-top: 22px;
+    max-width: 34ch;
+    font-family: var(--font-px);
+    font-weight: 600;
+    font-size: clamp(1.05rem, 0.85rem + 0.9vw, 1.5rem);
+    line-height: 1.35;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.4);
+    text-wrap: balance;
+}
+.intro-actions { margin-top: auto; display: grid; justify-items: center; gap: 12px; }
+.intro-start { font-size: 1.15rem; padding-inline: 22px; }
+.intro-hint { font-family: var(--font-px); font-size: 0.9rem; color: #FFFFFF; text-shadow: 1px 1px 0 rgb(0 0 0 / 0.5); }
+.intro-hint kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 5px;
+    border: 2px solid var(--ink);
+    background: #E9E9E9;
+    color: var(--ink);
+    font: inherit;
+    text-shadow: none;
+    box-shadow: inset -2px -2px 0 #A9A9A9;
+}
+@media (prefers-reduced-motion: no-preference) {
+    [data-phase="intro"] .intro-start { animation: nudge 1.6s ease-in-out 1.2s infinite; }
+}
+@keyframes nudge { 50% { translate: 0 -5px; } }
+
+/* the planet: one big painted canvas; in the intro it is scaled down to a small globe */
+[data-phase] .planet {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--horizon) - var(--D));
+    z-index: 1;
+    display: block;
+    width: var(--D);
+    height: var(--D);
+    margin-left: calc(var(--D) / -2);
+    transition: transform 1.15s cubic-bezier(0.7, 0, 0.25, 1);
+}
+[data-phase="intro"] .planet { transform: translateY(var(--ty)) scale(var(--s)); cursor: pointer; }
+.planet-spin, .planet-idle { position: absolute; inset: 0; }
+.planet-spin { transition: rotate 0.75s cubic-bezier(0.65, 0, 0.35, 1); }
+.planet-ground {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+.planet.is-painted .planet-ground { opacity: 1; }
+.planet-shade {
+    position: absolute;
+    inset: calc(var(--D) / 2 - var(--R));
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 34% 26%, rgb(255 255 255 / 0.2), transparent 40%),
+        radial-gradient(circle, transparent 56%, rgb(0 0 0 / 0.34) 100%);
+}
+
+/* things standing on the surface: one sign per location, trees between */
+.pin-arm { position: absolute; left: 50%; top: 50%; width: 0; height: 0; rotate: var(--a); }
+.pin { position: absolute; left: 0; bottom: calc(var(--R) - 3px); translate: -50% 0; display: block; }
+.pin--tree { width: calc(var(--b) * 1.9); height: calc(var(--b) * 2.66); filter: drop-shadow(3px 0 0 rgb(0 0 0 / 0.18)); }
+.pin--small { width: calc(var(--b) * 1.3); height: calc(var(--b) * 1.82); }
+.pin--sign { display: grid; justify-items: center; }
+.sign-board {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 10px 3px 4px;
+    border: 3px solid var(--ink);
+    background: var(--tex-plank) 0 0 / 48px 48px;
+    color: #FFFFFF;
+    font-family: var(--font-px);
+    font-weight: 700;
+    font-size: clamp(12px, calc(var(--b) * 0.5), 17px);
+    white-space: nowrap;
+    text-shadow: 2px 2px 0 #3B2A14;
+    box-shadow: inset 2px 2px 0 rgb(255 255 255 / 0.3), inset -2px -2px 0 rgb(0 0 0 / 0.3);
+}
+.sign-board b { display: grid; place-items: center; min-width: 1.6em; border: 2px solid var(--ink); background: var(--gold); color: var(--ink); text-shadow: none; }
+.sign-post { width: 9px; height: calc(var(--b) * 0.8); border-inline: 2px solid var(--ink); background: #6E472B; }
+
+/* ── inside the world (data-phase="explore") ──
+   One screen height of page scroll per region; a CSS scroll-driven animation
+   moves the content track and the ground sideways (transform only), the
+   background hills slower for depth. --last = regions − 1 (set by js/world.js). */
+:root[data-phase] {
+    --ground: clamp(104px, 15vh, 150px);
+    --gb: clamp(30px, 3.4vw, 46px);
+    --actor: clamp(76px, 11.5vh, 112px);
+}
+:root[data-phase="explore"] { overflow: hidden auto; scrollbar-width: none; scroll-snap-type: y proximity; scroll-padding-top: 0; }
+:root[data-phase="explore"]::-webkit-scrollbar { display: none; }
+.world-steps { display: none; }
+[data-phase="explore"] .world-steps { display: block; }
+.world-steps > div { height: 100vh; scroll-snap-align: start; }
+
+/* diving in: the planet grows past the screen, then the world rises */
+[data-phase="zoom"] .planet { transform: scale(1.35); transition-duration: 1.3s; }
+[data-phase="explore"] .planet { opacity: 0; transition: opacity 0.7s; }
+
+/* background hills (two parallax layers) */
+.world-layer, .world-ground, .chase { display: none; }
+[data-phase] .world-layer {
+    position: fixed;
+    left: 0;
+    z-index: 1;
+    display: block;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    background-size: auto 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+    transition: opacity 0.9s 0.1s, translate 1.1s var(--ease-out) 0.1s;
+}
+.bg-far { bottom: calc(var(--ground) - 24px); height: 30vh; width: calc(100vw * (1 + var(--last) * 0.15)); }
+.bg-mid { bottom: calc(var(--ground) - 12px); height: 19vh; width: calc(100vw * (1 + var(--last) * 0.45)); }
+[data-phase="intro"] .world-layer, [data-phase="zoom"] .world-layer { opacity: 0; translate: 0 45%; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .world-layer { filter: brightness(0.42) saturate(0.8); }
+@media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .world-layer { filter: brightness(0.42) saturate(0.8); }
+}
+
+/* the ground: one strip per region, rows of that region's blocks */
+[data-phase] .world-ground {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+    display: block;
+    height: var(--ground);
+    transition: translate 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-phase="intro"] .world-ground { visibility: hidden; translate: 0 115%; }
+[data-phase="zoom"] .world-ground { translate: 0 115%; }
+.terrain { display: flex; width: calc(100vw * (var(--last) + 1)); height: 100%; }
+.zone {
+    position: relative;
+    flex: 0 0 100vw;
+    height: 100%;
+    border-top: 3px solid var(--ink);
+    background:
+        linear-gradient(transparent 35%, rgb(0 0 0 / 0.4)),
+        var(--top) 0 0 / var(--gb) var(--gb) repeat-x,
+        var(--mid) 0 var(--gb) / var(--gb) var(--gb) repeat-x,
+        var(--mid) 0 calc(var(--gb) * 2) / var(--gb) var(--gb) repeat-x,
+        var(--deep) 0 0 / var(--gb) var(--gb);
+    image-rendering: pixelated;
+}
+.gblock {
+    position: absolute;
+    width: var(--gb);
+    height: var(--gb);
+    background: var(--t) 0 0 / 100% 100%;
+    image-rendering: pixelated;
+    box-shadow: inset 2px 2px 0 rgb(255 255 255 / 0.2), inset -2px -2px 0 rgb(0 0 0 / 0.28);
+}
+.gblock--in { box-shadow: none; }
+.zone-sign { --b: var(--gb); position: absolute; left: 4%; bottom: 100%; display: grid; justify-items: center; }
+.zone-tree { position: absolute; bottom: calc(100% - 2px); width: calc(var(--gb) * 2.2); height: calc(var(--gb) * 3.1); translate: -50% 0; filter: drop-shadow(4px 0 0 rgb(0 0 0 / 0.2)); }
+.zone-tree--small { width: calc(var(--gb) * 1.5); height: calc(var(--gb) * 2.1); }
+.zone-tree--snowy { filter: saturate(0.45) brightness(1.15) drop-shadow(4px 0 0 rgb(0 0 0 / 0.2)); }
+
+/* the content track: every section is one screen wide */
+[data-phase] .page {
+    position: fixed;
+    top: calc(var(--top-h) + 22px);
+    bottom: calc(var(--ground) + var(--actor) + 10px);
+    left: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: calc(100vw * (var(--last) + 1));
+    gap: 0;
+    padding: 0;
+    transition: opacity 0.6s 0.2s, translate 0.9s var(--ease-out) 0.2s;
+}
+[data-phase="intro"] .page, [data-phase="zoom"] .page { visibility: hidden; opacity: 0; translate: 0 60px; }
+[data-phase] .page > section {
+    flex: none;
+    width: min(1160px, 100vw - 32px);
+    margin-inline: calc((100vw - min(1160px, 100vw - 32px)) / 2);
+    max-height: 100%;
+    overflow-y: auto;
+    /* a game-style bar inside the dark windows */
+    --scrollbar-thumb: #5FC21E;
+    --scrollbar-track: #1E1E24;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+/* the hero has no window around it: no bar floating in the sky */
+[data-phase] .page > .hero { width: 100vw; margin-inline: 0; padding: 8px 0 12px; scrollbar-width: none; }
+[data-phase] .page > section:focus { outline: none; }
+[data-phase] .hero .hero-text { padding-bottom: 8px; }
+[data-phase] .hero .ground,
+[data-phase] .footer { display: none; }
+
+@keyframes walk { to { transform: translateX(calc(-100vw * var(--last))); } }
+@keyframes walk-mid { to { transform: translateX(calc(-100vw * var(--last) * 0.45)); } }
+@keyframes walk-far { to { transform: translateX(calc(-100vw * var(--last) * 0.15)); } }
+@supports ((animation-timeline: scroll()) and (animation-range: entry)) {
+    [data-phase="explore"] :is(.page, .terrain) { animation: walk linear both; animation-timeline: scroll(root); }
+    @media (prefers-reduced-motion: no-preference) {
+        [data-phase="explore"] .bg-mid { animation: walk-mid linear both; animation-timeline: scroll(root); }
+        [data-phase="explore"] .bg-far { animation: walk-far linear both; animation-timeline: scroll(root); }
+    }
+}
+
+/* ── the chase: a zombie after a farmer, running along the ground ── */
+[data-phase] .chase {
+    position: fixed;
+    left: 0;
+    bottom: calc(var(--ground) - 1px);
+    z-index: 4;
+    display: block;
+    width: 100%;
+    height: var(--actor);
+    pointer-events: none;
+    transition: opacity 0.6s 0.6s;
+}
+[data-phase="intro"] .chase, [data-phase="zoom"] .chase { visibility: hidden; opacity: 0; }
+.chase-run { position: absolute; left: 0; bottom: 0; display: flex; align-items: flex-end; gap: calc(var(--actor) * 1.3); }
+.actor { position: relative; display: block; height: var(--actor); padding: 0; border: 0; background: none; }
+.actor--farmer { width: calc(var(--actor) / 2); }
+.actor--zombie { width: calc(var(--actor) * 22 / 32); pointer-events: auto; cursor: pointer; }
+.actor--zombie:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.farmer-face { display: block; height: 100%; }
+.actor-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.actor-svg g { transform-box: fill-box; }
+.actor-svg :is(.leg-a, .leg-b, .arm-a, .arm-b) { transform-origin: 50% 0; }
+.actor-svg .reach { transform-origin: 0 50%; }
+.bubble {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    translate: -50% -8px;
+    padding: 2px 8px;
+    border: 2px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--font-px);
+    font-weight: 700;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 var(--drop);
+    opacity: 0;
+}
+.bubble--help { background: #FFF3C4; }
+.bubble--grr { background: #D9EBCF; }
+.chase.is-saved .bubble--thanks { opacity: 1; }
+.chase.is-saved :is(.bubble--help, .bubble--grr) { visibility: hidden; }
+.chase.is-saved, .chase.is-saved * { animation-play-state: paused !important; }
+.actor--zombie { transition: rotate 0.3s, opacity 0.4s 0.4s; transform-origin: 50% 100%; }
+.chase.is-saved .actor--zombie { rotate: -90deg; opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .chase-run { animation: chase-run 16s linear infinite; }
+    .actor--farmer { animation: farmer-hop 16s linear infinite; }
+    .actor--zombie { animation: zombie-gap 16s ease-in-out infinite; }
+    .actor-svg { animation: jog 0.3s ease-in-out infinite; }
+    .actor .leg-a, .actor--farmer .arm-b { animation: stride 0.3s ease-in-out infinite alternate; }
+    .actor .leg-b, .actor--farmer .arm-a { animation: stride 0.3s ease-in-out infinite alternate-reverse; }
+    .actor--zombie .actor-svg { animation-duration: 0.45s; }
+    .actor--zombie :is(.leg-a, .leg-b) { animation-duration: 0.45s; }
+    .actor--zombie .reach-a { animation: reach 0.6s ease-in-out infinite alternate; }
+    .actor--zombie .reach-b { animation: reach 0.6s ease-in-out infinite alternate-reverse; }
+    .farmer-face { animation: look-back 16s steps(1) infinite; }
+    .bubble--help { animation: say-help 16s infinite; }
+    .bubble--grr { animation: say-grr 16s infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chase-run { left: 18vw; }
+    .bubble--help { opacity: 1; }
+}
+@keyframes chase-run { from { translate: calc(var(--actor) * -5) 0; } to { translate: calc(100vw + var(--actor)) 0; } }
+@keyframes farmer-hop {
+    0%, 40%, 47%, 72%, 78%, 100% { translate: 0 0; }
+    43.5% { translate: 0 calc(var(--actor) * -0.6); }
+    75% { translate: 0 calc(var(--actor) * -0.35); }
+}
+@keyframes zombie-gap {
+    0%, 100% { translate: 0 0; }
+    38% { translate: calc(var(--actor) * 0.9) 0; }
+    50% { translate: calc(var(--actor) * -0.3) 0; }
+    85% { translate: calc(var(--actor) * 1) 0; }
+}
+@keyframes jog { 50% { translate: 0 -3px; } }
+@keyframes stride { from { rotate: -28deg; } to { rotate: 28deg; } }
+@keyframes reach { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes look-back { 0% { scale: 1 1; } 60% { scale: -1 1; } 65% { scale: 1 1; } }
+@keyframes say-help { 0%, 14% { opacity: 0; } 16%, 34% { opacity: 1; } 36%, 100% { opacity: 0; } }
+@keyframes say-grr { 0%, 50% { opacity: 0; } 52%, 68% { opacity: 1; } 70%, 100% { opacity: 0; } }
+
+/* top bar + location bar arrive with the world */
+[data-phase] .topbar { transition: opacity 0.5s 0.3s, translate 0.7s var(--ease-out) 0.3s; }
+[data-phase="intro"] .topbar, [data-phase="zoom"] .topbar { visibility: hidden; opacity: 0; translate: 0 -130%; }
+
+[data-phase] .hud {
+    position: fixed;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 6;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    translate: -50% 0;
+    transition: opacity 0.5s 0.4s, translate 0.7s var(--ease-pop) 0.4s;
+}
+[data-phase="intro"] .hud, [data-phase="zoom"] .hud { visibility: hidden; opacity: 0; translate: -50% 150%; }
+.hud-center { display: grid; justify-items: center; gap: 6px; }
+.hud-slots { display: flex; margin: 0; padding: 3px; list-style: none; border: 3px solid var(--ink); background: #2A2A2A; box-shadow: 5px 5px 0 var(--drop); }
+.hud-slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 2px solid #3A3A3A;
+    background: #8B8B8B;
+    box-shadow: inset 3px 3px 0 #5E5E5E, inset -3px -3px 0 #B5B5B5;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+.hud-num { position: absolute; right: 3px; bottom: 0; font-family: var(--font-px); font-size: 0.72rem; color: #FFFFFF; text-shadow: 1px 1px 0 #000000; }
+.hud-slot[aria-current] { z-index: 1; background: #B9B9B9; outline: 4px solid #FFFFFF; outline-offset: -2px; }
+.hud-slot:focus-visible { outline: 4px solid var(--gold); outline-offset: -2px; }
+@media (hover: hover) { .hud-slot:hover { background: #A2A2A2; } }
+.hud-arrow { margin-bottom: 5px; }
+
+[data-phase] #toast { bottom: auto; top: calc(var(--top-h) + 26px); translate: -50% -220%; }
+[data-phase] #toast.is-shown { translate: -50% 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    [data-phase] :is(.planet, .planet-spin, .page, .hud, .intro, .topbar, .world-ground, .world-layer) { transition: none; }
+}
+
+@media (max-width: 640px) {
+    .hud-arrow { display: none; }
+    .hud-slot { width: 38px; height: 38px; }
+    [data-phase] .page { top: calc(var(--top-h) + 16px); }
+}
+@media (max-height: 560px) {
+    .intro-sub { display: none; }
+    .stone-title { font-size: clamp(2rem, 1rem + 5vw, 3.6rem); }
+}
+
+/* ── 26. BLOCKS (isometric pictures from js/blocks.js) ────────── */
+.block-icon { display: block; background: center / contain no-repeat; image-rendering: pixelated; }
+.hud-block { width: 30px; height: 32px; filter: drop-shadow(2px 2px 0 rgb(0 0 0 / 0.3)); }
+.intro-cubes { display: none; }
+[data-phase="intro"] .intro-cubes, [data-phase="zoom"] .intro-cubes { display: block; position: fixed; inset: 0; z-index: 3; pointer-events: none; transition: opacity 0.6s, scale 1s cubic-bezier(0.7, 0, 0.25, 1); }
+[data-phase="zoom"] .intro-cubes { opacity: 0; scale: 1.6; }
+.intro-cubes .block-icon {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--z);
+    height: calc(var(--z) * 1.08);
+    filter: drop-shadow(4px 6px 0 rgb(0 0 0 / 0.15));
+}
+@media (prefers-reduced-motion: no-preference) {
+    .intro-cubes .block-icon { animation: bob 4.2s ease-in-out var(--d) infinite; }
+}
+@media (max-width: 640px) {
+    .hud-block { width: 24px; height: 26px; }
+    .intro-cubes .block-icon { width: calc(var(--z) * 0.7); height: calc(var(--z) * 0.76); }
+}
+
+/* ── 27. ADVENTURE UI (inside the world) ──────────────────────
+   Sections become game windows: dark bevelled dialog boxes with a quest
+   label, quest/achievement badges, monsters to bonk and an XP bar. */
+[data-phase] .panel {
+    color-scheme: only dark;
+    color: var(--text);
+    border-color: #0E0E12;
+    background: rgb(20 16 28 / 0.9);
+    box-shadow: inset 4px 4px 0 #5A5A66, inset -4px -4px 0 #101014, 10px 10px 0 rgb(0 0 0 / 0.35);
+}
+.panel-kicker {
+    display: block;
+    margin-bottom: 2px;
+    color: #FFE45C;
+    font-size: 0.42em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #3B2A14;
+}
+.panel-kicker::before { content: '▸ '; }
+
+/* hero: one dialog window instead of loose strips */
+.hero-hearts { display: none; }
+[data-phase] .hero-text {
+    color-scheme: only dark;
+    color: var(--text);
+    width: fit-content;
+    max-width: 100%;
+    padding: clamp(14px, 2vw, 22px);
+    border: 4px solid #0E0E12;
+    background: rgb(20 16 28 / 0.86);
+    box-shadow: inset 4px 4px 0 #5A5A66, inset -4px -4px 0 #101014, 10px 10px 0 rgb(0 0 0 / 0.35);
+}
+[data-phase] .hero-kicker { padding: 0; background: none; color: #FFE45C; text-shadow: 2px 2px 0 #3B2A14; }
+[data-phase] .hero-hearts { display: flex; align-items: center; gap: 3px; margin-top: 10px; }
+.hero-hearts svg { width: 22px; height: 22px; }
+.hero-hearts span { margin-left: 10px; color: #7CFF85; font-family: var(--font-px); font-size: 0.95rem; }
+[data-phase] .hero-title { margin: 10px 0 12px; font-size: clamp(2.3rem, 5.4vw, 4.6rem); }
+[data-phase] :is(.hero-role, .hero-pitch, .hero-meta) { padding: 0; background: none; }
+[data-phase] .hero-pitch { margin-top: 8px; color: var(--text-2); }
+[data-phase] .hero-actions { margin-top: 18px; }
+[data-phase] .hero-social { display: none; }
+
+/* quests, training, achievements */
+[data-phase] :is(.exp-body, .edu-item > div)::before {
+    content: '✔ Quest complete';
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 1px 8px;
+    border: 2px solid #0E0E12;
+    background: #24461F;
+    color: #B9F5A0;
+    font-family: var(--font-px);
+    font-size: 0.85rem;
+}
+[data-phase] .exp-item:not([data-end]) .exp-body::before { content: '★ Active quest'; background: #5C430C; color: #FFE45C; }
+[data-phase] .edu-item > div::before { content: '✔ Training complete'; }
+[data-phase] .cert-card::before {
+    content: '🏆 Achievement get!';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    padding: 2px 8px;
+    border: 2px solid #0E0E12;
+    background: #1E1E24;
+    color: #FFE45C;
+    font-family: var(--font-px);
+    font-size: 0.85rem;
+    box-shadow: 3px 3px 0 rgb(0 0 0 / 0.4);
+}
+
+/* monsters standing on the ground: click them for XP */
+.mob {
+    position: absolute;
+    bottom: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    translate: -50% 0;
+    transition: opacity 0.3s, scale 0.3s var(--ease-pop);
+}
+.mob svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mob:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.mob.is-down { opacity: 0; scale: 0.2; pointer-events: none; }
+.mob--bug { width: calc(var(--gb) * 1.3); height: calc(var(--gb) * 0.75); }
+.mob--slime { width: calc(var(--gb) * 1.2); height: calc(var(--gb) * 1.1); transform-origin: 50% 100%; }
+.mob--bat { bottom: calc(100% + var(--gb) * 1.5); width: calc(var(--gb) * 1.5); height: calc(var(--gb) * 0.75); }
+.mob .wing { transform-box: fill-box; }
+.mob .wing-l { transform-origin: 100% 50%; }
+.mob .wing-r { transform-origin: 0 50%; }
+@media (prefers-reduced-motion: no-preference) {
+    .mob--bug svg { animation: crawl 7s ease-in-out infinite; }
+    .mob--slime svg { animation: slime-hop 1.6s cubic-bezier(0.3, 0, 0.4, 1) infinite; transform-origin: 50% 100%; }
+    .mob--bat svg { animation: bat-fly 5s ease-in-out infinite; }
+    .mob--bat .wing { animation: flap 0.22s steps(2) infinite alternate; }
+    .actor--farmer .sweat { animation: sweat 0.6s steps(3) infinite; }
+}
+@keyframes crawl { 0%, 100% { translate: 0 0; scale: 1 1; } 45% { translate: calc(var(--gb) * 2.4) 0; scale: 1 1; } 50% { translate: calc(var(--gb) * 2.4) 0; scale: -1 1; } 95% { translate: 0 0; scale: -1 1; } }
+@keyframes slime-hop { 0%, 100% { translate: 0 0; scale: 1.12 0.86; } 20% { scale: 0.9 1.1; } 50% { translate: 0 calc(var(--gb) * -0.9); scale: 1 1; } 80% { translate: 0 0; scale: 1.08 0.92; } }
+@keyframes bat-fly { 0%, 100% { translate: 0 0; } 25% { translate: calc(var(--gb) * -1.5) calc(var(--gb) * -0.6); } 50% { translate: calc(var(--gb) * 0.5) calc(var(--gb) * 0.3); } 75% { translate: calc(var(--gb) * 1.6) calc(var(--gb) * -0.4); } }
+@keyframes flap { from { rotate: -25deg; } to { rotate: 25deg; } }
+@keyframes sweat { 0% { translate: 0 0; opacity: 1; } 100% { translate: 0 2px; opacity: 0; } }
+
+/* the XP bar above the hotbar */
+.hud-xp { position: relative; width: 100%; height: 12px; }
+.hud-xp-bar {
+    --xp: 0;
+    position: absolute;
+    inset: 2px 0;
+    border: 2px solid #0E0E12;
+    background: #1E2A12 linear-gradient(90deg, #8CF03C, #5FC21E) 0 0 / calc(var(--xp) * 100%) 100% no-repeat;
+    transition: background-size 0.6s var(--ease-out);
+}
+.hud-xp-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(5.55% - 2px), rgb(0 0 0 / 0.5) calc(5.55% - 2px) 5.55%); }
+.hud-lv {
+    position: absolute;
+    left: 50%;
+    top: -14px;
+    translate: -50% 0;
+    color: #8CF03C;
+    font-family: var(--font-px);
+    font-size: 1.1rem;
+    line-height: 1;
+    text-shadow: 2px 0 0 #0E0E12, -2px 0 0 #0E0E12, 0 2px 0 #0E0E12, 0 -2px 0 #0E0E12;
+}
+.hud-lv.is-up { animation: level-up 0.6s var(--ease-pop); }
+@keyframes level-up { 40% { scale: 1.8; color: #FFE45C; } }
+@media (max-width: 900px) {
+    /* in the world the dialog comes first; the portrait follows, a bit smaller */
+    [data-phase] .hero-text { order: 0; width: auto; }
+    [data-phase] .hero-photo-wrap { order: 1; max-width: min(240px, 64vw); }
+}

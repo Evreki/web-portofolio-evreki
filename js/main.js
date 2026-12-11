@@ -2,8 +2,9 @@
  * PORTFOLIO — MAIN SCRIPT
  * Evreki Wan Refanja
  *
- * No libraries: native scrolling, IntersectionObserver reveals, CSS
- * transitions (transform / opacity only) and small helpers.
+ * No libraries. The explorable world (intro, planet, locations) lives in
+ * js/world.js; this file adds reveals, counters, carousels and small fun.
+ * Only transform / opacity are animated.
  * Every piece is optional: if something is missing the page still works.
  */
 
@@ -11,60 +12,11 @@
 
 (function () {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
     const rand = (a, b) => a + Math.random() * (b - a);
 
-    // ── 1. WORLD GATE: loader, then the block wall drops away ────────
-    function initGate() {
-        const gate = $('#world-gate');
-        const root = document.documentElement;
-        if (!gate) { root.classList.add('is-ready'); return; }
-
-        const ready = () => root.classList.add('is-ready');
-        if (reduceMotion) { gate.classList.add('is-done'); ready(); return; }
-
-        const cols = $('.gate-blocks', gate);
-        const count = window.innerWidth < 640 ? 7 : 12;
-        for (let i = 0; i < count; i++) {
-            const col = document.createElement('span');
-            col.className = 'gate-col';
-            col.style.setProperty('--delay', `${rand(0, 0.35).toFixed(2)}s`);
-            cols.appendChild(col);
-        }
-
-        const fill = $('.gate-bar-fill', gate);
-        const text = $('.gate-text', gate);
-        const steps = ['Loading profile…', 'Placing blocks…', 'Spawning projects…', 'Ready!'];
-        let step = 0;
-        const timer = setInterval(() => {
-            step = Math.min(step + 1, steps.length - 1);
-            if (text) text.textContent = steps[step];
-            if (fill) fill.style.scale = `${(step + 1) / steps.length} 1`;
-        }, 260);
-        if (fill) fill.style.scale = `${1 / steps.length} 1`;
-
-        let opened = false;
-        const open = () => {
-            if (opened) return;
-            opened = true;
-            clearInterval(timer);
-            if (fill) fill.style.scale = '1 1';
-            if (text) text.textContent = steps[steps.length - 1];
-            setTimeout(() => {
-                gate.classList.add('is-opening');
-                setTimeout(ready, 350);
-                setTimeout(() => gate.classList.add('is-done'), 1300);
-            }, 220);
-        };
-        // open once the page has loaded, but never keep people waiting long
-        const minWait = new Promise(r => setTimeout(r, 1100));
-        const loaded = new Promise(r => (document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true })));
-        Promise.all([minWait, Promise.race([loaded, new Promise(r => setTimeout(r, 2600))])]).then(open);
-    }
-
-    // ── 2. REVEALS: content enters as it scrolls into view ─────────
+    // ── 1. REVEALS: content enters as it comes into view ─────────
     function initReveals() {
         // stagger index for items inside the same parent
         const groups = new Map();
@@ -73,6 +25,7 @@
             el.style.setProperty('--i', n);
             groups.set(el.parentElement, n + 1);
         });
+        // (in world mode the sections slide in sideways; the observer still sees them arrive)
         const targets = $$('.reveal, .reveal-item');
         if (!('IntersectionObserver' in window)) { targets.forEach(el => el.classList.add('is-in')); return; }
         const io = new IntersectionObserver(entries => {
@@ -102,7 +55,7 @@
         });
     }
 
-    // ── 3. TYPED ROLE ──────────────────────────────────────────────
+    // ── 2. TYPED ROLE ──────────────────────────────────────────────
     function initTyped() {
         const el = $('#typed-role');
         if (!el || reduceMotion) return;
@@ -120,7 +73,7 @@
         setTimeout(tick, 2600);
     }
 
-    // ── 4. EXPERIENCE: durations + "see more" ──────────────────────
+    // ── 3. EXPERIENCE: durations + "see more" ──────────────────────
     function initExperience() {
         const now = new Date();
         $$('.exp-item[data-start]').forEach(item => {
@@ -136,8 +89,8 @@
         });
 
         $$('.exp-more').forEach(box => {
-            const lineH = parseFloat(getComputedStyle(box).lineHeight) || 25;
-            if (box.scrollHeight <= lineH * 7.6 + 30) return; // short: no toggle
+            // decided by content, not measured: the box may be hidden (another location) right now
+            if (box.querySelectorAll('li').length <= 3 && box.textContent.trim().length < 420) return;
             box.classList.add('is-collapsible');
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -162,7 +115,7 @@
         });
     }
 
-    // ── 5. CAROUSELS (native scroll-snap + buttons + markers) ──────
+    // ── 4. CAROUSELS (native scroll-snap + buttons + markers) ──────
     function initCarousels() {
         $$('.carousel').forEach(carousel => {
             const track = $('.carousel-track', carousel);
@@ -232,7 +185,7 @@
         });
     }
 
-    // ── 6. COPY TO CLIPBOARD + TOAST ───────────────────────────────
+    // ── 5. COPY TO CLIPBOARD + TOAST ───────────────────────────────
     let toastTimer;
     function toast(msg) {
         const el = $('#toast'), text = $('#toast-msg');
@@ -257,7 +210,7 @@
         });
     }
 
-    // ── 7. DRAGGABLE STICKERS (pointer events) ─────────────────────
+    // ── 6. DRAGGABLE STICKERS (pointer events) ─────────────────────
     function initStickers() {
         $$('.draggable-sticker').forEach(sticker => {
             let sx = 0, sy = 0, ox = 0, oy = 0, dx = 0, dy = 0;
@@ -283,39 +236,9 @@
         });
     }
 
-    // ── 8. BACK TO TOP + SCROLL PROGRESS FALLBACK ──────────────────
-    function initScrollBits() {
-        const btn = $('#back-to-top');
-        const hero = $('#hero-section');
-        if (btn && hero && 'IntersectionObserver' in window) {
-            new IntersectionObserver(([e]) => btn.classList.toggle('is-visible', !e.isIntersecting)).observe(hero);
-            btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
-        }
-
-        const bar = $('#scroll-progress');
-        if (bar && !reduceMotion && !CSS.supports('animation-timeline: scroll()')) {
-            let ticking = false;
-            const update = () => {
-                const max = document.documentElement.scrollHeight - window.innerHeight;
-                bar.style.scale = `${max > 0 ? Math.min(window.scrollY / max, 1) : 0} 1`;
-                ticking = false;
-            };
-            window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-            update();
-        }
-    }
-
-    // ── 9. PAUSE LOOPS THAT ARE OFF SCREEN ─────────────────────────
-    function initOffscreenPause() {
-        if (!('IntersectionObserver' in window)) return;
-        const io = new IntersectionObserver(entries => {
-            entries.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
-        }, { rootMargin: '120px 0px' });
-        $$('.hero, .marquee-bands, .panel').forEach(el => io.observe(el));
-    }
-
-    // ── 10. FUN: placed blocks, pixel bursts, photo jump ───────────
-    const TEX = ['--tex-grass-side', '--tex-dirt', '--tex-stone', '--tex-plank'];
+    // ── 8. FUN: placed blocks, pixel bursts, photo jump ───────────
+    const TEX = ['--tex-grass-side', '--tex-dirt', '--tex-stone', '--tex-plank', '--tex-cobble', '--tex-brick', '--tex-log', '--tex-leaves',
+                 '--tex-sand', '--tex-ice', '--tex-bookshelf', '--tex-ore-diamond', '--tex-ore-gold', '--tex-gold-block', '--tex-amethyst', '--tex-mossy'];
     const BITS = ['#3FBF4A', '#F5C72E', '#4FE0D6', '#E0362C', '#9B5DE5', '#8B5E3C'];
     let fxLayer;
     const layer = () => {
@@ -338,7 +261,7 @@
     };
 
     // clicking empty sky places a little cluster of blocks that then crumble
-    const NOT_BG = 'a, button, input, textarea, label, select, dialog, .panel, .hotbar, .topbar, .footer-inner, .pop-photo, .draggable-sticker, .hero-text, .marquee-bands, #toast';
+    const NOT_BG = 'a, button, input, textarea, label, select, dialog, .panel, .topbar, .footer-inner, .pop-photo, .draggable-sticker, .hero-text, .planet, .hud, .intro, #toast';
     function placeBlocks(x, y) {
         const S = 40;
         const cx = Math.floor(x / S) * S, cy = Math.floor(y / S) * S;
@@ -386,6 +309,8 @@
         }
     }
 
+    window.AppFX = { burst, toast };
+
     function initFun() {
         if (reduceMotion) return;
         document.addEventListener('pointerdown', e => {
@@ -411,7 +336,7 @@
         }
     }
 
-    // ── 11. FAVICON: short bob every few seconds + "come back" title ─
+    // ── 9. FAVICON: short bob every few seconds + "come back" title ─
     function initFavicon() {
         const original = document.title;
         document.addEventListener('visibilitychange', () => {
@@ -447,7 +372,7 @@
         };
     }
 
-    // ── 12. SMALL BITS ─────────────────────────────────────────────
+    // ── 10. SMALL BITS ─────────────────────────────────────────────
     function initSmall() {
         const msg = $('#msg-textarea'), count = $('#char-count');
         if (msg && count) msg.addEventListener('input', () => { count.textContent = msg.value.length; });
@@ -457,8 +382,11 @@
 
     function init() {
         const run = fn => { try { fn(); } catch (err) { console.error(err); } };
-        [initGate, initReveals, initTyped, initExperience, initCarousels, initCopy, initStickers,
-         initScrollBits, initOffscreenPause, initFun, initFavicon, initSmall].forEach(run);
+        if (window.AppBlocks) run(window.AppBlocks.init);
+        if (window.AppWorld) run(window.AppWorld.init);
+        else document.documentElement.classList.add('is-ready');
+        [initReveals, initTyped, initExperience, initCarousels, initCopy, initStickers,
+         initFun, initFavicon, initSmall].forEach(run);
         if (window.AppTheme) run(window.AppTheme.init);
         if (window.AppMenu) run(window.AppMenu.init);
         if (window.AppModal) run(window.AppModal.init);

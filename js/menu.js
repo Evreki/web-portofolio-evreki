@@ -117,16 +117,17 @@ window.AppMenu = (function () {
             const target = document.querySelector(link.getAttribute('href'));
             await closeMenu();
             if (!target) return;
+            if (window.AppWorld && window.AppWorld.isOn()) { window.AppWorld.goTo(target.id); return; }
             const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (target.id === 'hero-section') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
             else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
             history.replaceState(null, '', link.getAttribute('href'));
         });
 
-        // Mark the section currently on screen
+        // Mark the section currently on screen (in world mode js/world.js marks the current location)
         const links = [...nav.querySelectorAll('a[href^="#"]')];
         const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
-        if ('IntersectionObserver' in window) {
+        if ('IntersectionObserver' in window && !(window.AppWorld && window.AppWorld.isOn())) {
             const io = new IntersectionObserver(entries => {
                 entries.forEach(entry => {
                     if (!entry.isIntersecting) return;
