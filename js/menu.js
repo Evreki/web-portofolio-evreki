@@ -1,8 +1,8 @@
 /**
- * PORTFOLIO — FULLSCREEN MENU (editorial overlay)
+ * PORTFOLIO — MENU (native modal dialog)
  * Evreki Wan Refanja
  *
- * The page is one scrolling page that opens on the hero. The MENU button
+ * The MENU button
  * opens a native modal <dialog>: the browser handles focus, Esc / back
  * gesture, the inert page and focus return. This file adds:
  *  - a fallback for browsers without `command` / `commandfor` buttons
@@ -91,33 +91,37 @@ window.AppMenu = (function () {
             if (!supportsTopLayerExit()) { e.preventDefault(); closeMenu(); }
         });
 
-        // Pause smooth-scroll and run the clock only while the menu is open
+        // Light dismiss (click on the backdrop) where closedby="any" isn't supported
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            dialog.addEventListener('click', e => {
+                if (e.target !== dialog) return;
+                const r = dialog.getBoundingClientRect();
+                const inside = r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right;
+                if (!inside) closeMenu();
+            });
+        }
+
+        // Run the clock only while the menu is open
         dialog.addEventListener('toggle', e => {
-            const open = e.newState === 'open';
-            const lenis = window.AppCore && window.AppCore.getLenis && window.AppCore.getLenis();
-            if (lenis) open ? lenis.stop() : lenis.start();
             clearInterval(clockTimer);
-            if (open) { tick(); clockTimer = setInterval(tick, 1000); }
+            if (e.newState === 'open') { tick(); clockTimer = setInterval(tick, 1000); }
         });
 
-        // Section links: close first, then scroll. Captured on the <nav> so the
-        // page-wide anchor handler doesn't scroll behind the open menu.
+        // Section links: close first, then scroll (the page's scroll-padding
+        // keeps the section clear of the fixed top bar)
         const nav = dialog.querySelector('.site-menu-nav');
         nav.addEventListener('click', async e => {
             const link = e.target.closest('a[href^="#"]');
             if (!link) return;
             e.preventDefault();
-            e.stopPropagation();
             const target = document.querySelector(link.getAttribute('href'));
             await closeMenu();
             if (!target) return;
-            // the dialog's "toggle" event (which restarts smooth scroll) arrives a tick later
-            const lenis = window.AppCore && window.AppCore.getLenis && window.AppCore.getLenis();
-            if (lenis) lenis.start();
-            const offset = target.id === 'hero-section' ? -200 : -72;
-            if (window.AppCore) window.AppCore.scrollTo(target, { offset, duration: 1.2 });
-            else target.scrollIntoView({ behavior: 'smooth' });
-        }, true);
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (target.id === 'hero-section') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+            else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+            history.replaceState(null, '', link.getAttribute('href'));
+        });
 
         // Mark the section currently on screen
         const links = [...nav.querySelectorAll('a[href^="#"]')];

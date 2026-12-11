@@ -2,817 +2,650 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <!-- Theme: follows the system by default; a saved override ("light"/"dark") is applied before first paint -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Theme: follows the system by default; a saved override ("light"/"dark") is applied before first paint.
+         The "js" class lets CSS hide things (loader, reveals) only when the script will bring them back. -->
     <meta name="color-scheme" content="light dark">
-    <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}</script>
+    <script>
+        document.documentElement.classList.add('js');
+        try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}
+    </script>
     <title>Evreki Wan Refanja | Software Engineer</title>
     <meta name="description" content="Evreki Wan Refanja, S.Kom: Software Engineer, Fullstack & Mobile Developer. Experience, projects, skills and certifications.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=10">
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=10">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=10">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#D9C9FF">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1C1238">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#7EC0FF">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1030">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
-
-    <!-- Icons: Lucide -->
-    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-
-
-    <!-- GSAP & ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-    <!-- Swiper.js -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
-
-    <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
-    <!-- Main Stylesheet -->
+    <link rel="preload" as="image" href="foto/profile-transparent.png" fetchpriority="high">
     <link rel="stylesheet" href="style.css">
+
+    <script src="js/theme.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body>
+    <!-- Icon sprite: Lucide icons (ISC licence) + own pixel art, so no icon library has to load -->
+    <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-folder-kanban" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-panels-top-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-pen-tool" viewBox="0 0 24 24"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+<symbol id="i-maximize-2" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-pickaxe" viewBox="0 0 24 24"><path d="M14.531 12.469 6.619 20.38a1 1 0 1 1-3-3l7.912-7.912"/><path d="M15.686 4.314A12.5 12.5 0 0 0 5.461 2.958 1 1 0 0 0 5.58 4.71a22 22 0 0 1 6.318 3.393"/><path d="M17.7 3.7a1 1 0 0 0-1.4 0l-4.6 4.6a1 1 0 0 0 0 1.4l2.6 2.6a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4z"/><path d="M19.686 8.314a12.501 12.501 0 0 1 1.356 10.225 1 1 0 0 1-1.751-.119 22 22 0 0 0-3.393-6.319"/></symbol>
+<symbol id="px-heart" viewBox="0 0 9 8" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M1 0h2v1h-2zM6 0h2v1h-2zM0 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z'/><path fill='#E0362C' d='M1 1h1v1h-1zM6 1h2v1h-2zM1 2h3v1h-3zM5 2h3v1h-3zM1 3h7v1h-7zM2 4h5v1h-5zM3 5h3v1h-3zM4 6h1v1h-1z'/><path fill='#FFFFFF' d='M2 1h1v1h-1z'/></symbol>
+<symbol id="px-gem" viewBox="0 0 9 8" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z'/><path fill='#4FE0D6' d='M2 1h1v1h-1zM4 1h3v1h-3zM1 2h1v1h-1zM3 2h4v1h-4zM1 3h6v1h-6zM2 4h4v1h-4zM3 5h2v1h-2z'/><path fill='#FFFFFF' d='M3 1h1v1h-1zM2 2h1v1h-1z'/><path fill='#1E9C94' d='M7 2h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM4 6h1v1h-1z'/></symbol>
+<symbol id="px-coin" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M2 0h4v1h-4zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h4v1h-4z'/><path fill='#FCDB3A' d='M2 1h4v1h-4zM1 2h1v1h-1zM3 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM1 4h3v1h-3zM5 4h1v1h-1zM1 5h5v1h-5zM2 6h1v1h-1z'/><path fill='#FFFFFF' d='M2 2h1v1h-1zM2 3h1v1h-1z'/><path fill='#C7961B' d='M6 2h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/></symbol>
+<symbol id="px-star" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M4 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM0 2h4v1h-4zM5 2h4v1h-4zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM1 8h2v1h-2zM6 8h2v1h-2z'/><path fill='#FCDB3A' d='M4 1h1v1h-1zM4 2h1v1h-1zM1 3h7v1h-7zM2 4h2v1h-2zM5 4h2v1h-2zM3 5h3v1h-3zM2 6h2v1h-2zM5 6h2v1h-2zM2 7h1v1h-1zM6 7h1v1h-1z'/><path fill='#FFFFFF' d='M4 4h1v1h-1z'/></symbol>
+<symbol id="px-logo" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width='16' height='16' fill='#1B1B1B'/><path fill='#86D45B' d='M1 1h14v1h-14zM1 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1z'/><path fill='#5DA93A' d='M2 2h12v1h-12zM2 3h12v1h-12zM2 4h2v1h-2zM11 4h3v1h-3zM2 5h2v1h-2zM11 5h3v1h-3zM2 6h2v1h-2zM6 6h8v1h-8zM2 7h2v1h-2zM10 7h4v1h-4zM2 8h2v1h-2zM10 8h4v1h-4zM2 9h2v1h-2zM6 9h8v1h-8zM2 10h2v1h-2zM11 10h1v1h-1zM2 11h2v1h-2zM11 11h1v1h-1zM2 12h12v1h-12zM2 13h12v1h-12z'/><path fill='#6E472B' d='M14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM14 12h1v1h-1zM14 13h1v1h-1zM1 14h14v1h-14z'/><path fill='#4FE0D6' d='M12 10h2v1h-2zM12 11h2v1h-2z'/></symbol>
+<symbol id="px-cube" viewBox="0 0 16 16"><path d="M8 1 15 4.5 8 8 1 4.5Z" fill="#6DBE45"/><path d="M1 4.5 8 8v7l-7-3.5Z" fill="#A0714A"/><path d="m8 8 7-3.5v7L8 15Z" fill="#6E472B"/><path d="M1 4.5 8 8v2.2L1 6.7Z" fill="#4C9130"/><path d="m8 8 7-3.5v2.2L8 10.2Z" fill="#3F7D27"/><path d="M8 1 15 4.5v7L8 15l-7-3.5v-7Z M1 4.5 8 8l7-3.5M8 8v7" fill="none" stroke="#1B1B1B" stroke-width=".7" stroke-linejoin="round"/></symbol>
+</defs></svg>
 
-    <!-- Brand mark: geometric "E" (reused in the top bar, loader and footer) -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <defs>
-            <linearGradient id="logo-e-bg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#3EF07D"/><stop offset="1" stop-color="#3EF07D"/>
-            </linearGradient>
-            <linearGradient id="logo-e-gloss" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
-            </linearGradient>
-            <symbol id="logo-e" viewBox="0 0 64 64">
-                <rect width="64" height="64" rx="15" fill="url(#logo-e-bg)"/>
-                <rect width="64" height="64" rx="15" fill="url(#logo-e-gloss)"/>
-                <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#111111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
-                <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#FF6AD5"/>
-            </symbol>
-        </defs>
-    </svg>
-
-    <!-- SCROLL PROGRESS -->
-    <div id="scroll-progress"></div>
-
-    <!-- COPY TOAST -->
-    <div id="toast"><i data-lucide="check-circle-2"></i> <span id="toast-msg">Copied to clipboard</span></div>
-
-    <!-- CUSTOM CURSOR -->
-    <div class="brutal-cursor" aria-hidden="true"></div>
-
-    <!-- PRELOADER -->
-    <div id="brutal-loader" aria-hidden="true">
-        <div class="loader-content">
-            <div class="loader-logo">
-                <!-- drawn inline (not <use>) so the letter can animate in -->
-                <svg class="logo-mark logo-mark--draw" viewBox="0 0 64 64" aria-hidden="true">
-                    <rect width="64" height="64" rx="15" fill="url(#logo-e-bg)"/>
-                    <rect width="64" height="64" rx="15" fill="url(#logo-e-gloss)"/>
-                    <path class="logo-e-letter" d="M43 19H22v26h21M22 32h15" fill="none" stroke="#111111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
-                    <circle class="logo-e-dot" cx="45.5" cy="32" r="3.6" fill="#FF6AD5"/>
-                </svg>
-            </div>
-            <div class="loader-progress-track">
-                <div class="loader-progress-bar"></div>
-            </div>
-            <p class="loader-text">Loading profile…</p>
-        </div>
+    <!-- Sky: drifting block clouds by day, stars by night (decorative, fixed behind the page) -->
+    <div class="sky" aria-hidden="true">
+        <span class="sky-orb"></span>
+        <span class="cloud cloud--1"></span>
+        <span class="cloud cloud--2"></span>
+        <span class="cloud cloud--3"></span>
     </div>
 
-    <!-- CURTAIN: sits under the loader, then swings open onto the page -->
-    <div class="curtain" id="curtain" aria-hidden="true">
-        <span class="curtain-panel curtain-panel--l"></span>
-        <span class="curtain-panel curtain-panel--r"></span>
-        <span class="curtain-valance"></span>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-circle-check"/></svg> <span id="toast-msg"></span></div>
+
+    <!-- World gate: loader, then the block wall drops away to reveal the page -->
+    <div class="world-gate" id="world-gate" aria-hidden="true">
+        <div class="gate-blocks"></div>
+        <div class="gate-loader">
+            <svg class="gate-logo"><use href="#px-logo"/></svg>
+            <p class="gate-title">Generating world</p>
+            <div class="gate-bar"><span class="gate-bar-fill"></span></div>
+            <p class="gate-text">Loading profile…</p>
+        </div>
     </div>
 
     <!-- ===================== TOP BAR ===================== -->
-    <nav class="navbar" role="navigation" aria-label="Top bar">
-        <div class="nav-container">
-            <a href="#hero-section" class="nav-logo" aria-label="Back to profile">
-                <span class="nav-logo-badge" aria-hidden="true">
-                    <svg class="logo-mark" viewBox="0 0 64 64"><use href="#logo-e"></use></svg>
-                    <span class="logo-shine"></span>
-                </span>
-                <span class="nav-logo-text">
-                    <strong>Evreki Wan Refanja<span class="logo-accent"></span></strong>
-                    <small>Portfolio</small>
-                </span>
+    <header class="topbar">
+        <nav class="topbar-inner" aria-label="Top bar">
+            <a href="#hero-section" class="brand" aria-label="Back to profile">
+                <svg class="brand-logo" aria-hidden="true"><use href="#px-logo"/></svg>
+                <span class="brand-text"><strong>Evreki Wan Refanja</strong><small>Portfolio</small></span>
             </a>
-            <div class="nav-extra-controls">
-                <!-- Theme toggle: CSS shows the option that fits the current scheme -->
-                <button type="button" class="nav-ctrl-btn theme-toggle" id="theme-toggle">
-                    <span class="theme-opt theme-opt--to-dark"><i data-lucide="moon"></i><span class="sr-only">Switch to dark theme</span></span>
-                    <span class="theme-opt theme-opt--to-light"><i data-lucide="sun"></i><span class="sr-only">Switch to light theme</span></span>
+            <div class="topbar-actions">
+                <button type="button" class="px-btn px-btn--icon theme-toggle">
+                    <span class="theme-opt theme-opt--to-dark"><svg class="ic"><use href="#i-moon"/></svg><span class="sr-only">Switch to dark theme</span></span>
+                    <span class="theme-opt theme-opt--to-light"><svg class="ic"><use href="#i-sun"/></svg><span class="sr-only">Switch to light theme</span></span>
                 </button>
-                <!-- Compact menu button: opens the fullscreen menu (native modal dialog) -->
-                <button type="button" class="menu-btn" id="menu-open" command="show-modal" commandfor="site-menu" aria-haspopup="dialog">
-                    <span class="menu-btn-label">Menu</span>
-                    <span class="menu-btn-icon" aria-hidden="true"><span></span><span></span></span>
+                <button type="button" class="px-btn px-btn--green menu-btn" command="show-modal" commandfor="site-menu" aria-haspopup="dialog">
+                    <span>Menu</span>
+                    <span class="menu-btn-icon" aria-hidden="true"><span></span><span></span><span></span></span>
                 </button>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <!-- ===================== FULLSCREEN MENU (editorial overlay, native modal dialog) ===================== -->
-    <dialog id="site-menu" class="site-menu" aria-labelledby="site-menu-title" data-lenis-prevent>
+    <!-- ===================== MENU (native modal dialog, "pause menu") ===================== -->
+    <dialog id="site-menu" class="site-menu" aria-labelledby="site-menu-title" closedby="any">
         <div class="site-menu-inner">
             <header class="site-menu-head">
-                <h2 class="site-menu-brand" id="site-menu-title" tabindex="-1">Evreki<em>.</em></h2>
-                <span class="site-menu-role">Software Engineer · Portfolio</span>
-                <!-- Theme toggle inside the menu -->
-                <button type="button" class="menu-close theme-toggle">
-                    <span class="theme-opt theme-opt--to-dark"><i data-lucide="moon"></i><span>Dark</span></span>
-                    <span class="theme-opt theme-opt--to-light"><i data-lucide="sun"></i><span>Light</span></span>
+                <h2 class="site-menu-title" id="site-menu-title" tabindex="-1">Game menu</h2>
+                <button type="button" class="px-btn px-btn--icon theme-toggle">
+                    <span class="theme-opt theme-opt--to-dark"><svg class="ic"><use href="#i-moon"/></svg><span class="sr-only">Switch to dark theme</span></span>
+                    <span class="theme-opt theme-opt--to-light"><svg class="ic"><use href="#i-sun"/></svg><span class="sr-only">Switch to light theme</span></span>
                 </button>
-                <button type="button" class="menu-close menu-close--x" command="close" commandfor="site-menu" autofocus>
-                    <span>Close</span> <i data-lucide="x"></i>
+                <button type="button" class="px-btn px-btn--icon menu-close" command="close" commandfor="site-menu" autofocus>
+                    <svg class="ic"><use href="#i-x"/></svg><span class="sr-only">Close menu</span>
                 </button>
             </header>
-
             <nav class="site-menu-nav" aria-label="Sections">
                 <ol>
-                    <li style="--i:0"><a href="#hero-section"><span class="sm-num">01</span><span class="sm-label"><span>Profile</span></span><span class="sm-note">Who I am</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
-                    <li style="--i:1"><a href="#about"><span class="sm-num">02</span><span class="sm-label"><span>About</span></span><span class="sm-note">Story &amp; photo</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
-                    <li style="--i:2"><a href="#experience"><span class="sm-num">03</span><span class="sm-label"><span>Experience</span></span><span class="sm-note">3 positions</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
-                    <li style="--i:3"><a href="#journey"><span class="sm-num">04</span><span class="sm-label"><span>Education</span></span><span class="sm-note">UNLA · MAN 2</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
-                    <li style="--i:4"><a href="#projects"><span class="sm-num">05</span><span class="sm-label"><span>Projects</span></span><span class="sm-note">Selected work</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
-                    <li style="--i:5"><a href="#skills"><span class="sm-num">06</span><span class="sm-label"><span>Skills</span></span><span class="sm-note">Tech stack</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
-                    <li style="--i:6"><a href="#certificates"><span class="sm-num">07</span><span class="sm-label"><span>Certificates</span></span><span class="sm-note">4 earned</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
-                    <li style="--i:7"><a href="#contact"><span class="sm-num">08</span><span class="sm-label"><span>Contact</span></span><span class="sm-note">Let's talk</span><i data-lucide="arrow-up-right" class="sm-arrow"></i></a></li>
+                    <li style="--i:0"><a href="#hero-section"><span class="sm-num">1</span><span class="sm-label">Profile</span><span class="sm-note">Who I am</span></a></li>
+                    <li style="--i:1"><a href="#about"><span class="sm-num">2</span><span class="sm-label">About</span><span class="sm-note">Story &amp; photo</span></a></li>
+                    <li style="--i:2"><a href="#experience"><span class="sm-num">3</span><span class="sm-label">Experience</span><span class="sm-note">3 positions</span></a></li>
+                    <li style="--i:3"><a href="#journey"><span class="sm-num">4</span><span class="sm-label">Education</span><span class="sm-note">UNLA · MAN 2</span></a></li>
+                    <li style="--i:4"><a href="#projects"><span class="sm-num">5</span><span class="sm-label">Projects</span><span class="sm-note">Selected work</span></a></li>
+                    <li style="--i:5"><a href="#skills"><span class="sm-num">6</span><span class="sm-label">Skills</span><span class="sm-note">Tech stack</span></a></li>
+                    <li style="--i:6"><a href="#certificates"><span class="sm-num">7</span><span class="sm-label">Certificates</span><span class="sm-note">4 earned</span></a></li>
+                    <li style="--i:7"><a href="#contact"><span class="sm-num">8</span><span class="sm-label">Contact</span><span class="sm-note">Let's talk</span></a></li>
                 </ol>
             </nav>
-
             <footer class="site-menu-foot">
-                <a href="mailto:evrekiwanrefanja@gmail.com" class="sm-mail">evrekiwanrefanja@gmail.com</a>
-                <div class="sm-social">
-                    <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener">Instagram</a>
-                    <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener">LinkedIn</a>
-                    <a href="https://github.com/Evreki" target="_blank" rel="noopener">GitHub</a>
-                </div>
-                <span class="sm-clock">Bandung · <time id="menu-clock">--:--:--</time> WIB</span>
+                <a href="mailto:evrekiwanrefanja@gmail.com">evrekiwanrefanja@gmail.com</a>
+                <span>Bandung · <time id="menu-clock">--:--:--</time> WIB</span>
             </footer>
         </div>
     </dialog>
 
     <main class="page">
-        <div class="page-grid">
 
-            <!-- ================= MAIN COLUMN ================= -->
-            <div class="page-main">
+        <!-- ===================== HERO ===================== -->
+        <section class="hero" id="hero-section" aria-label="Profile">
+            <div class="hero-items" aria-hidden="true">
+                <svg class="float-item fi--cube"><use href="#px-cube"/></svg>
+                <svg class="float-item fi--gem"><use href="#px-gem"/></svg>
+                <svg class="float-item fi--heart"><use href="#px-heart"/></svg>
+                <svg class="float-item fi--star"><use href="#px-star"/></svg>
+                <svg class="float-item fi--coin"><use href="#px-coin"/></svg>
+            </div>
 
-                <!-- PROFILE (HERO) -->
-                <section class="li-card profile-card hero" id="hero-section" data-view="hero-section" aria-label="Profile">
-                    <!-- Floating decorative shapes -->
-                    <div class="hero-deco" aria-hidden="true">
-                        <span class="deco deco--star">✦</span>
-                        <span class="deco deco--circle"></span>
-                        <span class="deco deco--square"></span>
-                        <span class="deco deco--smile">☺</span>
-                        <span class="deco deco--plus">✚</span>
-                        <svg class="deco deco--squiggle" viewBox="0 0 120 30"><path d="M4 15c10-14 20 14 30 0s20 14 30 0 20 14 30 0 18 10 22 6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
-                        <span class="deco deco--zigzag">⚡</span>
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <p class="hero-kicker"><svg class="ic"><use href="#i-pickaxe"/></svg> Player one has joined</p>
+                    <h1 class="hero-title">
+                        <span class="ht-word" style="--i:0">Evreki</span>
+                        <span class="ht-word" style="--i:1">Wan</span>
+                        <span class="ht-word ht-word--big" style="--i:2">Refanja</span><span class="ht-suffix"><span class="sr-only">, </span>S.Kom</span>
+                    </h1>
+                    <p class="hero-role">I'm a <span class="hero-role-typed" id="typed-role">Software Engineer</span><span class="caret" aria-hidden="true"></span></p>
+                    <p class="hero-pitch">I build web and mobile apps end to end, from Laravel and Golang APIs to Vue.js and Flutter interfaces.</p>
+                    <p class="hero-meta"><svg class="ic"><use href="#i-map-pin"/></svg> Bandung, West Java, Indonesia · <a href="#contact">Contact info</a></p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="px-btn px-btn--green"><svg class="ic"><use href="#i-folder-kanban"/></svg> View projects</a>
+                        <a href="#contact" class="px-btn px-btn--gold"><svg class="ic"><use href="#i-send"/></svg> Message</a>
+                        <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="px-btn"><svg class="ic"><use href="#i-linkedin"/></svg> LinkedIn</a>
                     </div>
-                    <div class="profile-body">
-                        <!-- Pop-out portrait: the cut-out photo rises out of the top of its card -->
-                        <div class="geo-avatar-container">
-                            <div class="pop-photo pop-photo--hero geo-avatar" id="hero-avatar">
-                                <span class="pop-card" aria-hidden="true"></span>
-                                <span class="pop-clip">
-                                    <img class="pop-img" src="foto/profile-transparent.png" alt="Evreki Wan Refanja" width="427" height="584" fetchpriority="high" decoding="async">
-                                </span>
-                                <span class="pop-sticker pop-sticker--a draggable-sticker" aria-hidden="true" title="Drag me!">Hello! 👋</span>
-                                <span class="pop-sticker pop-sticker--b draggable-sticker" aria-hidden="true" title="Drag me!">📍 Bandung, ID</span>
-                                <span class="pop-star" aria-hidden="true">✦</span>
-                                <!-- Spinning circular badge -->
-                                <span class="spin-badge" aria-hidden="true">
-                                    <svg viewBox="0 0 120 120">
-                                        <defs><path id="badge-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
-                                        <text><textPath href="#badge-circle">SOFTWARE ENGINEER ✦ WEB &amp; MOBILE ✦ </textPath></text>
-                                    </svg>
-                                    <span class="spin-badge-core">⚡</span>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="profile-info">
-                            <div class="hero-content">
-                                <h1 class="hero-title">
-                                    <span class="hero-title-word">Evreki</span> <span class="hero-title-word">Wan</span> <span class="hero-title-word">Refanja</span><span class="hero-title-suffix"><span class="sr-only">, </span>S.Kom</span>
-                                    <i data-lucide="badge-check" class="verified"></i>
-                                </h1>
-                                <div class="hero-subtitle-line">
-                                    <span class="sub-line-prefix">I'm a</span>
-                                    <span class="sub-line-role" id="typed-role">Software Engineer</span><span class="typed-cursor" aria-hidden="true">|</span>
-                                </div>
-                                <p class="profile-pitch">I build web and mobile apps end to end, from Laravel and Golang APIs to Vue.js and Flutter interfaces.</p>
-                                <p class="profile-headline">Fullstack &amp; Mobile Developer · Laravel · CodeIgniter · Golang · Vue.js · Flutter</p>
-                                <p class="profile-meta">
-                                    <i data-lucide="map-pin"></i> Bandung, West Java, Indonesia
-                                    <span class="dot-sep">·</span>
-                                    <a href="#contact" class="link">Contact info</a>
-                                </p>
-
-                                <div class="hero-btn-row">
-                                    <a href="#projects" class="brutal-btn magnet-btn"><i data-lucide="folder-kanban"></i> View Projects</a>
-                                    <a href="#contact" class="brutal-btn secondary magnet-btn"><i data-lucide="send"></i> Message</a>
-                                    <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="brutal-btn ghost magnet-btn"><i data-lucide="linkedin"></i> LinkedIn</a>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="social-links-hero">
-                            <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="social-btn github" aria-label="GitHub" title="GitHub"><i data-lucide="github"></i></a>
-                            <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="social-btn linkedin" aria-label="LinkedIn" title="LinkedIn"><i data-lucide="linkedin"></i></a>
-                            <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener" class="social-btn instagram" aria-label="Instagram" title="Instagram"><i data-lucide="instagram"></i></a>
-                            <a href="mailto:evrekiwanrefanja@gmail.com" class="social-btn mail" aria-label="Email" title="Email"><i data-lucide="mail"></i></a>
-                        </div>
+                    <div class="hero-social">
+                        <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+                        <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+                        <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+                        <a href="mailto:evrekiwanrefanja@gmail.com" class="px-btn px-btn--icon" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
                     </div>
-                </section>
+                </div>
 
-                <!-- Crossing marquee bands -->
-                <div class="marquee-bands" aria-hidden="true">
-                    <div class="marquee-band marquee-band--a">
-                        <div class="marquee-track">
-                            <span>LARAVEL ✦ CODEIGNITER ✦ GOLANG ✦ VUE.JS ✦ REACT ✦ FLUTTER ✦ MYSQL ✦ POSTGRESQL ✦ FIREBASE ✦&nbsp;</span>
-                            <span>LARAVEL ✦ CODEIGNITER ✦ GOLANG ✦ VUE.JS ✦ REACT ✦ FLUTTER ✦ MYSQL ✦ POSTGRESQL ✦ FIREBASE ✦&nbsp;</span>
-                        </div>
+                <!-- Pop-out portrait: the cut-out photo rises out of the top of a grass block -->
+                <div class="hero-photo-wrap">
+                    <div class="pop-photo pop-photo--hero" id="hero-avatar">
+                        <span class="pop-card" aria-hidden="true"></span>
+                        <span class="pop-clip">
+                            <img class="pop-img" src="foto/profile-transparent.png" alt="Evreki Wan Refanja" width="360" height="492" fetchpriority="high" decoding="async">
+                        </span>
+                        <span class="pop-sticker pop-sticker--a draggable-sticker" aria-hidden="true" title="Drag me!">Hello! 👋</span>
+                        <span class="pop-sticker pop-sticker--b draggable-sticker" aria-hidden="true" title="Drag me!">📍 Bandung, ID</span>
+                        <span class="spin-badge" aria-hidden="true">
+                            <svg viewBox="0 0 120 120">
+                                <defs><path id="badge-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+                                <text><textPath href="#badge-circle">SOFTWARE ENGINEER ✦ WEB &amp; MOBILE ✦ </textPath></text>
+                            </svg>
+                            <svg class="spin-badge-core"><use href="#px-gem"/></svg>
+                        </span>
                     </div>
-                    <div class="marquee-band marquee-band--b">
-                        <div class="marquee-track">
-                            <span>WEB DEV ★ MOBILE DEV ★ FULLSTACK ★ REST API ★ GIS ★ UI/UX ★ CLEAN CODE ★&nbsp;</span>
-                            <span>WEB DEV ★ MOBILE DEV ★ FULLSTACK ★ REST API ★ GIS ★ UI/UX ★ CLEAN CODE ★&nbsp;</span>
+                </div>
+            </div>
+            <div class="ground" aria-hidden="true"></div>
+        </section>
+
+        <!-- Crossing marquee bands -->
+        <div class="marquee-bands" aria-hidden="true">
+            <div class="marquee-band marquee-band--a">
+                <div class="marquee-track">
+                    <span>LARAVEL ◆ CODEIGNITER ◆ GOLANG ◆ VUE.JS ◆ REACT ◆ FLUTTER ◆ MYSQL ◆ POSTGRESQL ◆ FIREBASE ◆&nbsp;</span>
+                    <span>LARAVEL ◆ CODEIGNITER ◆ GOLANG ◆ VUE.JS ◆ REACT ◆ FLUTTER ◆ MYSQL ◆ POSTGRESQL ◆ FIREBASE ◆&nbsp;</span>
+                </div>
+            </div>
+            <div class="marquee-band marquee-band--b">
+                <div class="marquee-track">
+                    <span>WEB DEV ★ MOBILE DEV ★ FULLSTACK ★ REST API ★ GIS ★ UI/UX ★ CLEAN CODE ★&nbsp;</span>
+                    <span>WEB DEV ★ MOBILE DEV ★ FULLSTACK ★ REST API ★ GIS ★ UI/UX ★ CLEAN CODE ★&nbsp;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== STATS (hotbar) ===================== -->
+        <section class="hotbar reveal" aria-label="Highlights">
+            <div class="slot" style="--i:0">
+                <svg class="slot-item" aria-hidden="true"><use href="#px-cube"/></svg>
+                <span class="slot-num"><span class="stat-number" data-target="3">3</span>+</span>
+                <span class="slot-label">Projects shipped</span>
+            </div>
+            <div class="slot" style="--i:1">
+                <svg class="slot-item" aria-hidden="true"><use href="#px-coin"/></svg>
+                <span class="slot-num"><span class="stat-number" data-target="3">3</span></span>
+                <span class="slot-label">Work experiences</span>
+            </div>
+            <div class="slot" style="--i:2">
+                <svg class="slot-item" aria-hidden="true"><use href="#px-star"/></svg>
+                <span class="slot-num"><span class="stat-number" data-target="4">4</span>+</span>
+                <span class="slot-label">Certificates earned</span>
+            </div>
+            <div class="slot" style="--i:3">
+                <svg class="slot-item" aria-hidden="true"><use href="#px-heart"/></svg>
+                <span class="slot-num"><span class="stat-number" data-target="100">100</span>%</span>
+                <span class="slot-label">Passion &amp; dedication</span>
+            </div>
+        </section>
+
+        <!-- ===================== ABOUT ===================== -->
+        <section id="about" class="panel panel--grass reveal">
+            <div class="panel-head">
+                <span class="panel-num" aria-hidden="true">02</span>
+                <h2 class="panel-title">About</h2>
+            </div>
+            <div class="about-layout">
+                <div class="about-main">
+                    <div class="about-text reveal-item">
+                        <p>Bachelor of Informatics Engineering with experience as a Fullstack Developer. Skilled in modern web application development, REST API integration, and geospatial data processing using Leaflet.js and QGIS.</p>
+                        <p>Experienced in building efficient, scalable, and user-friendly systems. Strong analytical skills and a solution-oriented mindset.</p>
+                    </div>
+                    <div class="about-top-skills reveal-item">
+                        <svg class="ic"><use href="#i-gem"/></svg>
+                        <div><strong>Top skills</strong><span>Laravel · CodeIgniter · Golang · Vue.js · Flutter · MySQL · PostgreSQL</span></div>
+                    </div>
+                    <div class="about-ticker reveal-item" aria-hidden="true">
+                        <div class="about-ticker-inner">
+                            <span>☕ Coffee Drinker · 📱 Flutter Enthusiast · 🎮 Gamer at Heart · 🚀 Always Learning · 🎨 Design Lover · 💡 Problem Solver · 🌐 Open Source Fan ·&nbsp;</span>
+                            <span>☕ Coffee Drinker · 📱 Flutter Enthusiast · 🎮 Gamer at Heart · 🚀 Always Learning · 🎨 Design Lover · 💡 Problem Solver · 🌐 Open Source Fan ·&nbsp;</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- ANALYTICS (STATS) -->
-                <section class="li-card stats-strip" data-view="hero-section" aria-label="Highlights">
-                    <div class="card-head">
-                        <h2 class="card-title">Highlights</h2>
-                        <span class="card-sub"><i data-lucide="eye"></i> Private to you · just kidding, it's public</span>
-                    </div>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <span class="stat-icon"><i data-lucide="folder-kanban"></i></span>
-                            <div class="stat-number-row"><span class="stat-number" data-target="3">0</span><span class="stat-plus">+</span></div>
-                            <span class="stat-label">Projects shipped</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-icon"><i data-lucide="briefcase"></i></span>
-                            <div class="stat-number-row"><span class="stat-number" data-target="3">0</span></div>
-                            <span class="stat-label">Work experiences</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-icon"><i data-lucide="award"></i></span>
-                            <div class="stat-number-row"><span class="stat-number" data-target="4">0</span><span class="stat-plus">+</span></div>
-                            <span class="stat-label">Certificates earned</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-icon"><i data-lucide="trending-up"></i></span>
-                            <div class="stat-number-row"><span class="stat-number" data-target="100">0</span><span class="stat-plus">%</span></div>
-                            <span class="stat-label">Passion &amp; dedication</span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ABOUT -->
-                <section id="about" data-view="about" class="li-card section">
-                    <h2 class="section-header">About</h2>
-                    <div class="about-layout">
-                    <div class="about-main">
-                    <div class="about-text">
-                        <p>Bachelor of Informatics Engineering with experience as a Fullstack Developer. Skilled in modern web application development, REST API integration, and geospatial data processing using Leaflet.js and QGIS.</p>
-                        <p>Experienced in building efficient, scalable, and user-friendly systems. Strong analytical skills and a solution-oriented mindset.</p>
-                    </div>
-                    <div class="about-top-skills">
-                        <i data-lucide="gem"></i>
-                        <div>
-                            <strong>Top skills</strong>
-                            <span>Laravel · CodeIgniter · Golang · Vue.js · Flutter · MySQL · PostgreSQL</span>
-                        </div>
-                    </div>
-                    <div class="about-ticker" aria-hidden="true">
-                        <div class="about-ticker-inner">
-                            <span>☕ Coffee Drinker &nbsp;·&nbsp; 📱 Flutter Enthusiast &nbsp;·&nbsp; 🎮 Gamer at Heart &nbsp;·&nbsp; 🚀 Always Learning &nbsp;·&nbsp; 🎨 Design Lover &nbsp;·&nbsp; 💡 Problem Solver &nbsp;·&nbsp; 🌐 Open Source Fan &nbsp;&nbsp;</span>
-                            <span>☕ Coffee Drinker &nbsp;·&nbsp; 📱 Flutter Enthusiast &nbsp;·&nbsp; 🎮 Gamer at Heart &nbsp;·&nbsp; 🚀 Always Learning &nbsp;·&nbsp; 🎨 Design Lover &nbsp;·&nbsp; 💡 Problem Solver &nbsp;·&nbsp; 🌐 Open Source Fan &nbsp;&nbsp;</span>
-                        </div>
-                    </div>
-                    </div>
-
-                    <!-- Personal photo (click to view full size) -->
-                    <figure class="about-photo polaroid-frame" title="Click to view full size">
-                        <div class="pop-photo pop-photo--about">
+                <!-- Graduation photo, also popping out of its block (click to view full size) -->
+                <figure class="about-photo reveal-item">
+                    <button type="button" class="about-photo-btn" aria-label="View graduation photo full size">
+                        <span class="pop-photo pop-photo--about">
                             <span class="pop-card" aria-hidden="true"></span>
                             <span class="pop-clip">
                                 <img class="pop-img" src="foto/about-cutout.png" alt="Evreki Wan Refanja, S.Kom at his Universitas Langlangbuana graduation" width="245" height="689" loading="lazy" decoding="async">
                             </span>
-                            <span class="pop-sticker pop-sticker--a draggable-sticker" aria-hidden="true" title="Drag me!">🎓 S.Kom</span>
-                            <span class="pop-sticker pop-sticker--b draggable-sticker" aria-hidden="true" title="Drag me!">Class of 2026</span>
-                        </div>
-                        <figcaption>
-                            <span class="about-photo-title">Evreki Wan Refanja, S.Kom</span>
-                            <span class="about-photo-sub"><i data-lucide="graduation-cap"></i> Graduation · Universitas Langlangbuana</span>
-                        </figcaption>
-                    </figure>
-                    </div>
-                </section>
-
-                <!-- EXPERIENCE -->
-                <section id="experience" data-view="experience" class="li-card section experience-section">
-                    <div class="card-head">
-                        <h2 class="section-header">Experience</h2>
-                        <span class="exp-panel-count"><span class="exp-count-num">3</span> positions</span>
-                    </div>
-
-                    <div class="exp-list">
-                        <div class="exp-thread" aria-hidden="true"><div class="exp-thread-fill"></div></div>
-
-                        <article class="exp-item" data-start="2026-09" data-duration="6 mos">
-                            <div class="exp-logo">
-                                <img src="foto/experience/cbi.jpg" alt="PT Century Batteries Indonesia logo" loading="lazy" decoding="async">
-                            </div>
-                            <div class="exp-body">
-                                <div class="exp-top">
-                                    <h3 class="exp-role">Web Developer</h3>
-                                    <span class="exp-now"><span class="exp-now-dot"></span> Present</span>
-                                </div>
-                                <p class="exp-company">PT Century Batteries Indonesia <span class="exp-sep">·</span> <span class="exp-type">Internship</span></p>
-                                <p class="exp-meta"><i data-lucide="calendar-days"></i> Sep 2026 – Present <span class="exp-sep">·</span> <span class="exp-duration">6 mos</span></p>
-                                <p class="exp-meta"><i data-lucide="map-pin"></i> Karawang, West Java, Indonesia <span class="exp-sep">·</span> On-site</p>
-                                <ul class="exp-points">
-                                    <li>Develop and maintain robust end-to-end web applications, handling both front-end user interfaces and back-end logic.</li>
-                                    <li>Write clean, efficient, and scalable code using modern frameworks, databases, and version control tools.</li>
-                                    <li>Collaborate with cross-functional teams to design, test, and deploy new features that align with company goals.</li>
-                                    <li>Optimize application performance for maximum speed, scalability, responsiveness, and smooth user experience.</li>
-                                    <li>Troubleshoot, debug, and upgrade existing systems to ensure high availability and security.</li>
-                                    <li>Build and integrate secure APIs and manage databases to ensure seamless data flow and storage.</li>
-                                </ul>
-                                <div class="exp-skills">
-                                    <i data-lucide="gem"></i>
-                                    <span class="exp-chip">CodeIgniter</span>
-                                    <span class="exp-chip">Web Development</span>
-                                    <span class="exp-chip">REST API</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="exp-item" data-start="2026-04" data-end="2026-05">
-                            <div class="exp-logo exp-logo--wide">
-                                <img src="foto/experience/bkad.jpg" alt="BKAD Kota Tangerang Selatan logo" loading="lazy" decoding="async">
-                            </div>
-                            <div class="exp-body">
-                                <div class="exp-top">
-                                    <h3 class="exp-role">Freelance Mobile Developer</h3>
-                                </div>
-                                <p class="exp-company">BKAD Tangerang Selatan <span class="exp-sep">·</span> <span class="exp-type">Part-time</span></p>
-                                <p class="exp-meta"><i data-lucide="calendar-days"></i> Apr 2026 – May 2026 <span class="exp-sep">·</span> <span class="exp-duration">2 mos</span></p>
-                                <p class="exp-meta"><i data-lucide="map-pin"></i> South Tangerang, Banten, Indonesia <span class="exp-sep">·</span> Remote</p>
-                                <ul class="exp-points">
-                                    <li>Developed an asset monitoring application for BKAD Tangerang Selatan using Flutter and Leaflet.js.</li>
-                                    <li>Built a real-time tracking system to monitor government properties efficiently.</li>
-                                    <li>Improved data transparency and simplified the internal auditing process for the agency.</li>
-                                </ul>
-                                <div class="exp-skills">
-                                    <i data-lucide="gem"></i>
-                                    <span class="exp-chip">Flutter</span>
-                                    <span class="exp-chip">Leaflet.js</span>
-                                    <span class="exp-chip">Dart</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="exp-item" data-start="2025-04" data-end="2026-05">
-                            <div class="exp-logo">
-                                <img src="foto/experience/unla.png" alt="Universitas Langlangbuana logo" loading="lazy" decoding="async">
-                            </div>
-                            <div class="exp-body">
-                                <div class="exp-top">
-                                    <h3 class="exp-role">Full Stack Developer</h3>
-                                </div>
-                                <p class="exp-company">Universitas Langlangbuana <span class="exp-sep">·</span> <span class="exp-type">Internship</span></p>
-                                <p class="exp-meta"><i data-lucide="calendar-days"></i> Apr 2025 – May 2026 <span class="exp-sep">·</span> <span class="exp-duration">1 yr 2 mos</span></p>
-                                <p class="exp-meta"><i data-lucide="map-pin"></i> Bandung, West Java, Indonesia <span class="exp-sep">·</span> On-site</p>
-                                <p class="exp-desc">Built a KKN (student community service) registration application to digitally transform a process that was previously handled manually and conventionally. By implementing a web-based system, registration, validation, and reporting became faster, more accurate, and easier for both students and administrators to manage.</p>
-                                <ul class="exp-points">
-                                    <li>Designed the end-to-end student registration flow with real-time form validation.</li>
-                                    <li>Built an admin dashboard for managing participants, groups, and locations.</li>
-                                    <li>Implemented data export and notification features to support the KKN committee.</li>
-                                </ul>
-                                <div class="exp-skills">
-                                    <i data-lucide="gem"></i>
-                                    <span class="exp-chip">Web Development</span>
-                                    <span class="exp-chip">Laravel</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </section>
-
-                <!-- EDUCATION -->
-                <section id="journey" data-view="journey" class="li-card section">
-                    <h2 class="section-header">Education</h2>
-                    <div class="edu-list">
-                        <article class="timeline-card edu-item">
-                            <div class="edu-logo"><img src="foto/experience/unla.png" alt="Universitas Langlangbuana logo" loading="lazy" decoding="async"></div>
-                            <div class="edu-body">
-                                <h3>Universitas Langlangbuana</h3>
-                                <p class="edu-degree">Bachelor of Informatics Engineering (S.Kom)</p>
-                                <p class="exp-meta"><i data-lucide="calendar-days"></i> 2022 – 2026</p>
-                                <p class="edu-desc">Specialized in software development, mobile applications, and web technologies. Developed multiple real-world projects using modern frameworks and technologies.</p>
-                            </div>
-                        </article>
-                        <article class="timeline-card edu-item">
-                            <div class="edu-logo"><img src="foto/experience/man2.png" alt="MAN 2 Kabupaten Bandung logo" loading="lazy" decoding="async"></div>
-                            <div class="edu-body">
-                                <h3>MAN 2 Kabupaten Bandung</h3>
-                                <p class="edu-degree">Science Major</p>
-                                <p class="exp-meta"><i data-lucide="calendar-days"></i> 2019 – 2022</p>
-                                <p class="edu-desc">Graduated with a focus on the Science Major. Built a strong foundation in mathematics, physics, and analytical thinking.</p>
-                            </div>
-                        </article>
-                    </div>
-                </section>
-
-                <!-- PROJECTS (FEATURED) -->
-                <section id="projects" data-view="projects" class="li-card section projects-section">
-                    <div class="card-head">
-                        <h2 class="section-header">Featured projects</h2>
-                        <div class="swiper-head-nav">
-                            <button class="swiper-nav-btn project-nav-prev" aria-label="Previous project"><i data-lucide="chevron-left"></i></button>
-                            <button class="swiper-nav-btn project-nav-next" aria-label="Next project"><i data-lucide="chevron-right"></i></button>
-                        </div>
-                    </div>
-
-                    <div class="projects-swiper-wrapper">
-                        <div class="swiper projects-swiper">
-                            <div class="swiper-wrapper">
-
-                                <div class="swiper-slide">
-                                    <div class="brutal-card project-card">
-                                        <div class="project-img-box">
-                                            <img loading="lazy" decoding="async" src="foto/project/webkknm/Picture1.jpg" alt="KKNM System" onerror="this.src='foto/project/webkknm/Picture2.jpg'">
-                                            <span class="project-issue-badge">Web App</span>
-                                        </div>
-                                        <h3 class="project-title">KKNM System</h3>
-                                        <p class="project-desc">A comprehensive web application for managing student community service registrations with admin dashboard and real-time validation.</p>
-                                        <div class="tech-stack">
-                                            <span class="brutal-badge">Laravel</span>
-                                            <span class="brutal-badge">PHP</span>
-                                            <span class="brutal-badge">MySQL</span>
-                                        </div>
-                                        <button class="brutal-btn secondary open-modal-btn"
-                                            data-title="KKNM System"
-                                            data-category="Web Application & Admin"
-                                            data-desc="A comprehensive web application for managing student community service (KKNM) registrations. Features include an admin dashboard, student registration flow, real-time validation, data export, and notification system."
-                                            data-images="foto/project/webkknm/Picture1.jpg,foto/project/webkknm/Picture2.jpg,foto/project/webkknm/Picture3.jpg,foto/project/webkknm/Picture4.jpg,foto/project/webkknm/Picture5.jpg"
-                                            data-tech="Laravel,PHP,MySQL,Bootstrap"
-                                            data-link="https://github.com/Lightdraa511/WebsitePendaftaranKKNM.git">
-                                            View details <i data-lucide="arrow-up-right"></i>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div class="swiper-slide">
-                                    <div class="brutal-card project-card">
-                                        <div class="project-img-box">
-                                            <img loading="lazy" decoding="async" src="foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_7f45f625.jpg" alt="AI Image Detector" onerror="this.src='foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_b15b0462.jpg'">
-                                            <span class="project-issue-badge">Mobile AI</span>
-                                        </div>
-                                        <h3 class="project-title">AI vs Real Image Detector</h3>
-                                        <p class="project-desc">A Flutter mobile app that detects whether an image is AI-generated or real using TensorFlow Lite and a CNN trained with Google Colab.</p>
-                                        <div class="tech-stack">
-                                            <span class="brutal-badge">Flutter</span>
-                                            <span class="brutal-badge">TensorFlow</span>
-                                            <span class="brutal-badge">CNN</span>
-                                        </div>
-                                        <button class="brutal-btn secondary open-modal-btn"
-                                            data-title="AI vs Real Image Detector"
-                                            data-category="Mobile AI & Deep Learning"
-                                            data-desc="A mobile application built with Flutter that detects whether an image is AI-generated or a real photograph. Uses CNN model trained with Google Colab and TensorFlow, converted to TensorFlow Lite for on-device inference. Features real-time camera integration and confidence score display."
-                                            data-images="foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_7f45f625.jpg,foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_b15b0462.jpg,foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.14_61830844.jpg"
-                                            data-tech="Flutter,Dart,TensorFlow Lite,CNN,Firebase,Google Colab"
-                                            data-link="https://github.com/Evreki/aplikasi-image-detector.git">
-                                            View details <i data-lucide="arrow-up-right"></i>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div class="swiper-slide">
-                                    <div class="brutal-card project-card">
-                                        <div class="project-img-box">
-                                            <img loading="lazy" decoding="async" src="foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.44.jpeg" alt="SITEPAD" onerror="this.src='foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.45 (1).jpeg'">
-                                            <span class="project-issue-badge">GIS</span>
-                                        </div>
-                                        <h3 class="project-title">SITEPAD</h3>
-                                        <p class="project-desc">A geospatial web application for land site monitoring and mapping, with interactive Leaflet.js maps, spatial data management and QGIS integration.</p>
-                                        <div class="tech-stack">
-                                            <span class="brutal-badge">Laravel</span>
-                                            <span class="brutal-badge">Leaflet.js</span>
-                                            <span class="brutal-badge">QGIS</span>
-                                        </div>
-                                        <button class="brutal-btn secondary open-modal-btn"
-                                            data-title="SITEPAD"
-                                            data-category="Geospatial Web & GIS"
-                                            data-desc="A geospatial web application for land site monitoring and spatial data management. Built with Laravel and Leaflet.js. Integrates QGIS for geospatial data processing, supports real-time location tracking, spatial queries, and layered map visualization."
-                                            data-images="foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.44.jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.45 (1).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46 (1).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46 (2).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46 (3).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46.jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.47 (1).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.47 (2).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.47.jpeg"
-                                            data-tech="Laravel,PHP,Leaflet.js,QGIS,MySQL,Bootstrap"
-                                            data-link="#">
-                                            View details <i data-lucide="arrow-up-right"></i>
-                                        </button>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                        <div class="swiper-controls-row">
-                            <div class="projects-pagination"></div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- SKILLS -->
-                <section id="skills" data-view="skills" class="li-card section">
-                    <h2 class="section-header">Skills</h2>
-                    <div class="skills-grid">
-
-                        <div class="brutal-card skill-card">
-                            <h3 class="skill-card-title"><i data-lucide="layout"></i> Frontend</h3>
-                            <div class="skill-item">
-                                <div class="skill-info"><span>HTML &amp; CSS</span><span class="skill-percent" data-target="90">0%</span></div>
-                                <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-info"><span>React &amp; JavaScript</span><span class="skill-percent" data-target="85">0%</span></div>
-                                <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-info"><span>Vue.js</span><span class="skill-percent" data-target="78">0%</span></div>
-                                <div class="progress-bar"><div class="progress-fill" data-width="78%"></div></div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">React</span>
-                                <span class="skill-tag">Vue.js</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Tailwind</span>
-                            </div>
-                        </div>
-
-                        <div class="brutal-card skill-card">
-                            <h3 class="skill-card-title"><i data-lucide="server"></i> Backend</h3>
-                            <div class="skill-item">
-                                <div class="skill-info"><span>PHP &amp; Laravel</span><span class="skill-percent" data-target="88">0%</span></div>
-                                <div class="progress-bar"><div class="progress-fill" data-width="88%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-info"><span>CodeIgniter</span><span class="skill-percent" data-target="82">0%</span></div>
-                                <div class="progress-bar"><div class="progress-fill" data-width="82%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-info"><span>Golang</span><span class="skill-percent" data-target="72">0%</span></div>
-                                <div class="progress-bar"><div class="progress-fill" data-width="72%"></div></div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">PHP</span><span class="skill-tag">Laravel</span><span class="skill-tag">CodeIgniter</span>
-                                <span class="skill-tag">Golang</span><span class="skill-tag">REST API</span><span class="skill-tag">Python</span>
-                            </div>
-                        </div>
-
-                        <div class="brutal-card skill-card skill-card--wide">
-                            <h3 class="skill-card-title"><i data-lucide="database"></i> Database</h3>
-                            <div class="skill-items-2col">
-                                <div class="skill-item">
-                                    <div class="skill-info"><span>MySQL</span><span class="skill-percent" data-target="85">0%</span></div>
-                                    <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <div class="skill-info"><span>SQL Server</span><span class="skill-percent" data-target="78">0%</span></div>
-                                    <div class="progress-bar"><div class="progress-fill" data-width="78%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <div class="skill-info"><span>PostgreSQL</span><span class="skill-percent" data-target="76">0%</span></div>
-                                    <div class="progress-bar"><div class="progress-fill" data-width="76%"></div></div>
-                                </div>
-                                <div class="skill-item">
-                                    <div class="skill-info"><span>Firebase</span><span class="skill-percent" data-target="80">0%</span></div>
-                                    <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
-                                </div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">MySQL</span><span class="skill-tag">SQL Server</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Firebase</span>
-                            </div>
-                        </div>
-
-                        <div class="brutal-card skill-card">
-                            <h3 class="skill-card-title"><i data-lucide="smartphone"></i> Mobile</h3>
-                            <div class="skill-item">
-                                <div class="skill-info"><span>Flutter &amp; Dart</span><span class="skill-percent" data-target="85">0%</span></div>
-                                <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Flutter</span><span class="skill-tag">Dart</span><span class="skill-tag">TensorFlow Lite</span><span class="skill-tag">Firebase</span>
-                            </div>
-                        </div>
-
-                        <div class="brutal-card skill-card">
-                            <h3 class="skill-card-title"><i data-lucide="pen-tool"></i> Design &amp; Tools</h3>
-                            <div class="skill-item">
-                                <div class="skill-info"><span>UI/UX Design</span><span class="skill-percent" data-target="80">0%</span></div>
-                                <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-info"><span>Git &amp; GitHub</span><span class="skill-percent" data-target="88">0%</span></div>
-                                <div class="progress-bar"><div class="progress-fill" data-width="88%"></div></div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Figma</span><span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">QGIS</span><span class="skill-tag">Leaflet.js</span>
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-
-                <!-- CERTIFICATIONS -->
-                <section id="certificates" data-view="certificates" class="li-card section certs-section">
-                    <div class="card-head">
-                        <h2 class="section-header">Licenses &amp; certifications</h2>
-                        <div class="swiper-head-nav">
-                            <button class="swiper-nav-btn cert-nav-prev" aria-label="Previous certificate"><i data-lucide="chevron-left"></i></button>
-                            <button class="swiper-nav-btn cert-nav-next" aria-label="Next certificate"><i data-lucide="chevron-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="swiper certs-swiper">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <div class="brutal-card cert-card">
-                                    <div class="cert-img-box"><img src="foto/certificate/certificate1.jpg" alt="Dicoding - Project Management" loading="lazy" decoding="async"></div>
-                                    <h3 class="cert-title">Project Management</h3>
-                                    <p class="cert-issuer">Dicoding Indonesia</p>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="brutal-card cert-card">
-                                    <div class="cert-img-box"><img src="foto/certificate/certificate2.jpg" alt="BISA.AI - Python Basics" loading="lazy" decoding="async"></div>
-                                    <h3 class="cert-title">Python Basics</h3>
-                                    <p class="cert-issuer">BISA.AI</p>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="brutal-card cert-card">
-                                    <div class="cert-img-box"><img src="foto/certificate/certificate3.jpg" alt="Langlangbuana University - Leadership" loading="lazy" decoding="async"></div>
-                                    <h3 class="cert-title">Leadership</h3>
-                                    <p class="cert-issuer">Universitas Langlangbuana</p>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="brutal-card cert-card">
-                                    <div class="cert-img-box"><img src="foto/certificate/sertifikat-vinix.jpg" alt="Vinix Certificate" loading="lazy" decoding="async"></div>
-                                    <h3 class="cert-title">Professional Certificate</h3>
-                                    <p class="cert-issuer">Vinix</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- CONTACT -->
-                <section id="contact" data-view="contact" class="li-card section contact-section">
-                    <h2 class="section-header">Get in touch</h2>
-                    <div class="contact-grid">
-                        <div class="contact-info-card">
-                            <h3 class="contact-heading">Let's work together.</h3>
-                            <p class="contact-subtext">Have a project or a role in mind? Send a message and I'll get back to you quickly.</p>
-                            <div class="contact-highlights">
-                                <div class="contact-hl-item"><i data-lucide="zap"></i><span>Fast response &amp; agile delivery</span></div>
-                                <div class="contact-hl-item"><i data-lucide="check-circle"></i><span>Fullstack &amp; mobile specialization</span></div>
-                            </div>
-                            <div class="contact-social-row">
-                                <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="contact-social-btn" aria-label="GitHub" title="GitHub"><i data-lucide="github"></i></a>
-                                <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="contact-social-btn" aria-label="LinkedIn" title="LinkedIn"><i data-lucide="linkedin"></i></a>
-                                <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener" class="contact-social-btn" aria-label="Instagram" title="Instagram"><i data-lucide="instagram"></i></a>
-                                <a href="mailto:evrekiwanrefanja@gmail.com" class="contact-social-btn" aria-label="Email" title="Email"><i data-lucide="mail"></i></a>
-                            </div>
-                            <div class="about-info-grid contact-details">
-                                <a href="mailto:evrekiwanrefanja@gmail.com" class="about-info-card" data-copy="evrekiwanrefanja@gmail.com" data-copy-label="Email copied!">
-                                    <span class="about-info-icon"><i data-lucide="mail"></i></span>
-                                    <span class="about-info-text"><span class="about-info-label">Email</span><span class="about-info-value">evrekiwanrefanja@gmail.com</span></span>
-                                </a>
-                                <a href="tel:+6283147499369" class="about-info-card" data-copy="+6283147499369" data-copy-label="Phone copied!">
-                                    <span class="about-info-icon"><i data-lucide="phone"></i></span>
-                                    <span class="about-info-text"><span class="about-info-label">Phone</span><span class="about-info-value">+62 831-4749-9369</span></span>
-                                </a>
-                                <a href="https://maps.google.com/?q=Bandung,Indonesia" target="_blank" rel="noopener" class="about-info-card">
-                                    <span class="about-info-icon"><i data-lucide="map-pin"></i></span>
-                                    <span class="about-info-text"><span class="about-info-label">Location</span><span class="about-info-value">Bandung, Indonesia</span></span>
-                                </a>
-                            </div>
-                        </div>
-
-                        <form class="contact-form" action="https://formsubmit.co/evrekiwanrefanja@gmail.com" method="POST">
-                            <input type="hidden" name="_subject" value="New message from your portfolio!">
-                            <input type="hidden" name="_captcha" value="false">
-                            <input type="hidden" name="_template" value="table">
-                            <div class="input-group">
-                                <label for="contact-name">Full name</label>
-                                <input type="text" id="contact-name" name="name" class="brutal-input" placeholder="e.g. Andi Pratama" required>
-                            </div>
-                            <div class="input-group">
-                                <label for="contact-email">Email address</label>
-                                <input type="email" id="contact-email" name="email" class="brutal-input" placeholder="e.g. andi@company.com" required>
-                            </div>
-                            <div class="input-group">
-                                <label for="msg-textarea">Message</label>
-                                <textarea id="msg-textarea" name="message" class="brutal-input" rows="4" placeholder="Describe your project, timeline, or say hello…" required maxlength="500"></textarea>
-                                <div class="char-counter"><span id="char-count">0</span>/500</div>
-                            </div>
-                            <button type="submit" class="brutal-btn contact-submit-btn">Send message <i data-lucide="send"></i></button>
-                        </form>
-                    </div>
-                </section>
+                        </span>
+                    </button>
+                    <span class="pop-sticker pop-sticker--a draggable-sticker" aria-hidden="true" title="Drag me!">🎓 S.Kom</span>
+                    <span class="pop-sticker pop-sticker--b draggable-sticker" aria-hidden="true" title="Drag me!">Class of 2026</span>
+                    <figcaption>
+                        <strong>Evreki Wan Refanja, S.Kom</strong>
+                        <span><svg class="ic"><use href="#i-graduation-cap"/></svg> Graduation · Universitas Langlangbuana</span>
+                    </figcaption>
+                </figure>
             </div>
-        </div>
+        </section>
+
+        <!-- ===================== EXPERIENCE ===================== -->
+        <section id="experience" class="panel panel--stone reveal">
+            <div class="panel-head">
+                <span class="panel-num" aria-hidden="true">03</span>
+                <h2 class="panel-title">Experience</h2>
+                <span class="panel-chip">3 positions</span>
+            </div>
+
+            <div class="exp-list">
+                <article class="exp-item reveal-item" data-start="2026-09" data-duration="6 mos">
+                    <div class="exp-logo"><img src="foto/experience/cbi.jpg" alt="PT Century Batteries Indonesia logo" loading="lazy" decoding="async"></div>
+                    <div class="exp-body">
+                        <div class="exp-top">
+                            <h3 class="exp-role">Web Developer</h3>
+                            <span class="exp-now"><span class="exp-now-dot"></span> Present</span>
+                        </div>
+                        <p class="exp-company">PT Century Batteries Indonesia · <span>Internship</span></p>
+                        <p class="exp-meta"><svg class="ic"><use href="#i-calendar-days"/></svg> Sep 2026 – Present · <span class="exp-duration">6 mos</span></p>
+                        <p class="exp-meta"><svg class="ic"><use href="#i-map-pin"/></svg> Karawang, West Java, Indonesia · On-site</p>
+                        <div class="exp-more" id="exp-more-0">
+                            <ul class="exp-points">
+                                <li>Develop and maintain robust end-to-end web applications, handling both front-end user interfaces and back-end logic.</li>
+                                <li>Write clean, efficient, and scalable code using modern frameworks, databases, and version control tools.</li>
+                                <li>Collaborate with cross-functional teams to design, test, and deploy new features that align with company goals.</li>
+                                <li>Optimize application performance for maximum speed, scalability, responsiveness, and smooth user experience.</li>
+                                <li>Troubleshoot, debug, and upgrade existing systems to ensure high availability and security.</li>
+                                <li>Build and integrate secure APIs and manage databases to ensure seamless data flow and storage.</li>
+                            </ul>
+                        </div>
+                        <div class="chips"><span class="chip">CodeIgniter</span><span class="chip">Web Development</span><span class="chip">REST API</span></div>
+                    </div>
+                </article>
+
+                <article class="exp-item reveal-item" data-start="2026-04" data-end="2026-05">
+                    <div class="exp-logo exp-logo--wide"><img src="foto/experience/bkad.jpg" alt="BKAD Kota Tangerang Selatan logo" loading="lazy" decoding="async"></div>
+                    <div class="exp-body">
+                        <div class="exp-top"><h3 class="exp-role">Freelance Mobile Developer</h3></div>
+                        <p class="exp-company">BKAD Tangerang Selatan · <span>Part-time</span></p>
+                        <p class="exp-meta"><svg class="ic"><use href="#i-calendar-days"/></svg> Apr 2026 – May 2026 · <span class="exp-duration">2 mos</span></p>
+                        <p class="exp-meta"><svg class="ic"><use href="#i-map-pin"/></svg> South Tangerang, Banten, Indonesia · Remote</p>
+                        <div class="exp-more" id="exp-more-1">
+                            <ul class="exp-points">
+                                <li>Developed an asset monitoring application for BKAD Tangerang Selatan using Flutter and Leaflet.js.</li>
+                                <li>Built a real-time tracking system to monitor government properties efficiently.</li>
+                                <li>Improved data transparency and simplified the internal auditing process for the agency.</li>
+                            </ul>
+                        </div>
+                        <div class="chips"><span class="chip">Flutter</span><span class="chip">Leaflet.js</span><span class="chip">Dart</span></div>
+                    </div>
+                </article>
+
+                <article class="exp-item reveal-item" data-start="2025-04" data-end="2026-05">
+                    <div class="exp-logo"><img src="foto/experience/unla.png" alt="Universitas Langlangbuana logo" loading="lazy" decoding="async"></div>
+                    <div class="exp-body">
+                        <div class="exp-top"><h3 class="exp-role">Full Stack Developer</h3></div>
+                        <p class="exp-company">Universitas Langlangbuana · <span>Internship</span></p>
+                        <p class="exp-meta"><svg class="ic"><use href="#i-calendar-days"/></svg> Apr 2025 – May 2026 · <span class="exp-duration">1 yr 2 mos</span></p>
+                        <p class="exp-meta"><svg class="ic"><use href="#i-map-pin"/></svg> Bandung, West Java, Indonesia · On-site</p>
+                        <div class="exp-more" id="exp-more-2">
+                            <p class="exp-desc">Built a KKN (student community service) registration application to digitally transform a process that was previously handled manually and conventionally. By implementing a web-based system, registration, validation, and reporting became faster, more accurate, and easier for both students and administrators to manage.</p>
+                            <ul class="exp-points">
+                                <li>Designed the end-to-end student registration flow with real-time form validation.</li>
+                                <li>Built an admin dashboard for managing participants, groups, and locations.</li>
+                                <li>Implemented data export and notification features to support the KKN committee.</li>
+                            </ul>
+                        </div>
+                        <div class="chips"><span class="chip">Web Development</span><span class="chip">Laravel</span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================== EDUCATION ===================== -->
+        <section id="journey" class="panel panel--plank reveal">
+            <div class="panel-head">
+                <span class="panel-num" aria-hidden="true">04</span>
+                <h2 class="panel-title">Education</h2>
+            </div>
+            <div class="edu-list">
+                <article class="edu-item reveal-item">
+                    <div class="edu-logo"><img src="foto/experience/unla.png" alt="Universitas Langlangbuana logo" loading="lazy" decoding="async"></div>
+                    <div>
+                        <h3>Universitas Langlangbuana</h3>
+                        <p class="edu-degree">Bachelor of Informatics Engineering (S.Kom)</p>
+                        <p class="exp-meta"><svg class="ic"><use href="#i-calendar-days"/></svg> 2022 – 2026</p>
+                        <p class="edu-desc">Specialized in software development, mobile applications, and web technologies. Developed multiple real-world projects using modern frameworks and technologies.</p>
+                    </div>
+                </article>
+                <article class="edu-item reveal-item">
+                    <div class="edu-logo"><img src="foto/experience/man2.png" alt="MAN 2 Kabupaten Bandung logo" loading="lazy" decoding="async"></div>
+                    <div>
+                        <h3>MAN 2 Kabupaten Bandung</h3>
+                        <p class="edu-degree">Science Major</p>
+                        <p class="exp-meta"><svg class="ic"><use href="#i-calendar-days"/></svg> 2019 – 2022</p>
+                        <p class="edu-desc">Graduated with a focus on the Science Major. Built a strong foundation in mathematics, physics, and analytical thinking.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================== PROJECTS (carousel) ===================== -->
+        <section id="projects" class="panel panel--diamond reveal carousel" aria-roledescription="carousel" aria-labelledby="projects-title">
+            <div class="panel-head">
+                <span class="panel-num" aria-hidden="true">05</span>
+                <h2 class="panel-title" id="projects-title">Featured projects</h2>
+                <div class="carousel-controls">
+                    <button type="button" class="px-btn px-btn--icon" data-direction="previous" aria-label="Previous project"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+                    <button type="button" class="px-btn px-btn--icon" data-direction="next" aria-label="Next project"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+                </div>
+            </div>
+
+            <div class="carousel-track" tabindex="0" role="group" aria-label="Projects">
+                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="1 of 3" data-marker-name="Go to project 1">
+                    <div class="card-img"><img loading="lazy" decoding="async" src="foto/project/webkknm/Picture1.jpg" alt="KKNM System"><span class="card-tag">Web App</span></div>
+                    <h3 class="card-title">KKNM System</h3>
+                    <p class="card-desc">A comprehensive web application for managing student community service registrations with admin dashboard and real-time validation.</p>
+                    <div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
+                    <button type="button" class="px-btn px-btn--gold open-modal-btn"
+                        data-title="KKNM System"
+                        data-category="Web Application &amp; Admin"
+                        data-desc="A comprehensive web application for managing student community service (KKNM) registrations. Features include an admin dashboard, student registration flow, real-time validation, data export, and notification system."
+                        data-images="foto/project/webkknm/Picture1.jpg,foto/project/webkknm/Picture2.jpg,foto/project/webkknm/Picture3.jpg,foto/project/webkknm/Picture4.jpg,foto/project/webkknm/Picture5.jpg"
+                        data-tech="Laravel,PHP,MySQL,Bootstrap"
+                        data-link="https://github.com/Lightdraa511/WebsitePendaftaranKKNM.git">
+                        View details <svg class="ic"><use href="#i-arrow-up-right"/></svg>
+                    </button>
+                </div>
+
+                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="2 of 3" data-marker-name="Go to project 2">
+                    <div class="card-img"><img loading="lazy" decoding="async" src="foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_7f45f625.jpg" alt="AI Image Detector"><span class="card-tag">Mobile AI</span></div>
+                    <h3 class="card-title">AI vs Real Image Detector</h3>
+                    <p class="card-desc">A Flutter mobile app that detects whether an image is AI-generated or real using TensorFlow Lite and a CNN trained with Google Colab.</p>
+                    <div class="chips"><span class="chip">Flutter</span><span class="chip">TensorFlow</span><span class="chip">CNN</span></div>
+                    <button type="button" class="px-btn px-btn--gold open-modal-btn"
+                        data-title="AI vs Real Image Detector"
+                        data-category="Mobile AI &amp; Deep Learning"
+                        data-desc="A mobile application built with Flutter that detects whether an image is AI-generated or a real photograph. Uses CNN model trained with Google Colab and TensorFlow, converted to TensorFlow Lite for on-device inference. Features real-time camera integration and confidence score display."
+                        data-images="foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_7f45f625.jpg,foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_b15b0462.jpg,foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.14_61830844.jpg"
+                        data-tech="Flutter,Dart,TensorFlow Lite,CNN,Firebase,Google Colab"
+                        data-link="https://github.com/Evreki/aplikasi-image-detector.git">
+                        View details <svg class="ic"><use href="#i-arrow-up-right"/></svg>
+                    </button>
+                </div>
+
+                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="3 of 3" data-marker-name="Go to project 3">
+                    <div class="card-img"><img loading="lazy" decoding="async" src="foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.44.jpeg" alt="SITEPAD"><span class="card-tag">GIS</span></div>
+                    <h3 class="card-title">SITEPAD</h3>
+                    <p class="card-desc">A geospatial web application for land site monitoring and mapping, with interactive Leaflet.js maps, spatial data management and QGIS integration.</p>
+                    <div class="chips"><span class="chip">Laravel</span><span class="chip">Leaflet.js</span><span class="chip">QGIS</span></div>
+                    <button type="button" class="px-btn px-btn--gold open-modal-btn"
+                        data-title="SITEPAD"
+                        data-category="Geospatial Web &amp; GIS"
+                        data-desc="A geospatial web application for land site monitoring and spatial data management. Built with Laravel and Leaflet.js. Integrates QGIS for geospatial data processing, supports real-time location tracking, spatial queries, and layered map visualization."
+                        data-images="foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.44.jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.45 (1).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46 (1).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46 (2).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46 (3).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46.jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.47 (1).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.47 (2).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.47.jpeg"
+                        data-tech="Laravel,PHP,Leaflet.js,QGIS,MySQL,Bootstrap"
+                        data-link="#">
+                        View details <svg class="ic"><use href="#i-arrow-up-right"/></svg>
+                    </button>
+                </div>
+            </div>
+            <p class="sr-only" role="status" aria-live="polite"></p>
+            <nav class="carousel-markers" aria-label="Choose a project"></nav>
+        </section>
+
+        <!-- ===================== SKILLS ===================== -->
+        <section id="skills" class="panel panel--gold reveal">
+            <div class="panel-head">
+                <span class="panel-num" aria-hidden="true">06</span>
+                <h2 class="panel-title">Skills</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="card skill-card reveal-item" style="--bar: var(--emerald)">
+                    <h3 class="skill-title"><svg class="ic"><use href="#i-panels-top-left"/></svg> Frontend</h3>
+                    <div class="skill-item"><div class="skill-info"><span>HTML &amp; CSS</span><span class="skill-percent">90%</span></div><div class="xp-bar" style="--v:.9"><span class="xp-fill"></span></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>React &amp; JavaScript</span><span class="skill-percent">85%</span></div><div class="xp-bar" style="--v:.85"><span class="xp-fill"></span></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>Vue.js</span><span class="skill-percent">78%</span></div><div class="xp-bar" style="--v:.78"><span class="xp-fill"></span></div></div>
+                    <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">React</span><span class="chip">Vue.js</span><span class="chip">JavaScript</span><span class="chip">Tailwind</span></div>
+                </div>
+
+                <div class="card skill-card reveal-item" style="--bar: var(--redstone)">
+                    <h3 class="skill-title"><svg class="ic"><use href="#i-server"/></svg> Backend</h3>
+                    <div class="skill-item"><div class="skill-info"><span>PHP &amp; Laravel</span><span class="skill-percent">88%</span></div><div class="xp-bar" style="--v:.88"><span class="xp-fill"></span></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>CodeIgniter</span><span class="skill-percent">82%</span></div><div class="xp-bar" style="--v:.82"><span class="xp-fill"></span></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>Golang</span><span class="skill-percent">72%</span></div><div class="xp-bar" style="--v:.72"><span class="xp-fill"></span></div></div>
+                    <div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">CodeIgniter</span><span class="chip">Golang</span><span class="chip">REST API</span><span class="chip">Python</span></div>
+                </div>
+
+                <div class="card skill-card skill-card--wide reveal-item" style="--bar: var(--lapis)">
+                    <h3 class="skill-title"><svg class="ic"><use href="#i-database"/></svg> Database</h3>
+                    <div class="skill-2col">
+                        <div class="skill-item"><div class="skill-info"><span>MySQL</span><span class="skill-percent">85%</span></div><div class="xp-bar" style="--v:.85"><span class="xp-fill"></span></div></div>
+                        <div class="skill-item"><div class="skill-info"><span>SQL Server</span><span class="skill-percent">78%</span></div><div class="xp-bar" style="--v:.78"><span class="xp-fill"></span></div></div>
+                        <div class="skill-item"><div class="skill-info"><span>PostgreSQL</span><span class="skill-percent">76%</span></div><div class="xp-bar" style="--v:.76"><span class="xp-fill"></span></div></div>
+                        <div class="skill-item"><div class="skill-info"><span>Firebase</span><span class="skill-percent">80%</span></div><div class="xp-bar" style="--v:.8"><span class="xp-fill"></span></div></div>
+                    </div>
+                    <div class="chips"><span class="chip">MySQL</span><span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">Firebase</span></div>
+                </div>
+
+                <div class="card skill-card reveal-item" style="--bar: var(--diamond)">
+                    <h3 class="skill-title"><svg class="ic"><use href="#i-smartphone"/></svg> Mobile</h3>
+                    <div class="skill-item"><div class="skill-info"><span>Flutter &amp; Dart</span><span class="skill-percent">85%</span></div><div class="xp-bar" style="--v:.85"><span class="xp-fill"></span></div></div>
+                    <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">TensorFlow Lite</span><span class="chip">Firebase</span></div>
+                </div>
+
+                <div class="card skill-card reveal-item" style="--bar: var(--amethyst)">
+                    <h3 class="skill-title"><svg class="ic"><use href="#i-pen-tool"/></svg> Design &amp; Tools</h3>
+                    <div class="skill-item"><div class="skill-info"><span>UI/UX Design</span><span class="skill-percent">80%</span></div><div class="xp-bar" style="--v:.8"><span class="xp-fill"></span></div></div>
+                    <div class="skill-item"><div class="skill-info"><span>Git &amp; GitHub</span><span class="skill-percent">88%</span></div><div class="xp-bar" style="--v:.88"><span class="xp-fill"></span></div></div>
+                    <div class="chips"><span class="chip">Figma</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">QGIS</span><span class="chip">Leaflet.js</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CERTIFICATES (carousel) ===================== -->
+        <section id="certificates" class="panel panel--redstone reveal carousel" aria-roledescription="carousel" aria-labelledby="certs-title">
+            <div class="panel-head">
+                <span class="panel-num" aria-hidden="true">07</span>
+                <h2 class="panel-title" id="certs-title">Licenses &amp; certifications</h2>
+                <div class="carousel-controls">
+                    <button type="button" class="px-btn px-btn--icon" data-direction="previous" aria-label="Previous certificate"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+                    <button type="button" class="px-btn px-btn--icon" data-direction="next" aria-label="Next certificate"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+                </div>
+            </div>
+            <div class="carousel-track carousel-track--certs" tabindex="0" role="group" aria-label="Certificates">
+                <div class="card cert-card" role="group" aria-roledescription="slide" aria-label="1 of 4" data-marker-name="Go to certificate 1">
+                    <button type="button" class="cert-img" data-full="foto/certificate/certificate1.jpg" aria-label="View Project Management certificate full size"><img src="foto/certificate/certificate1.jpg" alt="Dicoding - Project Management" loading="lazy" decoding="async"></button>
+                    <h3 class="card-title">Project Management</h3>
+                    <p class="cert-issuer">Dicoding Indonesia</p>
+                </div>
+                <div class="card cert-card" role="group" aria-roledescription="slide" aria-label="2 of 4" data-marker-name="Go to certificate 2">
+                    <button type="button" class="cert-img" data-full="foto/certificate/certificate2.jpg" aria-label="View Python Basics certificate full size"><img src="foto/certificate/certificate2.jpg" alt="BISA.AI - Python Basics" loading="lazy" decoding="async"></button>
+                    <h3 class="card-title">Python Basics</h3>
+                    <p class="cert-issuer">BISA.AI</p>
+                </div>
+                <div class="card cert-card" role="group" aria-roledescription="slide" aria-label="3 of 4" data-marker-name="Go to certificate 3">
+                    <button type="button" class="cert-img" data-full="foto/certificate/certificate3.jpg" aria-label="View Leadership certificate full size"><img src="foto/certificate/certificate3.jpg" alt="Langlangbuana University - Leadership" loading="lazy" decoding="async"></button>
+                    <h3 class="card-title">Leadership</h3>
+                    <p class="cert-issuer">Universitas Langlangbuana</p>
+                </div>
+                <div class="card cert-card" role="group" aria-roledescription="slide" aria-label="4 of 4" data-marker-name="Go to certificate 4">
+                    <button type="button" class="cert-img" data-full="foto/certificate/sertifikat-vinix.jpg" aria-label="View Vinix certificate full size"><img src="foto/certificate/sertifikat-vinix.jpg" alt="Vinix Certificate" loading="lazy" decoding="async"></button>
+                    <h3 class="card-title">Professional Certificate</h3>
+                    <p class="cert-issuer">Vinix</p>
+                </div>
+            </div>
+            <p class="sr-only" role="status" aria-live="polite"></p>
+            <nav class="carousel-markers" aria-label="Choose a certificate"></nav>
+        </section>
+
+        <!-- ===================== CONTACT ===================== -->
+        <section id="contact" class="panel panel--lapis reveal">
+            <div class="panel-head">
+                <span class="panel-num" aria-hidden="true">08</span>
+                <h2 class="panel-title">Get in touch</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="card contact-info reveal-item">
+                    <h3 class="contact-heading">Let's work together.</h3>
+                    <p>Have a project or a role in mind? Send a message and I'll get back to you quickly.</p>
+                    <ul class="contact-points">
+                        <li><svg class="ic"><use href="#i-zap"/></svg> Fast response &amp; agile delivery</li>
+                        <li><svg class="ic"><use href="#i-circle-check"/></svg> Fullstack &amp; mobile specialization</li>
+                    </ul>
+                    <div class="contact-details">
+                        <a href="mailto:evrekiwanrefanja@gmail.com" class="detail" data-copy="evrekiwanrefanja@gmail.com" data-copy-label="Email copied!">
+                            <span class="detail-icon"><svg class="ic"><use href="#i-mail"/></svg></span>
+                            <span><small>Email</small>evrekiwanrefanja@gmail.com</span>
+                        </a>
+                        <a href="tel:+6283147499369" class="detail" data-copy="+6283147499369" data-copy-label="Phone copied!">
+                            <span class="detail-icon"><svg class="ic"><use href="#i-phone"/></svg></span>
+                            <span><small>Phone</small>+62 831-4749-9369</span>
+                        </a>
+                        <a href="https://maps.google.com/?q=Bandung,Indonesia" target="_blank" rel="noopener" class="detail">
+                            <span class="detail-icon"><svg class="ic"><use href="#i-map-pin"/></svg></span>
+                            <span><small>Location</small>Bandung, Indonesia</span>
+                        </a>
+                    </div>
+                </div>
+
+                <form class="card contact-form reveal-item" action="https://formsubmit.co/evrekiwanrefanja@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="New message from your portfolio!">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+                    <label class="field">
+                        <span>Full name</span>
+                        <input type="text" name="name" autocomplete="name" placeholder="e.g. Andi Pratama" required>
+                    </label>
+                    <label class="field">
+                        <span>Email address</span>
+                        <input type="email" name="email" autocomplete="email" placeholder="e.g. andi@company.com" required>
+                    </label>
+                    <label class="field">
+                        <span>Message</span>
+                        <textarea name="message" id="msg-textarea" rows="4" placeholder="Describe your project, timeline, or say hello…" required maxlength="500"></textarea>
+                        <small class="char-counter"><span id="char-count">0</span>/500</small>
+                    </label>
+                    <button type="submit" class="px-btn px-btn--green">Send message <svg class="ic"><use href="#i-send"/></svg></button>
+                </form>
+            </div>
+        </section>
     </main>
 
-    <!-- FOOTER -->
+    <!-- ===================== FOOTER (the ground) ===================== -->
     <footer class="footer">
         <div class="footer-inner">
-            <div class="footer-left">
-                <span class="footer-logo"><span class="nav-logo-badge"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-e"></use></svg></span> Evreki Wan Refanja</span>
-                <p class="footer-copy" id="footer-typing"></p>
+            <div>
+                <span class="footer-brand"><svg class="brand-logo" aria-hidden="true"><use href="#px-logo"/></svg> Evreki Wan Refanja</span>
+                <p class="footer-copy">© <span id="year">2026</span> · Built block by block in Bandung.</p>
             </div>
-            <div class="footer-right">
-                <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="footer-social-link" aria-label="GitHub"><i data-lucide="github"></i></a>
-                <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
-                <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
-                <a href="mailto:evrekiwanrefanja@gmail.com" class="footer-social-link" aria-label="Email"><i data-lucide="mail"></i></a>
+            <div class="footer-social">
+                <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+                <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+                <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+                <a href="mailto:evrekiwanrefanja@gmail.com" class="px-btn px-btn--icon" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
             </div>
         </div>
     </footer>
 
-    <!-- Back to top -->
-    <button id="back-to-top" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+    <button type="button" id="back-to-top" class="px-btn px-btn--icon px-btn--gold" aria-label="Back to top"><svg class="ic"><use href="#i-arrow-up"/></svg></button>
 
-    <!-- PROJECT MODAL -->
-    <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-overlay" id="modal-overlay"></div>
-        <div class="modal-box">
-            <div class="modal-header">
-                <span id="modal-category" class="brutal-badge">Project detail</span>
-                <button class="modal-close" id="modal-close" aria-label="Close modal"><i data-lucide="x"></i></button>
-            </div>
-            <div class="modal-gallery">
-                <div class="modal-gallery-track" id="modal-gallery-track"></div>
-                <button class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Previous"><i data-lucide="chevron-left"></i></button>
-                <button class="gallery-nav gallery-next" id="gallery-next" aria-label="Next"><i data-lucide="chevron-right"></i></button>
-                <div class="gallery-dots" id="gallery-dots"></div>
-                <div class="gallery-counter" id="gallery-counter"><i data-lucide="image"></i> <span id="gallery-counter-text">1 / 1</span></div>
-                <div class="gallery-hint" id="gallery-hint"><i data-lucide="maximize-2"></i> Click to expand</div>
-            </div>
-            <div class="modal-body">
-                <h3 id="modal-title" class="modal-project-title"></h3>
-                <div class="modal-section">
-                    <h4 class="modal-section-heading"><i data-lucide="file-text"></i> About project</h4>
-                    <p id="modal-desc" class="modal-desc-box"></p>
-                </div>
-                <div class="modal-section">
-                    <h4 class="modal-section-heading"><i data-lucide="cpu"></i> Technologies &amp; tools</h4>
-                    <div id="modal-tech" class="tech-stack modal-tech-box"></div>
-                </div>
-                <div class="modal-actions">
-                    <a id="modal-link" href="#" target="_blank" rel="noopener" class="brutal-btn modal-cta-btn"><i data-lucide="github"></i> View source code</a>
-                    <button class="brutal-btn secondary modal-dismiss-btn" id="modal-dismiss"><i data-lucide="check"></i> Done</button>
-                </div>
+    <!-- ===================== PROJECT DETAIL (native modal dialog) ===================== -->
+    <dialog id="project-modal" class="modal" aria-labelledby="modal-title" closedby="any">
+        <div class="modal-head">
+            <span id="modal-category" class="chip chip--gold">Project detail</span>
+            <button type="button" class="px-btn px-btn--icon" data-close aria-label="Close project details"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="gallery">
+            <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="Screenshots"></div>
+            <button type="button" class="px-btn px-btn--icon gallery-nav gallery-prev" aria-label="Previous screenshot"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+            <button type="button" class="px-btn px-btn--icon gallery-nav gallery-next" aria-label="Next screenshot"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+            <span class="gallery-counter"><svg class="ic"><use href="#i-image"/></svg> <span id="gallery-counter">1 / 1</span></span>
+        </div>
+        <div class="modal-body">
+            <h3 id="modal-title" class="modal-title"></h3>
+            <h4 class="modal-sub"><svg class="ic"><use href="#i-file-text"/></svg> About project</h4>
+            <p id="modal-desc"></p>
+            <h4 class="modal-sub"><svg class="ic"><use href="#i-cpu"/></svg> Technologies &amp; tools</h4>
+            <div id="modal-tech" class="chips"></div>
+            <div class="modal-actions">
+                <a id="modal-link" href="#" target="_blank" rel="noopener" class="px-btn px-btn--green"><svg class="ic"><use href="#i-github"/></svg> <span>View source code</span></a>
+                <button type="button" class="px-btn" data-close><svg class="ic"><use href="#i-check"/></svg> Done</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
-    <!-- FULLSCREEN LIGHTBOX -->
-    <div id="image-lightbox" class="image-lightbox" role="dialog" aria-modal="true" aria-label="Fullscreen image">
-        <div class="lightbox-overlay" id="lightbox-overlay"></div>
-        <button class="lightbox-close" id="lightbox-close" aria-label="Close fullscreen"><i data-lucide="x"></i></button>
-        <div class="lightbox-content">
-            <img id="lightbox-img" src="" alt="Fullscreen preview">
-            <div class="lightbox-caption" id="lightbox-caption"></div>
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script src="js/theme.js"></script>
-    <script src="js/menu.js"></script>
-    <script src="js/fun.js"></script>
-    <script src="js/favicon.js"></script>
-    <script src="js/core.js"></script>
-    <script src="js/animations.js"></script>
-    <script src="js/interactions.js"></script>
-    <script src="js/projects.js"></script>
-    <script src="js/modal.js"></script>
-    <script src="script.js"></script>
+    <!-- ===================== FULLSCREEN IMAGE ===================== -->
+    <dialog id="image-lightbox" class="lightbox" aria-label="Fullscreen image" closedby="any">
+        <button type="button" class="px-btn px-btn--icon lightbox-close" data-close aria-label="Close fullscreen image"><svg class="ic"><use href="#i-x"/></svg></button>
+        <img id="lightbox-img" src="" alt="">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+    </dialog>
 </body>
 </html>
