@@ -82,6 +82,12 @@ window.AppBlocks = (function () {
             for (let y = 1; y < S; y += 5) { const x0 = Math.floor(r() * 10); for (let i = 0; i < 5; i++) at(a, x0 + i, y + (i % 2), '#7AA6F7'); }
             return a;
         },
+        lava: r => {
+            const a = noise(r, '#E85D04', ['#F48C06', '#DC2F02', '#FAA307'], 0.5);
+            for (let y = 2; y < S; y += 5) { const x0 = Math.floor(r() * 10); for (let i = 0; i < 5; i++) at(a, x0 + i, y + (i % 2), '#FFD60A'); }
+            for (let k = 0; k < 6; k++) at(a, Math.floor(r() * S), Math.floor(r() * S), '#9D0208');
+            return a;
+        },
         log: r => {
             const cols = Array.from({ length: S }, () => pick(r, ['#6E4A2C', '#5E3F25', '#7A5433']));
             const a = [];
