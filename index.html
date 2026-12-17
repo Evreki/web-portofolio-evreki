@@ -48,6 +48,7 @@
     <script src="js/modal.js" defer></script>
     <script src="js/blocks.js" defer></script>
     <script src="js/world.js" defer></script>
+    <script src="js/fps.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -109,6 +110,13 @@
     </div>
 
     
+    <canvas id="fps-canvas" aria-hidden="true"></canvas>
+    <div class="fps-hud" aria-hidden="true">
+        <p class="fps-coords"><span id="fps-coords">Position: 85, 63, 5</span><br>Days played: 0</p>
+        <span class="fps-crosshair"></span>
+        <span class="fps-hearts"></span>
+        <span class="fps-hand" id="fps-hand"><svg><use href="#i-pickaxe"/></svg></span>
+    </div>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-circle-check"/></svg> <span id="toast-msg"></span></div>
 
@@ -136,7 +144,7 @@
             <button type="button" class="px-btn px-btn--green intro-start" id="intro-start" autofocus>
                 <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg> Start exploring
             </button>
-            <p class="intro-hint" aria-hidden="true">Press <kbd>Enter</kbd> · then use <kbd>←</kbd> <kbd>→</kbd> or <kbd>1</kbd>–<kbd>8</kbd></p>
+            <p class="intro-hint" aria-hidden="true">Press <kbd>Enter</kbd> · then scroll to walk forward · move mouse to look around</p>
         </div>
     </section>
 
