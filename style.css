@@ -1659,3 +1659,68 @@ dialog::backdrop { background: rgb(8 10 24 / 0); }
 @media (prefers-reduced-motion: reduce) {
     .scroll-progress { display: none; }
 }
+
+/* ── FIRST-PERSON WORLD: you are inside the game ──────────────────
+   Canvas landscape behind, content panels approached on foot.
+   Only active once js/fps.js sets data-fps (JS + world mode). */
+#fps-canvas, .fps-hud { display: none; }
+html[data-fps] #fps-canvas {
+    display: block; position: fixed; inset: 0; z-index: 0;
+    width: 100%; height: 100%;
+}
+html[data-fps][data-phase="explore"] :is(.sky, .world-layer, .world-ground, .chase) { display: none !important; }
+html[data-fps][data-phase="explore"] .page {
+    position: fixed; inset: 0; width: 100vw; display: block;
+    animation: none !important; transform: none !important; translate: none;
+    pointer-events: none;
+}
+html[data-fps][data-phase="explore"] .page > section {
+    position: absolute; left: 50%; top: 53%;
+    width: min(1040px, 94vw); margin: 0;
+    max-height: calc(100dvh - 196px); overflow-y: auto;
+    will-change: transform, opacity;
+}
+html[data-fps][data-phase="explore"] .page > .hero {
+    width: min(1120px, 96vw); padding: 18px 22px;
+    background: rgb(14 14 20 / 0.55); border: 4px solid rgb(0 0 0 / 0.65);
+    box-shadow: inset 4px 4px 0 rgb(255 255 255 / 0.08), 12px 12px 0 rgb(0 0 0 / 0.35);
+    backdrop-filter: blur(3px);
+}
+html[data-fps][data-phase="explore"] .fps-hud { display: block; }
+.fps-hud { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+.fps-coords {
+    position: absolute; top: calc(var(--top-h) + 14px); left: 14px; margin: 0;
+    font-family: var(--font-px); font-size: 0.95rem; line-height: 1.35;
+    color: #FFFFFF; text-shadow: 2px 2px 0 rgb(0 0 0 / 0.75);
+}
+.fps-crosshair {
+    position: absolute; left: 50%; top: 50%; width: 22px; height: 22px;
+    translate: -50% -50%; opacity: 0.85; mix-blend-mode: difference;
+}
+.fps-crosshair::before, .fps-crosshair::after {
+    content: ""; position: absolute; background: #FFFFFF;
+}
+.fps-crosshair::before { left: 50%; top: 0; width: 2px; height: 100%; translate: -50% 0; }
+.fps-crosshair::after { top: 50%; left: 0; height: 2px; width: 100%; translate: 0 -50%; }
+.fps-hearts {
+    position: absolute; left: calc(50% - 196px); bottom: 92px;
+    width: 180px; height: 18px;
+    background:
+        radial-gradient(circle at 9px 9px, #E0362C 7px, transparent 8px) 0 0 / 18px 18px repeat-x;
+    filter: drop-shadow(2px 2px 0 rgb(0 0 0 / 0.6));
+}
+.fps-hand {
+    position: absolute; right: 4vw; bottom: -18px; width: clamp(110px, 17vw, 210px);
+    aspect-ratio: 1; transform-origin: 70% 90%;
+}
+.fps-hand svg {
+    width: 100%; height: 100%; rotate: -24deg;
+    color: #B9F5A0; stroke-width: 1.4;
+    filter: drop-shadow(6px 8px 0 rgb(0 0 0 / 0.45));
+}
+@media (max-width: 640px) {
+    html[data-fps][data-phase="explore"] .page > section { top: 52%; max-height: calc(100dvh - 176px); }
+    .fps-coords { font-size: 0.8rem; }
+    .fps-hearts { bottom: 84px; width: 140px; left: calc(50% - 150px); }
+    .fps-hand { right: 0; opacity: 0.9; }
+}
