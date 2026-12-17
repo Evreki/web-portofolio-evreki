@@ -389,7 +389,6 @@
         const run = fn => { try { fn(); } catch (err) { console.error(err); } };
         if (window.AppBlocks) run(window.AppBlocks.init);
         if (window.AppWorld) run(window.AppWorld.init);
-        if (window.AppFPS) run(window.AppFPS.init);
         else document.documentElement.classList.add('is-ready');
         [initReveals, initTyped, initExperience, initCarousels, initCopy, initStickers,
          initFun, initFavicon, initSmall].forEach(run);
