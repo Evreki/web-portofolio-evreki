@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://evrekiiportopolio.netlify.app/sitemap.xml
