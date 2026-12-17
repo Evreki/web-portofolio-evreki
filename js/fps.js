@@ -26,7 +26,7 @@ window.AppFPS = (function () {
     ];
     let canvas, ctx, sections = [], coordsEl, handEl;
     let W = 0, H = 0, raf = 0, running = false;
-    let yaw = 0, pitch = 0, yawT = 0, pitchT = 0, lastP = 0, bobPhase = 0, bobAmt = 0;
+    let yaw = 0, pitch = 0, yawT = 0, pitchT = 0, lastP = 0, bobPhase = 0, bobAmt = 0, dispP = null;
 
     const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
     const lerp = (a, b, t) => a + (b - a) * t;
@@ -57,6 +57,7 @@ window.AppFPS = (function () {
         rect(x - s * 0.11, y - s * 0.48, s * 0.22, s * 0.48, '#4A3220');
         rect(x - s * 0.42, y - s * 0.55, s * 0.2, s * 0.2, '#FFE45C');
         rect(x + s * 0.24, y - s * 0.55, s * 0.2, s * 0.2, '#FFE45C');
+        rect(x + s * 0.34, y - s * 1.42, s * 0.16, s * 0.3, '#7E7E7E');
     }
     function torch(x, y, s, t) {
         rect(x - s * 0.03, y - s * 0.42, s * 0.06, s * 0.42, '#6E472B');
@@ -79,12 +80,44 @@ window.AppFPS = (function () {
         rect(x - s * 0.3, y - s * 0.34, s * 0.6, s * 0.07, '#9C9C9C');
     }
 
+    function sheep(x, y, s) {
+        rect(x - s * 0.34, y - s * 0.52, s * 0.62, s * 0.36, '#F4F1E8');
+        rect(x - s * 0.34, y - s * 0.52, s * 0.62, s * 0.09, '#FFFFFF');
+        rect(x + s * 0.26, y - s * 0.5, s * 0.18, s * 0.22, '#3A3230');
+        rect(x - s * 0.28, y - s * 0.18, s * 0.09, s * 0.18, '#3A3230');
+        rect(x + s * 0.12, y - s * 0.18, s * 0.09, s * 0.18, '#3A3230');
+    }
+    function pig(x, y, s) {
+        rect(x - s * 0.34, y - s * 0.46, s * 0.62, s * 0.32, '#F0A8B8');
+        rect(x + s * 0.26, y - s * 0.44, s * 0.18, s * 0.24, '#F5B8C6');
+        rect(x + s * 0.36, y - s * 0.36, s * 0.08, s * 0.1, '#E58AA0');
+        rect(x - s * 0.28, y - s * 0.15, s * 0.09, s * 0.15, '#D98A9E');
+        rect(x + s * 0.12, y - s * 0.15, s * 0.09, s * 0.15, '#D98A9E');
+    }
+    function signpost(x, y, s, label) {
+        rect(x - s * 0.035, y - s * 0.62, s * 0.07, s * 0.62, '#5E3F25');
+        rect(x - s * 0.52, y - s * 1.02, s * 1.04, s * 0.42, '#B8874E');
+        rect(x - s * 0.52, y - s * 1.02, s * 1.04, s * 0.07, '#C99A5A');
+        rect(x - s * 0.52, y - s * 0.67, s * 1.04, s * 0.07, '#8B5E3C');
+        if (s > 46) {
+            ctx.fillStyle = '#2E1F10';
+            ctx.font = `700 ${Math.max(10, s * 0.17)}px "Pixelify Sans", monospace`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(label, x, y - s * 0.8);
+        }
+    }
     function draw(t) {
         const vh = window.innerHeight;
-        const p = Math.min(LOCS.length - 1, Math.max(0, window.scrollY / vh));
-        const camZ = p * 16;                       // blocks walked
+        const targetP = Math.min(LOCS.length - 1, Math.max(0, window.scrollY / vh));
+        // smooth the walk: the camera glides toward the scroll position
+        // instead of snapping with every wheel tick
+        if (dispP === null || reduce) dispP = targetP;
+        dispP = lerp(dispP, targetP, 0.065);
+        if (Math.abs(targetP - dispP) < 0.0004) dispP = targetP;
+        const p = dispP;
+        const camZ = p * 6;                        // blocks walked (a stroll, not a sports car)
         const speed = Math.abs(p - lastP); lastP = p;
-        bobAmt = lerp(bobAmt, Math.min(1, speed * 22), 0.08);
+        bobAmt = lerp(bobAmt, Math.min(1, speed * 60), 0.06);
         if (!reduce) bobPhase += 0.16 * bobAmt + 0.012;
         yaw = lerp(yaw, yawT, 0.05); pitch = lerp(pitch, pitchT, 0.05);
 
@@ -108,6 +141,16 @@ window.AppFPS = (function () {
         const mx = W * 0.82 + yaw * W * 0.02, my = H * 0.1, ms = Math.min(W, H) * 0.055;
         rect(mx, my, ms, ms, '#F4F1E8'); rect(mx + ms * 0.18, my + ms * 0.22, ms * 0.2, ms * 0.2, '#D6D0C2');
         rect(mx + ms * 0.58, my + ms * 0.55, ms * 0.16, ms * 0.16, '#D6D0C2');
+        // aurora ribbons
+        for (let band = 0; band < 3; band++) {
+            ctx.beginPath();
+            for (let x = 0; x <= W; x += 24) {
+                const y = H * (0.06 + band * 0.045) + Math.sin(x * 0.004 + t * 0.35 + band * 1.7) * H * 0.028;
+                x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = `rgb(${band === 1 ? '120 90 220' : '70 230 170'} / ${0.16 - band * 0.04})`;
+            ctx.lineWidth = H * 0.035; ctx.stroke();
+        }
         ctx.fillStyle = 'rgb(220 232 248 / 0.16)';
         for (let i = 0; i < 6; i++) {
             const cw = W * (0.14 + hash(i, 8) * 0.16);
@@ -138,6 +181,15 @@ window.AppFPS = (function () {
             ctx.closePath(); ctx.fill();
             // plank seams across the path
             rect(cx - pw1, b.y, pw1 * 2, Math.max(1, (a.y - b.y) * 0.14), 'rgb(0 0 0 / 0.18)');
+            // block texture: speckles, grass tufts and the odd flower
+            const stripH = a.y - b.y;
+            if (stripH > 3) for (let k = 0; k < 14; k++) {
+                const hx = hash(row * 31 + k, 77), px = hx * W;
+                if (Math.abs(px - cx) < pw1 * 1.05) continue;
+                const py = b.y + hash(row * 17 + k, 78) * stripH;
+                const ps = Math.max(1.5, stripH * 0.16);
+                rect(px, py, ps, ps, hash(row + k, 79) > 0.86 ? '#F5C72E' : 'rgb(0 0 0 / 0.16)');
+            }
         }
         // darkness far away + vignette
         const fog = ctx.createLinearGradient(0, horizon, 0, H);
@@ -161,22 +213,40 @@ window.AppFPS = (function () {
                 else if (kind < 0.58) house(x, y, s * 1.15);
                 else if (kind < 0.72) fence(x, y, s * 0.8);
                 else if (kind < 0.84) rock(x, y, s * 0.7);
-                else torch(cx + side * 1.05 * s * 0.62, y, s * 0.85, t);
+                else if (kind < 0.92) torch(cx + side * 1.05 * s * 0.62, y, s * 0.85, t);
+                else if (h1 > 0.6) sheep(x, y, s * 0.75);
+                else pig(x, y, s * 0.75);
             }
             // torches lining the path every few blocks
-            if (seg % 4 === 0) for (const side of [-1, 1]) torch(cx + side * 1.02 * s * 0.62, y, s * 0.8, t + seg);
+            if (seg % 3 === 0) for (const side of [-1, 1]) torch(cx + side * 1.02 * s * 0.62, y, s * 0.8, t + seg);
+            // a wooden sign announcing each location as you approach it
+            if (seg % 6 === 3 && seg / 6 < LOCS.length)
+                signpost(cx + 1.55 * s * 0.62, y, s * 0.95,
+                    ['Profile', 'About', 'Experience', 'Education', 'Projects', 'Skills', 'Certificates', 'Contact'][Math.floor(seg / 6)]);
         }
+
+        // fireflies drifting over the grass
+        for (let i = 0; i < 42; i++) {
+            const fx = (hash(i, 91) + Math.sin(t * 0.4 + i * 2.3) * 0.02) * W;
+            const fy = horizon + hash(i, 92) * (H - horizon) * 0.75 + Math.sin(t * 1.3 + i) * 7;
+            ctx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(t * 1.7 + i * 1.9));
+            rect(fx, fy, 3, 3, '#FFE98A');
+        }
+        ctx.globalAlpha = 1;
 
         // content panels: approach, read, walk past
         sections.forEach((sec, i) => {
             const d = i - p, ad = Math.abs(d);
             if (ad > 1.12) { sec.style.visibility = 'hidden'; sec.style.pointerEvents = 'none'; return; }
             sec.style.visibility = 'visible';
-            const tz = reduce ? 0 : (d > 0 ? -460 * d : 300 * d);
-            const ty = reduce ? 0 : d * 26;
-            sec.style.transform = `translate(-50%, -50%) perspective(950px) translate3d(0, ${ty}px, ${tz}px) rotateY(${reduce ? 0 : d * -6}deg)`;
-            sec.style.opacity = String(Math.max(0, 1 - ad * 1.25));
-            sec.style.filter = reduce || ad < 0.04 ? '' : `blur(${(ad * 3.2).toFixed(1)}px)`;
+            const e = ad >= 1 ? 0 : 1 - ad;                 // 1 at centre, 0 one step away
+            const smooth = e * e * (3 - 2 * e);             // smoothstep easing
+            const tz = reduce ? 0 : -240 * (1 - smooth);
+            const ty = reduce ? 0 : (d > 0 ? 54 : -38) * (1 - smooth);
+            const sc = reduce ? 1 : 0.93 + 0.07 * smooth;
+            sec.style.transform = `translate(-50%, -50%) perspective(1100px) translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+            sec.style.opacity = String(Math.min(1, smooth * 1.6));
+            sec.style.filter = '';
             sec.style.pointerEvents = ad < 0.35 ? 'auto' : 'none';
             sec.style.zIndex = String(20 - Math.round(ad * 10));
         });

@@ -1724,3 +1724,4 @@ html[data-fps][data-phase="explore"] .fps-hud { display: block; }
     .fps-hearts { bottom: 84px; width: 140px; left: calc(50% - 150px); }
     .fps-hand { right: 0; opacity: 0.9; }
 }
+html[data-fps][data-phase="explore"] { scroll-snap-type: none; }
