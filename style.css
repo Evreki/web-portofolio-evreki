@@ -1537,7 +1537,7 @@ dialog::backdrop { background: rgb(8 10 24 / 0); }
 [data-phase] .hero-social { display: none; }
 
 /* quests, training, achievements */
-[data-phase] :is(.exp-body, .edu-item > div)::before {
+[data-phase] :is(.exp-body, .edu-item > div:not(.edu-logo))::before {
     content: '✔ Quest complete';
     display: inline-block;
     margin-bottom: 8px;
@@ -1549,7 +1549,7 @@ dialog::backdrop { background: rgb(8 10 24 / 0); }
     font-size: 0.85rem;
 }
 [data-phase] .exp-item:not([data-end]) .exp-body::before { content: '★ Active quest'; background: #5C430C; color: #FFE45C; }
-[data-phase] .edu-item > div::before { content: '✔ Training complete'; }
+[data-phase] .edu-item > div:not(.edu-logo)::before { content: '✔ Training complete'; }
 [data-phase] .cert-card::before {
     content: '🏆 Achievement get!';
     position: absolute;
