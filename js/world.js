@@ -459,16 +459,9 @@ window.AppWorld = (function () {
 
     function update() {
         ticking = false;
-        const vh = window.innerHeight;
-        const last = LOCS.length - 1;
-        const y = window.scrollY;
-        if (!nativeScroll) {
-            const p = Math.min(1, Math.max(0, y / (last * vh)));
-            const x = `translateX(${-p * last * window.innerWidth}px)`;
-            track.style.transform = x;
-            terrain.style.transform = x;
-        }
-        const i = Math.min(last, Math.max(0, Math.round(y / vh)));
+        const y = window.scrollY + window.innerHeight * 0.35;
+        let i = 0;
+        sections.forEach((sec, k) => { if (sec.offsetTop <= y) i = k; });
         if (i !== cur) {
             cur = i;
             if (!seen.has(i)) { seen.add(i); if (seen.size > 1) gainXp(25); }
@@ -481,7 +474,7 @@ window.AppWorld = (function () {
     function go(target, { focus = false, instant = false } = {}) {
         if (phase !== 'explore') return;
         const i = Math.min(LOCS.length - 1, Math.max(0, target));
-        window.scrollTo({ top: i * window.innerHeight, behavior: instant || reduce ? 'instant' : 'smooth' });
+        window.scrollTo({ top: Math.max(0, sections[i].offsetTop - 88), behavior: instant || reduce ? 'instant' : 'smooth' });
         if (focus) sections[i].focus({ preventScroll: true });
     }
 
@@ -559,27 +552,7 @@ window.AppWorld = (function () {
         menuLinks = [...document.querySelectorAll('.site-menu-nav a[href^="#"]')];
         sections.forEach(s => s.setAttribute('tabindex', '-1'));
 
-        // the world: background hills, ground, the chase, one scroll step per region
-        const far = document.createElement('div');
-        far.className = 'world-layer bg-far';
-        far.style.backgroundImage = `url(${hillsTile({ w: 1200, h: 320, body: '#9DB8D9', top: '#B9CEE8', seed: 3, step: 24, min: 90, max: 300 })})`;
-        const mid = document.createElement('div');
-        mid.className = 'world-layer bg-mid';
-        mid.style.backgroundImage = `url(${hillsTile({ w: 1400, h: 260, body: '#4E8A3A', top: '#6CB847', dark: '#3F7D27', trees: '#2F6E1C', seed: 11, step: 32, min: 40, max: 200 })})`;
-        const ground = buildTerrain();
-        terrain = ground.terrain;
-        const steps = document.createElement('div');
-        steps.className = 'world-steps';
-        steps.setAttribute('aria-hidden', 'true');
-        LOCS.forEach(() => steps.appendChild(document.createElement('div')));
-        far.setAttribute('aria-hidden', 'true');
-        mid.setAttribute('aria-hidden', 'true');
-        track.before(far, mid, ground.wrap);
-        track.after(buildChase());
-        buildMobs(terrain);
-        xpBar = document.getElementById('hud-xp');
-        xpLv = document.getElementById('hud-lv');
-        document.body.appendChild(steps);
+        // flat layout: no scenery, no scroll steps; sections are plain stacked boxes
 
         layout();
         buildPins();
