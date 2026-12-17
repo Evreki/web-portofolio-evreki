@@ -1627,3 +1627,35 @@ dialog::backdrop { background: rgb(8 10 24 / 0); }
     [data-phase] .hero-text { order: 0; width: auto; }
     [data-phase] .hero-photo-wrap { order: 1; max-width: min(240px, 64vw); }
 }
+
+/* ── Muse upgrade: design & animation polish ─────────────────────
+   Scroll progress, card lift + shine, selection and scrollbar.
+   Transform/opacity only; all motion respects reduced-motion. */
+::selection { background: var(--gold, #F5C72E); color: #1B1B1B; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.scroll-progress {
+    position: fixed; inset: 0 auto auto 0; height: 4px; width: 100%;
+    background: linear-gradient(90deg, #3FBF4A, #F5C72E, #4FE0D6);
+    transform-origin: 0 50%; scale: 0 1; z-index: 120; pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .scroll-progress { animation: quest-progress linear both; animation-timeline: scroll(root); }
+    }
+}
+@keyframes quest-progress { to { scale: 1 1; } }
+.card { transition: translate 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-card:hover, .cert-card:hover, .skill-card:hover { translate: 0 -6px; }
+    .card-img { position: relative; overflow: hidden; }
+    .card-img::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+        translate: -120% 0; transition: translate 0.7s var(--ease-out); pointer-events: none;
+    }
+    .project-card:hover .card-img::after { translate: 120% 0; }
+    .px-btn:active { translate: 0 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scroll-progress { display: none; }
+}

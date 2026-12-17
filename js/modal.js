@@ -101,7 +101,7 @@ window.AppModal = (function () {
     }
 
     const currentIndex = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-    function updateCounter(i) { counter.textContent = `${Math.min(i + 1, images.length)} / ${images.length}`; }
+    function updateCounter(i) { counter.textContent = images.length ? `${Math.min(i + 1, images.length)} / ${images.length}` : '0 / 0'; }
     function step(dir) {
         if (images.length < 2) return;
         const next = (currentIndex() + dir + images.length) % images.length;
@@ -134,7 +134,7 @@ window.AppModal = (function () {
             if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
             if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
         });
-        lightbox.addEventListener('close', () => { lightbox.querySelector('#lightbox-img').src = ''; });
+        lightbox.addEventListener('close', () => { lightbox.querySelector('#lightbox-img').removeAttribute('src'); });
 
         // graduation photo + certificates open full size
         const about = document.querySelector('.about-photo-btn');

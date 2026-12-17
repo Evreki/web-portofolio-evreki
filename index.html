@@ -9,10 +9,27 @@
     <script>
         document.documentElement.classList.add('js');
         document.documentElement.dataset.phase = 'intro';
-        try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}
+        try { const saved = localStorage.getItem('color-scheme'); if (saved === 'light' || saved === 'dark') document.querySelector('meta[name="color-scheme"]').content = saved; } catch (e) {}
     </script>
     <title>Evreki Wan Refanja | Software Engineer</title>
     <meta name="description" content="Evreki Wan Refanja, S.Kom: Software Engineer, Fullstack & Mobile Developer. Experience, projects, skills and certifications.">
+    <meta name="author" content="Evreki Wan Refanja">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://evrekiiportopolio.netlify.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Evreki Wan Refanja">
+    <meta property="og:title" content="Evreki Wan Refanja | Software Engineer">
+    <meta property="og:description" content="Fullstack &amp; Mobile Developer building web and mobile apps end to end, from Laravel and Golang APIs to Vue.js and Flutter interfaces.">
+    <meta property="og:url" content="https://evrekiiportopolio.netlify.app/">
+    <meta property="og:image" content="https://evrekiiportopolio.netlify.app/foto/profile.jpg">
+    <meta property="og:image:alt" content="Evreki Wan Refanja">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Evreki Wan Refanja | Software Engineer">
+    <meta name="twitter:description" content="Fullstack &amp; Mobile Developer: Laravel, Golang, Vue.js, Flutter.">
+    <meta name="twitter:image" content="https://evrekiiportopolio.netlify.app/foto/profile.jpg">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Evreki Wan Refanja","jobTitle":"Software Engineer","url":"https://evrekiiportopolio.netlify.app/","image":"https://evrekiiportopolio.netlify.app/foto/profile.jpg","address":{"@type":"PostalAddress","addressLocality":"Bandung","addressRegion":"West Java","addressCountry":"ID"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Langlangbuana"},"sameAs":["https://github.com/Evreki","https://linkedin.com/in/evreki","https://www.instagram.com/evreky"],"knowsAbout":["Laravel","Golang","Vue.js","Flutter","CodeIgniter","MySQL","PostgreSQL","Leaflet.js","QGIS"]}
+    </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20">
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20">
@@ -92,6 +109,7 @@
     </div>
 
     
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-circle-check"/></svg> <span id="toast-msg"></span></div>
 
 
@@ -217,7 +235,7 @@
                         <span class="ht-word" style="--i:1">Wan</span>
                         <span class="ht-word ht-word--big" style="--i:2">Refanja</span><span class="ht-suffix"><span class="sr-only">, </span>S.Kom</span>
                     </h1>
-                    <p class="hero-role">I'm a <span class="hero-role-typed" id="typed-role">Software Engineer</span><span class="caret" aria-hidden="true"></span></p>
+                    <p class="hero-role">I'm a <span class="sr-only">Software Engineer, Fullstack Developer and Mobile Developer</span><span class="hero-role-typed" id="typed-role" aria-hidden="true">Software Engineer</span><span class="caret" aria-hidden="true"></span></p>
                     <p class="hero-pitch">I build web and mobile apps end to end, from Laravel and Golang APIs to Vue.js and Flutter interfaces.</p>
                     <p class="hero-meta"><svg class="ic"><use href="#i-map-pin"/></svg> Bandung, West Java, Indonesia · <a href="#contact">Contact info</a></p>
                     <div class="hero-actions">
@@ -269,7 +287,7 @@
                 <div class="hotbar reveal-item" role="group" aria-label="Highlights">
                     <div class="slot" style="--i:0">
                         <span class="slot-item block-icon" data-block="brick" aria-hidden="true"></span>
-                        <span class="slot-num"><span class="stat-number" data-target="3">3</span>+</span>
+                        <span class="slot-num"><span class="stat-number" data-target="6">6</span>+</span>
                         <span class="slot-label">Projects shipped</span>
                     </div>
                     <div class="slot" style="--i:1">
@@ -335,15 +353,15 @@
             </div>
 
             <div class="exp-list">
-                <article class="exp-item reveal-item" data-start="2026-09" data-duration="6 mos">
-                    <div class="exp-logo"><img src="foto/experience/cbi.jpg" alt="PT Century Batteries Indonesia logo" loading="lazy" decoding="async"></div>
+                <article class="exp-item reveal-item" data-start="2026-09">
+                    <div class="exp-logo"><img src="foto/experience/cbi.jpg" width="483" height="414" alt="PT Century Batteries Indonesia logo" loading="lazy" decoding="async"></div>
                     <div class="exp-body">
                         <div class="exp-top">
                             <h3 class="exp-role">Web Developer</h3>
                             <span class="exp-now"><span class="exp-now-dot"></span> Present</span>
                         </div>
                         <p class="exp-company">PT Century Batteries Indonesia · <span>Internship</span></p>
-                        <p class="exp-meta"><svg class="ic"><use href="#i-calendar-days"/></svg> Sep 2026 – Present · <span class="exp-duration">6 mos</span></p>
+                        <p class="exp-meta"><svg class="ic"><use href="#i-calendar-days"/></svg> Sep 2026 – Present · <span class="exp-duration"></span></p>
                         <p class="exp-meta"><svg class="ic"><use href="#i-map-pin"/></svg> Karawang, West Java, Indonesia · On-site</p>
                         <div class="exp-more" id="exp-more-0">
                             <ul class="exp-points">
@@ -360,7 +378,7 @@
                 </article>
 
                 <article class="exp-item reveal-item" data-start="2026-04" data-end="2026-05">
-                    <div class="exp-logo exp-logo--wide"><img src="foto/experience/bkad.jpg" alt="BKAD Kota Tangerang Selatan logo" loading="lazy" decoding="async"></div>
+                    <div class="exp-logo exp-logo--wide"><img src="foto/experience/bkad.jpg" width="712" height="351" alt="BKAD Kota Tangerang Selatan logo" loading="lazy" decoding="async"></div>
                     <div class="exp-body">
                         <div class="exp-top"><h3 class="exp-role">Freelance Mobile Developer</h3></div>
                         <p class="exp-company">BKAD Tangerang Selatan · <span>Part-time</span></p>
@@ -378,7 +396,7 @@
                 </article>
 
                 <article class="exp-item reveal-item" data-start="2025-04" data-end="2026-05">
-                    <div class="exp-logo"><img src="foto/experience/unla.png" alt="Universitas Langlangbuana logo" loading="lazy" decoding="async"></div>
+                    <div class="exp-logo"><img src="foto/experience/unla.png" width="171" height="174" alt="Universitas Langlangbuana logo" loading="lazy" decoding="async"></div>
                     <div class="exp-body">
                         <div class="exp-top"><h3 class="exp-role">Full Stack Developer</h3></div>
                         <p class="exp-company">Universitas Langlangbuana · <span>Internship</span></p>
@@ -406,7 +424,7 @@
             </div>
             <div class="edu-list">
                 <article class="edu-item reveal-item">
-                    <div class="edu-logo"><img src="foto/experience/unla.png" alt="Universitas Langlangbuana logo" loading="lazy" decoding="async"></div>
+                    <div class="edu-logo"><img src="foto/experience/unla.png" width="171" height="174" alt="Universitas Langlangbuana logo" loading="lazy" decoding="async"></div>
                     <div>
                         <h3>Universitas Langlangbuana</h3>
                         <p class="edu-degree">Bachelor of Informatics Engineering (S.Kom)</p>
@@ -415,7 +433,7 @@
                     </div>
                 </article>
                 <article class="edu-item reveal-item">
-                    <div class="edu-logo"><img src="foto/experience/man2.png" alt="MAN 2 Kabupaten Bandung logo" loading="lazy" decoding="async"></div>
+                    <div class="edu-logo"><img src="foto/experience/man2.png" width="160" height="160" alt="MAN 2 Kabupaten Bandung logo" loading="lazy" decoding="async"></div>
                     <div>
                         <h3>MAN 2 Kabupaten Bandung</h3>
                         <p class="edu-degree">Science Major</p>
@@ -438,8 +456,8 @@
             </div>
 
             <div class="carousel-track" tabindex="0" role="group" aria-label="Projects">
-                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="1 of 3" data-marker-name="Go to project 1">
-                    <div class="card-img"><img loading="lazy" decoding="async" src="foto/project/webkknm/Picture1.jpg" alt="KKNM System"><span class="card-tag">Web App</span></div>
+                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="1 of 6" data-marker-name="Go to project 1">
+                    <div class="card-img"><img loading="lazy" decoding="async" src="foto/project/webkknm/Picture1.jpg" width="1400" height="731" alt="KKNM System"><span class="card-tag">Web App</span></div>
                     <h3 class="card-title">KKNM System</h3>
                     <p class="card-desc">A comprehensive web application for managing student community service registrations with admin dashboard and real-time validation.</p>
                     <div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
@@ -449,13 +467,13 @@
                         data-desc="A comprehensive web application for managing student community service (KKNM) registrations. Features include an admin dashboard, student registration flow, real-time validation, data export, and notification system."
                         data-images="foto/project/webkknm/Picture1.jpg,foto/project/webkknm/Picture2.jpg,foto/project/webkknm/Picture3.jpg,foto/project/webkknm/Picture4.jpg,foto/project/webkknm/Picture5.jpg"
                         data-tech="Laravel,PHP,MySQL,Bootstrap"
-                        data-link="https://github.com/Lightdraa511/WebsitePendaftaranKKNM.git">
+                        data-link="https://github.com/Lightdraa511/WebsitePendaftaranKKNM">
                         View details <svg class="ic"><use href="#i-arrow-up-right"/></svg>
                     </button>
                 </div>
 
-                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="2 of 3" data-marker-name="Go to project 2">
-                    <div class="card-img"><img loading="lazy" decoding="async" src="foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_7f45f625.jpg" alt="AI Image Detector"><span class="card-tag">Mobile AI</span></div>
+                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="2 of 6" data-marker-name="Go to project 2">
+                    <div class="card-img"><img loading="lazy" decoding="async" src="foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_7f45f625.jpg" width="720" height="1600" alt="AI Image Detector"><span class="card-tag">Mobile AI</span></div>
                     <h3 class="card-title">AI vs Real Image Detector</h3>
                     <p class="card-desc">A Flutter mobile app that detects whether an image is AI-generated or real using TensorFlow Lite and a CNN trained with Google Colab.</p>
                     <div class="chips"><span class="chip">Flutter</span><span class="chip">TensorFlow</span><span class="chip">CNN</span></div>
@@ -465,13 +483,13 @@
                         data-desc="A mobile application built with Flutter that detects whether an image is AI-generated or a real photograph. Uses CNN model trained with Google Colab and TensorFlow, converted to TensorFlow Lite for on-device inference. Features real-time camera integration and confidence score display."
                         data-images="foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_7f45f625.jpg,foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.05_b15b0462.jpg,foto/project/ai detector/WhatsApp Image 2025-12-07 at 15.35.14_61830844.jpg"
                         data-tech="Flutter,Dart,TensorFlow Lite,CNN,Firebase,Google Colab"
-                        data-link="https://github.com/Evreki/aplikasi-image-detector.git">
+                        data-link="https://github.com/Evreki/aplikasi-image-detector">
                         View details <svg class="ic"><use href="#i-arrow-up-right"/></svg>
                     </button>
                 </div>
 
-                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="3 of 3" data-marker-name="Go to project 3">
-                    <div class="card-img"><img loading="lazy" decoding="async" src="foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.44.jpeg" alt="SITEPAD"><span class="card-tag">GIS</span></div>
+                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="3 of 6" data-marker-name="Go to project 3">
+                    <div class="card-img"><img loading="lazy" decoding="async" src="foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.44.jpeg" width="720" height="1600" alt="SITEPAD"><span class="card-tag">GIS</span></div>
                     <h3 class="card-title">SITEPAD</h3>
                     <p class="card-desc">A geospatial web application for land site monitoring and mapping, with interactive Leaflet.js maps, spatial data management and QGIS integration.</p>
                     <div class="chips"><span class="chip">Laravel</span><span class="chip">Leaflet.js</span><span class="chip">QGIS</span></div>
@@ -482,6 +500,54 @@
                         data-images="foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.44.jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.45 (1).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46 (1).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46 (2).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46 (3).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46.jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.47 (1).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.47 (2).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.47.jpeg"
                         data-tech="Laravel,PHP,Leaflet.js,QGIS,MySQL,Bootstrap"
                         data-link="#">
+                        View details <svg class="ic"><use href="#i-arrow-up-right"/></svg>
+                    </button>
+                </div>
+
+                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="4 of 6" data-marker-name="Go to project 4">
+                    <div class="card-img"><img loading="lazy" decoding="async" width="483" height="414" src="foto/experience/cbi.jpg" alt="PT Century Batteries Indonesia"><span class="card-tag">Web App</span></div>
+                    <h3 class="card-title">Checksheet PT CBI</h3>
+                    <p class="card-desc">A digital checksheet application for PT Century Batteries Indonesia, replacing manual inspection records with a structured web workflow.</p>
+                    <div class="chips"><span class="chip">PHP</span><span class="chip">Web App</span><span class="chip">Checksheet</span></div>
+                    <button type="button" class="px-btn px-btn--gold open-modal-btn"
+                        data-title="Checksheet PT CBI"
+                        data-category="Industrial Web Application"
+                        data-desc="A digital checksheet application built for PT Century Batteries Indonesia. It turns manual inspection records into a structured, searchable web workflow for the production team."
+                        data-images="foto/experience/cbi.jpg"
+                        data-tech="PHP,Web Development,MySQL"
+                        data-link="https://github.com/Evreki/application-checksheet-PT-CBI">
+                        View details <svg class="ic"><use href="#i-arrow-up-right"/></svg>
+                    </button>
+                </div>
+
+                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="5 of 6" data-marker-name="Go to project 5">
+                    <div class="card-img"><img loading="lazy" decoding="async" width="720" height="1600" src="foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.45 (1).jpeg" alt="GIS map interface"><span class="card-tag">Backend GIS</span></div>
+                    <h3 class="card-title">Backend GIS</h3>
+                    <p class="card-desc">A Laravel Blade backend for geospatial data: spatial records, map layers and the API surface behind GIS frontends.</p>
+                    <div class="chips"><span class="chip">Laravel</span><span class="chip">Blade</span><span class="chip">GIS</span></div>
+                    <button type="button" class="px-btn px-btn--gold open-modal-btn"
+                        data-title="Backend GIS"
+                        data-category="Geospatial Backend"
+                        data-desc="A Laravel backend for geographic information systems, handling spatial data management and serving map-ready data to GIS interfaces such as SITEPAD."
+                        data-images="foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.45 (1).jpeg,foto/project/sitepad/WhatsApp Image 2026-04-10 at 16.44.46 (1).jpeg"
+                        data-tech="Laravel,Blade,PHP,MySQL,GIS"
+                        data-link="https://github.com/Evreki/backend-gis">
+                        View details <svg class="ic"><use href="#i-arrow-up-right"/></svg>
+                    </button>
+                </div>
+
+                <div class="card project-card" role="group" aria-roledescription="slide" aria-label="6 of 6" data-marker-name="Go to project 6">
+                    <div class="card-img"><img loading="lazy" decoding="async" width="360" height="492" src="foto/profile-transparent.png" alt="Evreki Wan Refanja portfolio"><span class="card-tag">This Site</span></div>
+                    <h3 class="card-title">Pixel Portfolio World</h3>
+                    <p class="card-desc">This portfolio itself: an explorable pixel world built with vanilla HTML, CSS and JavaScript, no framework and no build step.</p>
+                    <div class="chips"><span class="chip">JavaScript</span><span class="chip">CSS</span><span class="chip">Canvas</span></div>
+                    <button type="button" class="px-btn px-btn--gold open-modal-btn"
+                        data-title="Pixel Portfolio World"
+                        data-category="Creative Web Experience"
+                        data-desc="An explorable pixel-art portfolio: a block planet intro, eight biome regions you walk through by scrolling, procedurally drawn block textures, native dialogs, dark mode and full keyboard navigation. Vanilla HTML, CSS and JavaScript, deployed on Netlify."
+                        data-images="foto/profile-transparent.png,foto/about-cutout.png"
+                        data-tech="HTML,CSS,JavaScript,Canvas,Netlify"
+                        data-link="https://github.com/Evreki/web-portofolio-evreki">
                         View details <svg class="ic"><use href="#i-arrow-up-right"/></svg>
                     </button>
                 </div>
@@ -551,22 +617,22 @@
             </div>
             <div class="carousel-track carousel-track--certs" tabindex="0" role="group" aria-label="Certificates">
                 <div class="card cert-card" role="group" aria-roledescription="slide" aria-label="1 of 4" data-marker-name="Go to certificate 1">
-                    <button type="button" class="cert-img" data-full="foto/certificate/certificate1.jpg" aria-label="View Project Management certificate full size"><img src="foto/certificate/certificate1.jpg" alt="Dicoding - Project Management" loading="lazy" decoding="async"></button>
+                    <button type="button" class="cert-img" data-full="foto/certificate/certificate1.jpg" aria-label="View Project Management certificate full size"><img src="foto/certificate/certificate1.jpg" width="1000" height="707" alt="Dicoding - Project Management" loading="lazy" decoding="async"></button>
                     <h3 class="card-title">Project Management</h3>
                     <p class="cert-issuer">Dicoding Indonesia</p>
                 </div>
                 <div class="card cert-card" role="group" aria-roledescription="slide" aria-label="2 of 4" data-marker-name="Go to certificate 2">
-                    <button type="button" class="cert-img" data-full="foto/certificate/certificate2.jpg" aria-label="View Python Basics certificate full size"><img src="foto/certificate/certificate2.jpg" alt="BISA.AI - Python Basics" loading="lazy" decoding="async"></button>
+                    <button type="button" class="cert-img" data-full="foto/certificate/certificate2.jpg" aria-label="View Python Basics certificate full size"><img src="foto/certificate/certificate2.jpg" width="1000" height="706" alt="BISA.AI - Python Basics" loading="lazy" decoding="async"></button>
                     <h3 class="card-title">Python Basics</h3>
                     <p class="cert-issuer">BISA.AI</p>
                 </div>
                 <div class="card cert-card" role="group" aria-roledescription="slide" aria-label="3 of 4" data-marker-name="Go to certificate 3">
-                    <button type="button" class="cert-img" data-full="foto/certificate/certificate3.jpg" aria-label="View Leadership certificate full size"><img src="foto/certificate/certificate3.jpg" alt="Langlangbuana University - Leadership" loading="lazy" decoding="async"></button>
+                    <button type="button" class="cert-img" data-full="foto/certificate/certificate3.jpg" aria-label="View Leadership certificate full size"><img src="foto/certificate/certificate3.jpg" width="1000" height="698" alt="Langlangbuana University - Leadership" loading="lazy" decoding="async"></button>
                     <h3 class="card-title">Leadership</h3>
                     <p class="cert-issuer">Universitas Langlangbuana</p>
                 </div>
                 <div class="card cert-card" role="group" aria-roledescription="slide" aria-label="4 of 4" data-marker-name="Go to certificate 4">
-                    <button type="button" class="cert-img" data-full="foto/certificate/sertifikat-vinix.jpg" aria-label="View Vinix certificate full size"><img src="foto/certificate/sertifikat-vinix.jpg" alt="Vinix Certificate" loading="lazy" decoding="async"></button>
+                    <button type="button" class="cert-img" data-full="foto/certificate/sertifikat-vinix.jpg" aria-label="View Vinix certificate full size"><img src="foto/certificate/sertifikat-vinix.jpg" width="1000" height="707" alt="Vinix Certificate" loading="lazy" decoding="async"></button>
                     <h3 class="card-title">Professional Certificate</h3>
                     <p class="cert-issuer">Vinix</p>
                 </div>
@@ -609,6 +675,8 @@
                     <input type="hidden" name="_subject" value="New message from your portfolio!">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_next" value="https://evrekiiportopolio.netlify.app/?sent=1#contact">
+                    <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <label class="field">
                         <span>Full name</span>
                         <input type="text" name="name" autocomplete="name" placeholder="e.g. Andi Pratama" required>
@@ -619,8 +687,8 @@
                     </label>
                     <label class="field">
                         <span>Message</span>
-                        <textarea name="message" id="msg-textarea" rows="4" placeholder="Describe your project, timeline, or say hello…" required maxlength="500"></textarea>
-                        <small class="char-counter"><span id="char-count">0</span>/500</small>
+                        <textarea name="message" id="msg-textarea" rows="4" placeholder="Describe your project, timeline, or say hello…" required maxlength="500" aria-describedby="char-counter"></textarea>
+                        <small class="char-counter" id="char-counter"><span id="char-count">0</span>/500 characters</small>
                     </label>
                     <button type="submit" class="px-btn px-btn--green">Send message <svg class="ic"><use href="#i-send"/></svg></button>
                 </form>
@@ -672,7 +740,7 @@
     <!-- ===================== FULLSCREEN IMAGE ===================== -->
     <dialog id="image-lightbox" class="lightbox" aria-label="Fullscreen image" closedby="any">
         <button type="button" class="px-btn px-btn--icon lightbox-close" data-close aria-label="Close fullscreen image"><svg class="ic"><use href="#i-x"/></svg></button>
-        <img id="lightbox-img" src="" alt="">
+        <img id="lightbox-img" alt="">
         <p class="lightbox-caption" id="lightbox-caption"></p>
     </dialog>
 </body>

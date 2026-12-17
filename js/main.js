@@ -148,7 +148,7 @@
             const mark = i => {
                 if (i === current) return;
                 current = i;
-                markers.forEach((m, k) => m.setAttribute('aria-current', String(k === i)));
+                markers.forEach((m, k) => { if (k === i) m.setAttribute('aria-current', 'true'); else m.removeAttribute('aria-current'); });
             };
             const go = i => {
                 pending = (i + slides.length) % slides.length;
@@ -378,6 +378,11 @@
         if (msg && count) msg.addEventListener('input', () => { count.textContent = msg.value.length; });
         const year = $('#year');
         if (year) year.textContent = new Date().getFullYear();
+        // back from the contact form provider (?sent=1): say thanks, clean the URL
+        if (new URLSearchParams(location.search).has('sent')) {
+            toast('Message sent! I will get back to you soon.');
+            history.replaceState(null, '', location.pathname + location.hash);
+        }
     }
 
     function init() {
