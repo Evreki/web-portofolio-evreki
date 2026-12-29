@@ -8,7 +8,6 @@
     <meta name="color-scheme" content="light dark">
     <script>
         document.documentElement.classList.add('js');
-        document.documentElement.dataset.phase = 'intro';
         try { const saved = localStorage.getItem('color-scheme'); if (saved === 'light' || saved === 'dark') document.querySelector('meta[name="color-scheme"]').content = saved; } catch (e) {}
     </script>
     <title>Evreki Wan Refanja | Software Engineer</title>
@@ -41,14 +40,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
     <link rel="preload" as="image" href="foto/profile-transparent.png" fetchpriority="high">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=12">
 
-    <script src="js/theme.js?v=11" defer></script>
-    <script src="js/menu.js?v=11" defer></script>
-    <script src="js/modal.js?v=11" defer></script>
-    <script src="js/blocks.js?v=11" defer></script>
-    <script src="js/world.js?v=11" defer></script>
-    <script src="js/main.js?v=11" defer></script>
+    <script src="js/theme.js?v=12" defer></script>
+    <script src="js/menu.js?v=12" defer></script>
+    <script src="js/modal.js?v=12" defer></script>
+    <script src="js/main.js?v=12" defer></script>
 </head>
 <body>
     <!-- Icon sprite: Lucide icons (ISC licence) + own pixel art, so no icon library has to load -->
@@ -225,6 +222,18 @@
                 <svg class="float-item fi--star"><use href="#px-star"/></svg>
                 <span class="float-item fi--coin block-icon" data-block="goldBlock"></span>
             </div>
+
+            <div class="folio-banner">
+                <p class="folio-field">Software Engineering</p>
+                <p class="folio-word" aria-hidden="true">PORTFOLIO</p>
+                <img class="folio-photo" src="foto/profile-transparent.png" alt="Evreki Wan Refanja" width="360" height="492" fetchpriority="high" decoding="async">
+                <p class="folio-by">Presented by</p>
+                <p class="folio-name">Evreki Wan Refanja</p>
+            </div>
+            <div class="folio-marquee" aria-hidden="true"><div class="folio-track">
+                <span>Fullstack Development ✦</span><span>Mobile Development ✦</span><span>Laravel &amp; Golang APIs ✦</span><span>Vue.js &amp; Flutter ✦</span>
+                <span>Fullstack Development ✦</span><span>Mobile Development ✦</span><span>Laravel &amp; Golang APIs ✦</span><span>Vue.js &amp; Flutter ✦</span>
+            </div></div>
 
             <div class="hero-grid">
                 <div class="hero-text">
