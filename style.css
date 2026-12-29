@@ -164,3 +164,32 @@ dialog::backdrop{background:rgb(7 18 43/.55);backdrop-filter:blur(4px)}
 .about-top-skills{gap:16px}
 .about-top-skills p{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media(max-width:760px){.hero{padding-top:96px}.folio-photo{height:56svh}}
+
+/* ── AUDIT FIXES: every component checked ─────────────────────── */
+.panel-chip{margin-left:auto;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.2);font-weight:700;white-space:nowrap}
+.carousel-controls{margin-left:auto}.carousel-controls .btn{width:48px;height:48px;padding:0;border-radius:50%;background:rgb(255 255 255/.2);box-shadow:none}
+.btn--icon{width:48px;padding:0;border-radius:50%}
+.card-img{position:relative;height:230px;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.card-tag{position:absolute;left:14px;bottom:14px;margin:0;padding:5px 12px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;font-size:.85rem;box-shadow:0 8px 18px rgb(30 58 138/.35)}
+.project-card .btn{margin:16px 18px 18px}
+.cert-card .card-title{padding-top:16px}
+.xp-fill{width:calc(var(--v,0)*100%)}
+.skill-card--wide{grid-column:span 2}
+.about-main{display:grid;gap:16px}
+.about-top-skills{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--soft)}
+.about-top-skills .ic{flex:none;width:26px;height:26px;color:var(--b2)}
+.about-top-skills strong{display:block}
+.about-photo figcaption{display:grid;justify-items:center;gap:2px;margin-top:12px;text-align:center}
+.about-photo figcaption span{display:inline-flex;gap:6px;align-items:center;color:var(--muted)}
+.exp-body{display:grid;gap:8px;align-content:start}.exp-desc{color:var(--muted)}
+.exp-logo--wide img{max-width:110px}
+.contact-heading{font-size:1.5rem}
+.detail small{display:block;color:var(--muted)}
+.modal-title{font-size:1.6rem}.modal-sub{color:var(--muted)}.modal-body{display:grid;gap:14px;margin-top:14px}
+.gallery-counter{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-weight:600}
+.menu-close,.lightbox-close{width:44px;height:44px;padding:0;border-radius:50%}
+.site-menu-title{font-size:1.5rem}
+.reveal-item{transition:opacity .5s,transform .5s}
+.scroll-progress{display:none}
+@media(max-width:760px){.skill-card--wide{grid-column:auto}.panel-chip{display:none}}
