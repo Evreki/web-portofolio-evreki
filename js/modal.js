@@ -138,7 +138,7 @@ window.AppModal = (function () {
 
         // graduation photo + certificates open full size
         const about = document.querySelector('.about-photo-btn');
-        if (about) about.addEventListener('click', () => openLightbox(about.querySelector('img').src, 'Evreki Wan Refanja, S.Kom · Bachelor of Informatics Engineering'));
+        if (about) about.addEventListener('click', () => openLightbox(about.querySelector('img').src, 'Evreki Wan Refanja, S.Kom · Software Engineer'));
         document.querySelectorAll('.cert-img').forEach(b => b.addEventListener('click', () => openLightbox(b.dataset.full, b.querySelector('img').alt)));
     }
 
