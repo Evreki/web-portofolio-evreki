@@ -133,3 +133,34 @@ dialog::backdrop{background:rgb(7 18 43/.55);backdrop-filter:blur(4px)}
 @media(max-width:760px){.about-layout,.contact-grid{grid-template-columns:1fr}.exp-item,.edu-item{grid-template-columns:1fr}
 .folio-by{left:2%}.folio-name{right:2%}.brand-text small{display:none}.skill-2col{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* ── FULL-SCREEN FORMAT + POLISH ──────────────────────────────── */
+.topbar{width:calc(100% - 24px)}
+.page{gap:0;padding-bottom:0}
+.page>section{width:100%}
+.hero{min-height:100svh;padding:104px clamp(20px,4vw,64px) 0;display:flex;flex-direction:column;justify-content:center}
+.folio-banner{min-height:min(72svh,700px)}
+.folio-word{text-shadow:0 18px 44px rgb(37 99 235/.28)}
+.folio-photo{width:min(360px,80vw);height:min(62svh,600px);
+  filter:contrast(1.06) saturate(1.08) brightness(1.02)
+         drop-shadow(0 34px 34px rgb(30 58 138/.38))
+         drop-shadow(0 0 46px rgb(56 189 248/.45))}
+.folio-banner::before{content:'';position:absolute;left:50%;top:54%;width:min(560px,86vw);aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgb(56 189 248/.34),rgb(37 99 235/.14) 55%,transparent 72%)}
+.folio-marquee{margin-inline:calc(clamp(20px,4vw,64px)*-1)}
+.hero-grid{padding:34px 0 64px}
+.panel{border-inline:0;border-radius:0;box-shadow:none;padding-inline:clamp(20px,6vw,96px)}
+.panel-head{margin-inline:calc(clamp(20px,6vw,96px)*-1);padding-inline:clamp(20px,6vw,96px)}
+.footer{width:100%;margin:0;padding:28px clamp(20px,6vw,96px);background:var(--surface)}
+/* project + certificate cards: fixed image heights, no stretching */
+.card-img{height:230px;aspect-ratio:auto;object-fit:cover;object-position:top center}
+.cert-img{height:320px;aspect-ratio:auto;object-fit:contain;background:#fff;padding:10px}
+.card .chips{padding:0 18px}
+.card-tag{margin-top:auto}
+.carousel-track>*{flex-basis:min(380px,88%)}
+/* about: photo contained, breathing room */
+.about-photo-btn img,.pop-img{max-height:540px;width:auto;margin-inline:auto;object-fit:contain}
+.about-top-skills{gap:16px}
+.about-top-skills p{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:760px){.hero{padding-top:96px}.folio-photo{height:56svh}}
