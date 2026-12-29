@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Theme: follows the system by default; a saved override ("light"/"dark") is applied before first paint.
-         The "js" class and data-phase let CSS switch to the explorable world only when the script will run it. -->
+    
     <meta name="color-scheme" content="light dark">
     <script>
         document.documentElement.classList.add('js');
@@ -29,26 +28,25 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Evreki Wan Refanja","jobTitle":"Software Engineer","url":"https://evrekiiportopolio.netlify.app/","image":"https://evrekiiportopolio.netlify.app/foto/profile.jpg","address":{"@type":"PostalAddress","addressLocality":"Bandung","addressRegion":"West Java","addressCountry":"ID"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Langlangbuana"},"sameAs":["https://github.com/Evreki","https://linkedin.com/in/evreki","https://www.instagram.com/evreky"],"knowsAbout":["Laravel","Golang","Vue.js","Flutter","CodeIgniter","MySQL","PostgreSQL","Leaflet.js","QGIS"]}
     </script>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20">
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=13">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#7EC0FF">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1030">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="preload" as="image" href="foto/profile-transparent.png" fetchpriority="high">
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="preload" as="image" href="foto/about-cutout.png" fetchpriority="high">
+    <link rel="stylesheet" href="style.css?v=13">
 
-    <script src="js/theme.js?v=12" defer></script>
-    <script src="js/menu.js?v=12" defer></script>
-    <script src="js/modal.js?v=12" defer></script>
-    <script src="js/main.js?v=12" defer></script>
+    <script src="js/theme.js?v=13" defer></script>
+    <script src="js/menu.js?v=13" defer></script>
+    <script src="js/modal.js?v=13" defer></script>
+    <script src="js/main.js?v=13" defer></script>
 </head>
 <body>
-    <!-- Icon sprite: Lucide icons (ISC licence) + own pixel art, so no icon library has to load -->
+    <div class="loader" id="loader" aria-hidden="true"><p class="loader-word">PORTFOLIO</p><span class="loader-bar"><i></i></span></div>
+    
     <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
@@ -67,7 +65,6 @@
 <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
 <symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
 <symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
-<symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
 <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
 <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
 <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
@@ -87,89 +84,29 @@
 <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
-<symbol id="i-pickaxe" viewBox="0 0 24 24"><path d="M14.531 12.469 6.619 20.38a1 1 0 1 1-3-3l7.912-7.912"/><path d="M15.686 4.314A12.5 12.5 0 0 0 5.461 2.958 1 1 0 0 0 5.58 4.71a22 22 0 0 1 6.318 3.393"/><path d="M17.7 3.7a1 1 0 0 0-1.4 0l-4.6 4.6a1 1 0 0 0 0 1.4l2.6 2.6a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4z"/><path d="M19.686 8.314a12.501 12.501 0 0 1 1.356 10.225 1 1 0 0 1-1.751-.119 22 22 0 0 0-3.393-6.319"/></symbol>
-<symbol id="px-heart" viewBox="0 0 9 8" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M1 0h2v1h-2zM6 0h2v1h-2zM0 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z'/><path fill='#E0362C' d='M1 1h1v1h-1zM6 1h2v1h-2zM1 2h3v1h-3zM5 2h3v1h-3zM1 3h7v1h-7zM2 4h5v1h-5zM3 5h3v1h-3zM4 6h1v1h-1z'/><path fill='#FFFFFF' d='M2 1h1v1h-1z'/></symbol>
-<symbol id="px-gem" viewBox="0 0 9 8" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z'/><path fill='#4FE0D6' d='M2 1h1v1h-1zM4 1h3v1h-3zM1 2h1v1h-1zM3 2h4v1h-4zM1 3h6v1h-6zM2 4h4v1h-4zM3 5h2v1h-2z'/><path fill='#FFFFFF' d='M3 1h1v1h-1zM2 2h1v1h-1z'/><path fill='#1E9C94' d='M7 2h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM4 6h1v1h-1z'/></symbol>
-<symbol id="px-coin" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M2 0h4v1h-4zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h4v1h-4z'/><path fill='#FCDB3A' d='M2 1h4v1h-4zM1 2h1v1h-1zM3 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM1 4h3v1h-3zM5 4h1v1h-1zM1 5h5v1h-5zM2 6h1v1h-1z'/><path fill='#FFFFFF' d='M2 2h1v1h-1zM2 3h1v1h-1z'/><path fill='#C7961B' d='M6 2h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/></symbol>
-<symbol id="px-star" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M4 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM0 2h4v1h-4zM5 2h4v1h-4zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM1 8h2v1h-2zM6 8h2v1h-2z'/><path fill='#FCDB3A' d='M4 1h1v1h-1zM4 2h1v1h-1zM1 3h7v1h-7zM2 4h2v1h-2zM5 4h2v1h-2zM3 5h3v1h-3zM2 6h2v1h-2zM5 6h2v1h-2zM2 7h1v1h-1zM6 7h1v1h-1z'/><path fill='#FFFFFF' d='M4 4h1v1h-1z'/></symbol>
-<symbol id="px-logo" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width='16' height='16' fill='#1B1B1B'/><path fill='#86D45B' d='M1 1h14v1h-14zM1 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1z'/><path fill='#5DA93A' d='M2 2h12v1h-12zM2 3h12v1h-12zM2 4h2v1h-2zM11 4h3v1h-3zM2 5h2v1h-2zM11 5h3v1h-3zM2 6h2v1h-2zM6 6h8v1h-8zM2 7h2v1h-2zM10 7h4v1h-4zM2 8h2v1h-2zM10 8h4v1h-4zM2 9h2v1h-2zM6 9h8v1h-8zM2 10h2v1h-2zM11 10h1v1h-1zM2 11h2v1h-2zM11 11h1v1h-1zM2 12h12v1h-12zM2 13h12v1h-12z'/><path fill='#6E472B' d='M14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM14 12h1v1h-1zM14 13h1v1h-1zM1 14h14v1h-14z'/><path fill='#4FE0D6' d='M12 10h2v1h-2zM12 11h2v1h-2z'/></symbol>
-<symbol id="px-tree" viewBox="0 0 10 14" shape-rendering="crispEdges"><path fill='#1B1B1B' d='M2 0h6v1h-6zM1 1h1v1h-1zM8 1h1v1h-1zM0 2h1v6h-1zM9 2h1v6h-1zM1 8h3v1h-3zM6 8h3v1h-3zM3 9h1v5h-1zM6 9h1v5h-1z'/><path fill='#3F8A27' d='M2 1h6v1h-6zM1 2h8v6h-8zM2 8h1v-1h-1z'/><path fill='#5DA93A' d='M2 2h3v1h-3zM1 3h3v2h-3zM5 3h2v1h-2zM6 5h2v1h-2zM2 6h2v1h-2z'/><path fill='#86D45B' d='M2 2h1v1h-1zM1 3h1v1h-1zM6 3h1v1h-1z'/><path fill='#6E472B' d='M4 8h2v6h-2z'/><path fill='#8B5E3C' d='M4 9h1v5h-1z'/></symbol>
 </defs></svg>
 
-    <!-- Sky: drifting block clouds by day, stars by night (decorative, fixed behind the page) -->
-    <div class="sky" aria-hidden="true">
-        <span class="sky-orb"></span>
-        <span class="cloud cloud--1"></span>
-        <span class="cloud cloud--2"></span>
-        <span class="cloud cloud--3"></span>
-    </div>
 
     
     <div class="scroll-progress" aria-hidden="true"></div>
     <div id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-circle-check"/></svg> <span id="toast-msg"></span></div>
 
 
-    <!-- ===================== WORLD (intro + planet + location bar) =====================
-         With JS the page becomes a small planet: each section is a place you travel to.
-         Without JS everything below stays one normal scrolling page. -->
-    <div class="intro-cubes" aria-hidden="true">
-        <span class="block-icon" data-block="grass" style="--x:9%;--y:34%;--z:64px;--d:-0.4s"></span>
-        <span class="block-icon" data-block="oreDiamond" style="--x:83%;--y:30%;--z:50px;--d:-1.6s"></span>
-        <span class="block-icon" data-block="log" style="--x:17%;--y:66%;--z:42px;--d:-2.2s"></span>
-        <span class="block-icon" data-block="goldBlock" style="--x:78%;--y:62%;--z:46px;--d:-0.9s"></span>
-        <span class="block-icon" data-block="brick" style="--x:4%;--y:82%;--z:38px;--d:-2.8s"></span>
-        <span class="block-icon" data-block="ice" style="--x:91%;--y:80%;--z:40px;--d:-1.2s"></span>
-        <span class="block-icon" data-block="amethyst" style="--x:26%;--y:46%;--z:30px;--d:-3.1s"></span>
-        <span class="block-icon" data-block="bookshelf" style="--x:71%;--y:44%;--z:32px;--d:-2s"></span>
-    </div>
-    <section class="intro" id="intro" aria-label="Welcome">
-        <p class="stone-title" aria-label="Evreki Refanja">
-            <span data-text="EVREKI" aria-hidden="true">EVREKI</span>
-            <span data-text="REFANJA" aria-hidden="true">REFANJA</span>
-        </p>
-        <p class="intro-sub">A software engineer building web &amp; mobile apps, block by block.</p>
-        <div class="intro-actions">
-            <button type="button" class="px-btn px-btn--green intro-start" id="intro-start" autofocus>
-                <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg> Start exploring
-            </button>
-            <p class="intro-hint" aria-hidden="true">Press <kbd>Enter</kbd> · then use <kbd>←</kbd> <kbd>→</kbd> or <kbd>1</kbd>–<kbd>8</kbd></p>
-        </div>
-    </section>
+    
 
-    <div class="planet" id="planet" aria-hidden="true">
-        <div class="planet-spin" id="planet-spin">
-            <div class="planet-idle" id="planet-idle">
-                <canvas class="planet-ground" id="planet-ground" width="8" height="8"></canvas>
-                <div class="planet-pins" id="planet-pins"></div>
-            </div>
-        </div>
-        <span class="planet-shade"></span>
-    </div>
-
-    <nav class="hud" id="hud" aria-label="World locations">
-        <button type="button" class="px-btn px-btn--icon hud-arrow" data-step="-1" aria-label="Previous location"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
-        <div class="hud-center">
-            <p class="sr-only" id="hud-label" aria-live="polite"></p>
-            <div class="hud-xp" aria-hidden="true"><span class="hud-xp-bar" id="hud-xp"></span><b class="hud-lv" id="hud-lv">0</b></div>
-            <ol class="hud-slots" id="hud-slots"></ol>
-        </div>
-        <button type="button" class="px-btn px-btn--icon hud-arrow" data-step="1" aria-label="Next location"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
-    </nav>
-
-    <!-- ===================== TOP BAR ===================== -->
+    
     <header class="topbar">
         <nav class="topbar-inner" aria-label="Top bar">
             <a href="#hero-section" class="brand" aria-label="Back to profile">
-                <svg class="brand-logo" aria-hidden="true"><use href="#px-logo"/></svg>
+                <span class="brand-logo" aria-hidden="true">E</span>
                 <span class="brand-text"><strong>Evreki Wan Refanja</strong><small>Portfolio</small></span>
             </a>
             <div class="topbar-actions">
-                <button type="button" class="px-btn px-btn--icon theme-toggle">
+                <button type="button" class="btn btn--icon theme-toggle">
                     <span class="theme-opt theme-opt--to-dark"><svg class="ic"><use href="#i-moon"/></svg><span class="sr-only">Switch to dark theme</span></span>
                     <span class="theme-opt theme-opt--to-light"><svg class="ic"><use href="#i-sun"/></svg><span class="sr-only">Switch to light theme</span></span>
                 </button>
-                <button type="button" class="px-btn px-btn--green menu-btn" command="show-modal" commandfor="site-menu" aria-haspopup="dialog">
+                <button type="button" class="btn btn--green menu-btn" command="show-modal" commandfor="site-menu" aria-haspopup="dialog">
                     <span>Menu</span>
                     <span class="menu-btn-icon" aria-hidden="true"><span></span><span></span><span></span></span>
                 </button>
@@ -177,16 +114,16 @@
         </nav>
     </header>
 
-    <!-- ===================== MENU (native modal dialog, "pause menu") ===================== -->
+    
     <dialog id="site-menu" class="site-menu" aria-labelledby="site-menu-title" closedby="any">
         <div class="site-menu-inner">
             <header class="site-menu-head">
-                <h2 class="site-menu-title" id="site-menu-title" tabindex="-1">Game menu</h2>
-                <button type="button" class="px-btn px-btn--icon theme-toggle">
+                <h2 class="site-menu-title" id="site-menu-title" tabindex="-1">Menu</h2>
+                <button type="button" class="btn btn--icon theme-toggle">
                     <span class="theme-opt theme-opt--to-dark"><svg class="ic"><use href="#i-moon"/></svg><span class="sr-only">Switch to dark theme</span></span>
                     <span class="theme-opt theme-opt--to-light"><svg class="ic"><use href="#i-sun"/></svg><span class="sr-only">Switch to light theme</span></span>
                 </button>
-                <button type="button" class="px-btn px-btn--icon menu-close" command="close" commandfor="site-menu" autofocus>
+                <button type="button" class="btn btn--icon menu-close" command="close" commandfor="site-menu" autofocus>
                     <svg class="ic"><use href="#i-x"/></svg><span class="sr-only">Close menu</span>
                 </button>
             </header>
@@ -211,22 +148,13 @@
 
     <main class="page">
 
-        <!-- ===================== HERO ===================== -->
+        
         <section class="hero" id="hero-section" aria-label="Profile">
-            <div class="hero-items" aria-hidden="true">
-                <span class="float-item fi--cube block-icon" data-block="grass"></span>
-                <span class="float-item fi--block2 block-icon" data-block="diamondBlock"></span>
-                <span class="float-item fi--block3 block-icon" data-block="log"></span>
-                <svg class="float-item fi--gem"><use href="#px-gem"/></svg>
-                <svg class="float-item fi--heart"><use href="#px-heart"/></svg>
-                <svg class="float-item fi--star"><use href="#px-star"/></svg>
-                <span class="float-item fi--coin block-icon" data-block="goldBlock"></span>
-            </div>
 
             <div class="folio-banner">
                 <p class="folio-field">Software Engineering</p>
                 <p class="folio-word" aria-hidden="true">PORTFOLIO</p>
-                <img class="folio-photo" src="foto/profile-transparent.png" alt="Evreki Wan Refanja" width="360" height="492" fetchpriority="high" decoding="async">
+                <img class="folio-photo" src="foto/about-cutout.png" alt="Evreki Wan Refanja" width="360" height="492" fetchpriority="high" decoding="async">
                 <p class="folio-by">Presented by</p>
                 <p class="folio-name">Evreki Wan Refanja</p>
             </div>
@@ -237,8 +165,6 @@
 
             <div class="hero-grid">
                 <div class="hero-text">
-                    <p class="hero-kicker"><svg class="ic"><use href="#i-pickaxe"/></svg> Evreki joined the game</p>
-                    <p class="hero-hearts" aria-hidden="true"><svg><use href="#px-heart"/></svg><svg><use href="#px-heart"/></svg><svg><use href="#px-heart"/></svg><svg><use href="#px-heart"/></svg><svg><use href="#px-heart"/></svg><span>Lv 24 · Builder class</span></p>
                     <h1 class="hero-title">
                         <span class="ht-word" style="--i:0">Evreki</span>
                         <span class="ht-word" style="--i:1">Wan</span>
@@ -248,69 +174,49 @@
                     <p class="hero-pitch">I build web and mobile apps end to end, from Laravel and Golang APIs to Vue.js and Flutter interfaces.</p>
                     <p class="hero-meta"><svg class="ic"><use href="#i-map-pin"/></svg> Bandung, West Java, Indonesia · <a href="#contact">Contact info</a></p>
                     <div class="hero-actions">
-                        <a href="#projects" class="px-btn px-btn--green"><svg class="ic"><use href="#i-folder-kanban"/></svg> View projects</a>
-                        <a href="#contact" class="px-btn px-btn--gold"><svg class="ic"><use href="#i-send"/></svg> Message</a>
-                        <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="px-btn"><svg class="ic"><use href="#i-linkedin"/></svg> LinkedIn</a>
+                        <a href="#projects" class="btn btn--green"><svg class="ic"><use href="#i-folder-kanban"/></svg> View projects</a>
+                        <a href="#contact" class="btn btn--gold"><svg class="ic"><use href="#i-send"/></svg> Message</a>
+                        <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="btn"><svg class="ic"><use href="#i-linkedin"/></svg> LinkedIn</a>
                     </div>
                     <div class="hero-social">
-                        <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
-                        <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
-                        <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
-                        <a href="mailto:evrekiwanrefanja@gmail.com" class="px-btn px-btn--icon" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
+                        <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="btn btn--icon" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+                        <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="btn btn--icon" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+                        <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener" class="btn btn--icon" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+                        <a href="mailto:evrekiwanrefanja@gmail.com" class="btn btn--icon" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
                     </div>
                 </div>
 
-                <!-- Pop-out portrait: the cut-out photo rises out of the top of a grass block -->
-                <div class="hero-photo-wrap">
-                    <div class="pop-photo pop-photo--hero" id="hero-avatar">
-                        <span class="pop-card" aria-hidden="true"></span>
-                        <span class="pop-clip">
-                            <img class="pop-img" src="foto/profile-transparent.png" alt="Evreki Wan Refanja" width="360" height="492" fetchpriority="high" decoding="async">
-                        </span>
-                        <span class="pop-sticker pop-sticker--a draggable-sticker" aria-hidden="true" title="Drag me!">Hello! 👋</span>
-                        <span class="pop-sticker pop-sticker--b draggable-sticker" aria-hidden="true" title="Drag me!">📍 Bandung, ID</span>
-                        <span class="spin-badge" aria-hidden="true">
-                            <svg viewBox="0 0 120 120">
-                                <defs><path id="badge-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
-                                <text><textPath href="#badge-circle">SOFTWARE ENGINEER ✦ WEB &amp; MOBILE ✦ </textPath></text>
-                            </svg>
-                            <svg class="spin-badge-core"><use href="#px-gem"/></svg>
-                        </span>
-                    </div>
-                </div>
-            </div>
-            <div class="ground" aria-hidden="true"></div>
         </section>
 
         
         
 
-        <!-- ===================== ABOUT ===================== -->
-        <section id="about" class="panel panel--grass reveal">
+        
+        <section id="about" class="panel reveal">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">02</span>
-                <h2 class="panel-title"><small class="panel-kicker">Player stats</small>About</h2>
+                <h2 class="panel-title"><small class="panel-kicker">Profile</small>About</h2>
             </div>
 
-                <!-- stats -->
-                <div class="hotbar reveal-item" role="group" aria-label="Highlights">
+                
+                <div class="stats reveal-item" role="group" aria-label="Highlights">
                     <div class="slot" style="--i:0">
-                        <span class="slot-item block-icon" data-block="brick" aria-hidden="true"></span>
+                        
                         <span class="slot-num"><span class="stat-number" data-target="3">3</span>+</span>
                         <span class="slot-label">Projects shipped</span>
                     </div>
                     <div class="slot" style="--i:1">
-                        <span class="slot-item block-icon" data-block="oreGold" aria-hidden="true"></span>
+                        
                         <span class="slot-num"><span class="stat-number" data-target="3">3</span></span>
                         <span class="slot-label">Work experiences</span>
                     </div>
                     <div class="slot" style="--i:2">
-                        <span class="slot-item block-icon" data-block="goldBlock" aria-hidden="true"></span>
+                        
                         <span class="slot-num"><span class="stat-number" data-target="4">4</span>+</span>
                         <span class="slot-label">Certificates earned</span>
                     </div>
                     <div class="slot" style="--i:3">
-                        <span class="slot-item block-icon" data-block="redstoneBlock" aria-hidden="true"></span>
+                        
                         <span class="slot-num"><span class="stat-number" data-target="100">100</span>%</span>
                         <span class="slot-label">Passion &amp; dedication</span>
                     </div>
@@ -327,13 +233,13 @@
                     </div>
                     <div class="about-ticker reveal-item" aria-hidden="true">
                         <div class="about-ticker-inner">
-                            <span>☕ Coffee Drinker · 📱 Flutter Enthusiast · 🎮 Gamer at Heart · 🚀 Always Learning · 🎨 Design Lover · 💡 Problem Solver · 🌐 Open Source Fan ·&nbsp;</span>
-                            <span>☕ Coffee Drinker · 📱 Flutter Enthusiast · 🎮 Gamer at Heart · 🚀 Always Learning · 🎨 Design Lover · 💡 Problem Solver · 🌐 Open Source Fan ·&nbsp;</span>
+                            <span>☕ Coffee Drinker · 📱 Flutter Enthusiast · 🚀 Always Learning · 🎨 Design Lover · 💡 Problem Solver · 🌐 Open Source Fan ·&nbsp;</span>
+                            <span>☕ Coffee Drinker · 📱 Flutter Enthusiast · 🚀 Always Learning · 🎨 Design Lover · 💡 Problem Solver · 🌐 Open Source Fan ·&nbsp;</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Graduation photo, also popping out of its block (click to view full size) -->
+                
                 <figure class="about-photo reveal-item">
                     <button type="button" class="about-photo-btn" aria-label="View graduation photo full size">
                         <span class="pop-photo pop-photo--about">
@@ -343,8 +249,6 @@
                             </span>
                         </span>
                     </button>
-                    <span class="pop-sticker pop-sticker--a draggable-sticker" aria-hidden="true" title="Drag me!">🎓 S.Kom</span>
-                    <span class="pop-sticker pop-sticker--b draggable-sticker" aria-hidden="true" title="Drag me!">Class of 2026</span>
                     <figcaption>
                         <strong>Evreki Wan Refanja, S.Kom</strong>
                         <span><svg class="ic"><use href="#i-graduation-cap"/></svg> Graduation · Universitas Langlangbuana</span>
@@ -353,11 +257,11 @@
             </div>
         </section>
 
-        <!-- ===================== EXPERIENCE ===================== -->
-        <section id="experience" class="panel panel--stone reveal">
+        
+        <section id="experience" class="panel reveal">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">03</span>
-                <h2 class="panel-title"><small class="panel-kicker">Quest log</small>Experience</h2>
+                <h2 class="panel-title"><small class="panel-kicker">Career</small>Experience</h2>
                 <span class="panel-chip">3 positions</span>
             </div>
 
@@ -425,11 +329,11 @@
             </div>
         </section>
 
-        <!-- ===================== EDUCATION ===================== -->
-        <section id="journey" class="panel panel--plank reveal">
+        
+        <section id="journey" class="panel reveal">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">04</span>
-                <h2 class="panel-title"><small class="panel-kicker">Training grounds</small>Education</h2>
+                <h2 class="panel-title"><small class="panel-kicker">Education</small>Education</h2>
             </div>
             <div class="edu-list">
                 <article class="edu-item reveal-item">
@@ -453,14 +357,14 @@
             </div>
         </section>
 
-        <!-- ===================== PROJECTS (carousel) ===================== -->
-        <section id="projects" class="panel panel--diamond reveal carousel" aria-roledescription="carousel" aria-labelledby="projects-title">
+        
+        <section id="projects" class="panel reveal carousel" aria-roledescription="carousel" aria-labelledby="projects-title">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">05</span>
-                <h2 class="panel-title" id="projects-title"><small class="panel-kicker">Crafted items</small>Featured projects</h2>
+                <h2 class="panel-title" id="projects-title"><small class="panel-kicker">Selected work</small>Featured projects</h2>
                 <div class="carousel-controls">
-                    <button type="button" class="px-btn px-btn--icon" data-direction="previous" aria-label="Previous project"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
-                    <button type="button" class="px-btn px-btn--icon" data-direction="next" aria-label="Next project"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+                    <button type="button" class="btn btn--icon" data-direction="previous" aria-label="Previous project"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+                    <button type="button" class="btn btn--icon" data-direction="next" aria-label="Next project"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
                 </div>
             </div>
 
@@ -470,7 +374,7 @@
                     <h3 class="card-title">KKNM System</h3>
                     <p class="card-desc">A comprehensive web application for managing student community service registrations with admin dashboard and real-time validation.</p>
                     <div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
-                    <button type="button" class="px-btn px-btn--gold open-modal-btn"
+                    <button type="button" class="btn btn--gold open-modal-btn"
                         data-title="KKNM System"
                         data-category="Web Application &amp; Admin"
                         data-desc="A comprehensive web application for managing student community service (KKNM) registrations. Features include an admin dashboard, student registration flow, real-time validation, data export, and notification system."
@@ -486,7 +390,7 @@
                     <h3 class="card-title">AI vs Real Image Detector</h3>
                     <p class="card-desc">A Flutter mobile app that detects whether an image is AI-generated or real using TensorFlow Lite and a CNN trained with Google Colab.</p>
                     <div class="chips"><span class="chip">Flutter</span><span class="chip">TensorFlow</span><span class="chip">CNN</span></div>
-                    <button type="button" class="px-btn px-btn--gold open-modal-btn"
+                    <button type="button" class="btn btn--gold open-modal-btn"
                         data-title="AI vs Real Image Detector"
                         data-category="Mobile AI &amp; Deep Learning"
                         data-desc="A mobile application built with Flutter that detects whether an image is AI-generated or a real photograph. Uses CNN model trained with Google Colab and TensorFlow, converted to TensorFlow Lite for on-device inference. Features real-time camera integration and confidence score display."
@@ -502,7 +406,7 @@
                     <h3 class="card-title">SITEPAD</h3>
                     <p class="card-desc">A geospatial web application for land site monitoring and mapping, with interactive Leaflet.js maps, spatial data management and QGIS integration.</p>
                     <div class="chips"><span class="chip">Laravel</span><span class="chip">Leaflet.js</span><span class="chip">QGIS</span></div>
-                    <button type="button" class="px-btn px-btn--gold open-modal-btn"
+                    <button type="button" class="btn btn--gold open-modal-btn"
                         data-title="SITEPAD"
                         data-category="Geospatial Web &amp; GIS"
                         data-desc="A geospatial web application for land site monitoring and spatial data management. Built with Laravel and Leaflet.js. Integrates QGIS for geospatial data processing, supports real-time location tracking, spatial queries, and layered map visualization."
@@ -520,11 +424,11 @@
             <nav class="carousel-markers" aria-label="Choose a project"></nav>
         </section>
 
-        <!-- ===================== SKILLS ===================== -->
-        <section id="skills" class="panel panel--gold reveal">
+        
+        <section id="skills" class="panel reveal">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">06</span>
-                <h2 class="panel-title"><small class="panel-kicker">Inventory</small>Skills</h2>
+                <h2 class="panel-title"><small class="panel-kicker">Expertise</small>Skills</h2>
             </div>
             <div class="skills-grid">
                 <div class="card skill-card reveal-item" style="--bar: var(--emerald)">
@@ -569,14 +473,14 @@
             </div>
         </section>
 
-        <!-- ===================== CERTIFICATES (carousel) ===================== -->
-        <section id="certificates" class="panel panel--redstone reveal carousel" aria-roledescription="carousel" aria-labelledby="certs-title">
+        
+        <section id="certificates" class="panel reveal carousel" aria-roledescription="carousel" aria-labelledby="certs-title">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">07</span>
-                <h2 class="panel-title" id="certs-title"><small class="panel-kicker">Achievements</small>Licenses &amp; certifications</h2>
+                <h2 class="panel-title" id="certs-title"><small class="panel-kicker">Credentials</small>Licenses &amp; certifications</h2>
                 <div class="carousel-controls">
-                    <button type="button" class="px-btn px-btn--icon" data-direction="previous" aria-label="Previous certificate"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
-                    <button type="button" class="px-btn px-btn--icon" data-direction="next" aria-label="Next certificate"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+                    <button type="button" class="btn btn--icon" data-direction="previous" aria-label="Previous certificate"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+                    <button type="button" class="btn btn--icon" data-direction="next" aria-label="Next certificate"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
                 </div>
             </div>
             <div class="carousel-track carousel-track--certs" tabindex="0" role="group" aria-label="Certificates">
@@ -605,11 +509,11 @@
             <nav class="carousel-markers" aria-label="Choose a certificate"></nav>
         </section>
 
-        <!-- ===================== CONTACT ===================== -->
-        <section id="contact" class="panel panel--lapis reveal">
+        
+        <section id="contact" class="panel reveal">
             <div class="panel-head">
                 <span class="panel-num" aria-hidden="true">08</span>
-                <h2 class="panel-title"><small class="panel-kicker">Trading post</small>Get in touch</h2>
+                <h2 class="panel-title"><small class="panel-kicker">Contact</small>Get in touch</h2>
             </div>
             <div class="contact-grid">
                 <div class="card contact-info reveal-item">
@@ -654,38 +558,38 @@
                         <textarea name="message" id="msg-textarea" rows="4" placeholder="Describe your project, timeline, or say hello…" required maxlength="500" aria-describedby="char-counter"></textarea>
                         <small class="char-counter" id="char-counter"><span id="char-count">0</span>/500 characters</small>
                     </label>
-                    <button type="submit" class="px-btn px-btn--green">Send message <svg class="ic"><use href="#i-send"/></svg></button>
+                    <button type="submit" class="btn btn--green">Send message <svg class="ic"><use href="#i-send"/></svg></button>
                 </form>
             </div>
         </section>
     </main>
 
-    <!-- ===================== FOOTER (the ground) ===================== -->
+    
     <footer class="footer">
         <div class="footer-inner">
             <div>
-                <span class="footer-brand"><svg class="brand-logo" aria-hidden="true"><use href="#px-logo"/></svg> Evreki Wan Refanja</span>
-                <p class="footer-copy">© <span id="year">2026</span> · Built block by block in Bandung.</p>
+                <span class="footer-brand"><span class="brand-logo" aria-hidden="true">E</span> Evreki Wan Refanja</span>
+                <p class="footer-copy">© <span id="year">2026</span> · Built in Bandung, Indonesia.</p>
             </div>
             <div class="footer-social">
-                <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
-                <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
-                <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener" class="px-btn px-btn--icon" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
-                <a href="mailto:evrekiwanrefanja@gmail.com" class="px-btn px-btn--icon" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
+                <a href="https://github.com/Evreki" target="_blank" rel="noopener" class="btn btn--icon" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+                <a href="https://linkedin.com/in/evreki" target="_blank" rel="noopener" class="btn btn--icon" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+                <a href="https://www.instagram.com/evreky" target="_blank" rel="noopener" class="btn btn--icon" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+                <a href="mailto:evrekiwanrefanja@gmail.com" class="btn btn--icon" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
             </div>
         </div>
     </footer>
 
-    <!-- ===================== PROJECT DETAIL (native modal dialog) ===================== -->
+    
     <dialog id="project-modal" class="modal" aria-labelledby="modal-title" closedby="any">
         <div class="modal-head">
-            <span id="modal-category" class="chip chip--gold">Project detail</span>
-            <button type="button" class="px-btn px-btn--icon" data-close aria-label="Close project details"><svg class="ic"><use href="#i-x"/></svg></button>
+            <span id="modal-category" class="chip chip">Project detail</span>
+            <button type="button" class="btn btn--icon" data-close aria-label="Close project details"><svg class="ic"><use href="#i-x"/></svg></button>
         </div>
         <div class="gallery">
             <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="Screenshots"></div>
-            <button type="button" class="px-btn px-btn--icon gallery-nav gallery-prev" aria-label="Previous screenshot"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
-            <button type="button" class="px-btn px-btn--icon gallery-nav gallery-next" aria-label="Next screenshot"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+            <button type="button" class="btn btn--icon gallery-nav gallery-prev" aria-label="Previous screenshot"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+            <button type="button" class="btn btn--icon gallery-nav gallery-next" aria-label="Next screenshot"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
             <span class="gallery-counter"><svg class="ic"><use href="#i-image"/></svg> <span id="gallery-counter">1 / 1</span></span>
         </div>
         <div class="modal-body">
@@ -695,15 +599,15 @@
             <h4 class="modal-sub"><svg class="ic"><use href="#i-cpu"/></svg> Technologies &amp; tools</h4>
             <div id="modal-tech" class="chips"></div>
             <div class="modal-actions">
-                <a id="modal-link" href="#" target="_blank" rel="noopener" class="px-btn px-btn--green"><svg class="ic"><use href="#i-github"/></svg> <span>View source code</span></a>
-                <button type="button" class="px-btn" data-close><svg class="ic"><use href="#i-check"/></svg> Done</button>
+                <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn btn--green"><svg class="ic"><use href="#i-github"/></svg> <span>View source code</span></a>
+                <button type="button" class="btn" data-close><svg class="ic"><use href="#i-check"/></svg> Done</button>
             </div>
         </div>
     </dialog>
 
-    <!-- ===================== FULLSCREEN IMAGE ===================== -->
+    
     <dialog id="image-lightbox" class="lightbox" aria-label="Fullscreen image" closedby="any">
-        <button type="button" class="px-btn px-btn--icon lightbox-close" data-close aria-label="Close fullscreen image"><svg class="ic"><use href="#i-x"/></svg></button>
+        <button type="button" class="btn btn--icon lightbox-close" data-close aria-label="Close fullscreen image"><svg class="ic"><use href="#i-x"/></svg></button>
         <img id="lightbox-img" alt="">
         <p class="lightbox-caption" id="lightbox-caption"></p>
     </dialog>
