@@ -33,13 +33,13 @@
                 if (!entry.isIntersecting) return;
                 entry.target.classList.add('is-in');
                 io.unobserve(entry.target);
-                if (entry.target.matches('.hotbar')) countUp(entry.target);
+                if (entry.target.matches('.stats')) countUp(entry.target);
             });
         }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
         targets.forEach(el => io.observe(el));
     }
 
-    // stats count up once the hotbar is visible
+    // stats count up once the stats is visible
     function countUp(bar) {
         $$('.stat-number', bar).forEach(el => {
             const target = parseInt(el.dataset.target, 10);
@@ -210,169 +210,7 @@
         });
     }
 
-    // ── 6. DRAGGABLE STICKERS (pointer events) ─────────────────────
-    function initStickers() {
-        $$('.draggable-sticker').forEach(sticker => {
-            let sx = 0, sy = 0, ox = 0, oy = 0, dx = 0, dy = 0;
-            sticker.addEventListener('pointerdown', e => {
-                e.preventDefault();
-                e.stopPropagation();
-                sticker.setPointerCapture(e.pointerId);
-                sticker.classList.add('is-dragging');
-                sx = e.clientX; sy = e.clientY; ox = dx; oy = dy;
-            });
-            sticker.addEventListener('pointermove', e => {
-                if (!sticker.hasPointerCapture(e.pointerId)) return;
-                dx = ox + e.clientX - sx;
-                dy = oy + e.clientY - sy;
-                sticker.style.translate = `${dx}px ${dy}px`;
-            });
-            const end = e => {
-                if (sticker.hasPointerCapture(e.pointerId)) sticker.releasePointerCapture(e.pointerId);
-                sticker.classList.remove('is-dragging');
-            };
-            sticker.addEventListener('pointerup', end);
-            sticker.addEventListener('pointercancel', end);
-        });
-    }
-
-    // ── 8. FUN: placed blocks, pixel bursts, photo jump ───────────
-    const TEX = ['--tex-grass-side', '--tex-dirt', '--tex-stone', '--tex-plank', '--tex-cobble', '--tex-brick', '--tex-log', '--tex-leaves',
-                 '--tex-sand', '--tex-ice', '--tex-bookshelf', '--tex-ore-diamond', '--tex-ore-gold', '--tex-gold-block', '--tex-amethyst', '--tex-mossy'];
-    const BITS = ['#3FBF4A', '#F5C72E', '#4FE0D6', '#E0362C', '#9B5DE5', '#8B5E3C'];
-    let fxLayer;
-    const layer = () => {
-        if (!fxLayer) {
-            fxLayer = document.createElement('div');
-            fxLayer.className = 'fx-layer';
-            fxLayer.setAttribute('aria-hidden', 'true');
-            document.body.appendChild(fxLayer);
-        }
-        return fxLayer;
-    };
-    const spawn = (cls, x, y, extra) => {
-        const el = document.createElement(cls === 'fx-item' ? 'span' : 'span');
-        el.className = cls;
-        el.style.left = `${x}px`;
-        el.style.top = `${y}px`;
-        if (extra) extra(el);
-        layer().appendChild(el);
-        return el;
-    };
-
-    // clicking empty sky places a little cluster of blocks that then crumble
-    const NOT_BG = 'a, button, input, textarea, label, select, dialog, .panel, .topbar, .footer-inner, .pop-photo, .draggable-sticker, .hero-text, .planet, .hud, .intro, #toast';
-    function placeBlocks(x, y) {
-        const S = 40;
-        const cx = Math.floor(x / S) * S, cy = Math.floor(y / S) * S;
-        const cells = [[0, 0], [1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, 1]].filter((c, i) => i === 0 || Math.random() < 0.55);
-        cells.forEach(([gx, gy], k) => {
-            const tex = TEX[Math.floor(Math.random() * TEX.length)];
-            const b = spawn('fx-block', cx + gx * S, cy + gy * S, el => el.style.setProperty('--tex', `var(${tex})`));
-            const delay = k * 45;
-            b.animate([
-                { transform: 'scale(0.2)', opacity: 0 },
-                { transform: 'scale(1.08)', opacity: 1, offset: 0.25 },
-                { transform: 'scale(1)', opacity: 1, offset: 0.4 },
-                { transform: 'scale(1)', opacity: 1, offset: 0.8 },
-                { transform: 'scale(0.6) translateY(20px)', opacity: 0 }
-            ], { duration: 1300, delay, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }).finished.then(() => {
-                burst(cx + gx * S + S / 2, cy + gy * S + S / 2, 4);
-                b.remove();
-            });
-        });
-    }
-
-    function burst(x, y, n = 10) {
-        if (reduceMotion) return;
-        for (let i = 0; i < n; i++) {
-            const bit = spawn('fx-bit', x, y, el => el.style.setProperty('--c', BITS[i % BITS.length]));
-            const a = rand(0, Math.PI * 2), d = rand(30, 90);
-            bit.animate([
-                { transform: 'translate(-50%, -50%)', opacity: 1 },
-                { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 40}px)) rotate(${rand(-90, 90)}deg)`, opacity: 0 }
-            ], { duration: rand(450, 750), easing: 'cubic-bezier(.2,.7,.4,1)' }).finished.then(() => bit.remove());
-        }
-    }
-
-    function popItems(x, y) {
-        const items = ['px-heart', 'px-star', 'px-gem', 'px-coin'];
-        for (let i = 0; i < 8; i++) {
-            const el = spawn('fx-item', x, y);
-            el.innerHTML = `<svg width="26" height="26"><use href="#${items[i % items.length]}"/></svg>`;
-            const dx = rand(-140, 140), up = rand(110, 220);
-            el.animate([
-                { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 1 },
-                { transform: `translate(calc(-50% + ${dx * 0.6}px), calc(-50% - ${up}px)) scale(1.1)`, opacity: 1, offset: 0.5 },
-                { transform: `translate(calc(-50% + ${dx}px), calc(-50% - ${up * 0.4}px)) scale(0.8)`, opacity: 0 }
-            ], { duration: rand(900, 1300), easing: 'ease-out' }).finished.then(() => el.remove());
-        }
-    }
-
-    window.AppFX = { burst, toast };
-
-    function initFun() {
-        if (reduceMotion) return;
-        document.addEventListener('pointerdown', e => {
-            if (e.button !== 0 || !(e.target instanceof Element) || e.target.closest(NOT_BG)) return;
-            placeBlocks(e.clientX, e.clientY);
-        });
-        $$('.px-btn--green, .px-btn--gold').forEach(btn => {
-            btn.addEventListener('click', e => {
-                const r = btn.getBoundingClientRect();
-                burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, 10);
-            });
-        });
-        const hero = $('#hero-avatar');
-        const img = hero && $('.pop-img', hero);
-        if (hero && img) {
-            hero.addEventListener('click', e => {
-                if (e.target.closest('.draggable-sticker')) return;
-                popItems(e.clientX, e.clientY);
-                img.animate([
-                    { translate: '-50% 0' }, { translate: '-50% -28px', offset: 0.35 }, { translate: '-50% 0', offset: 0.7 }, { translate: '-50% -8px', offset: 0.85 }, { translate: '-50% 0' }
-                ], { duration: 700, easing: 'ease-out' });
-            });
-        }
-    }
-
-    // ── 9. FAVICON: short bob every few seconds + "come back" title ─
-    function initFavicon() {
-        const original = document.title;
-        document.addEventListener('visibilitychange', () => {
-            document.title = document.hidden ? '👀 Hey, come back!' : original;
-        });
-        if (reduceMotion) return;
-        const img = new Image();
-        img.src = 'favicon.svg?v=20';
-        img.onload = () => {
-            const S = 64, c = document.createElement('canvas');
-            c.width = c.height = S;
-            const ctx = c.getContext('2d');
-            if (!ctx) return;
-            ctx.imageSmoothingEnabled = false;
-            $$('link[rel="icon"]').forEach(l => l.remove());
-            const link = document.createElement('link');
-            link.rel = 'icon';
-            link.type = 'image/png';
-            document.head.appendChild(link);
-            const frame = t => {
-                const y = Math.round(Math.abs(Math.sin(t * Math.PI)) * -10);
-                ctx.clearRect(0, 0, S, S);
-                ctx.drawImage(img, 6, 12 + y, 52, 52);
-                link.href = c.toDataURL('image/png');
-            };
-            frame(0);
-            // 1.2 s hop every 6 s, 8 fps: cheap, the tab bar barely notices
-            setInterval(() => {
-                if (document.hidden) return;
-                let f = 0;
-                const iv = setInterval(() => { frame(f / 8); if (++f > 10) { clearInterval(iv); frame(0); } }, 125);
-            }, 6000);
-        };
-    }
-
-    // ── 10. SMALL BITS ─────────────────────────────────────────────
+    // ── SMALL BITS ─────────────────────────────────────────────
     function initSmall() {
         const msg = $('#msg-textarea'), count = $('#char-count');
         if (msg && count) msg.addEventListener('input', () => { count.textContent = msg.value.length; });
@@ -387,11 +225,9 @@
 
     function init() {
         const run = fn => { try { fn(); } catch (err) { console.error(err); } };
-        if (window.AppBlocks) run(window.AppBlocks.init);
-        if (window.AppWorld) run(window.AppWorld.init);
-        else document.documentElement.classList.add('is-ready');
-        [initReveals, initTyped, initExperience, initCarousels, initCopy, initStickers,
-         initFun, initFavicon, initSmall].forEach(run);
+        document.documentElement.classList.add('is-ready');
+        setTimeout(() => document.getElementById('loader')?.classList.add('is-done'), 650);
+        [initReveals, initTyped, initExperience, initCarousels, initCopy, initSmall].forEach(run);
         if (window.AppTheme) run(window.AppTheme.init);
         if (window.AppMenu) run(window.AppMenu.init);
         if (window.AppModal) run(window.AppModal.init);
