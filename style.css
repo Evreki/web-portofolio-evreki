@@ -216,9 +216,9 @@ filter:drop-shadow(0 26px 26px rgb(15 23 60/.34)) drop-shadow(0 0 40px rgb(56 18
 .folio-marquee{background:linear-gradient(92deg,rgb(14 116 190/.82),rgb(37 99 235/.78) 55%,rgb(30 58 138/.85));border-block:1px solid rgb(255 255 255/.4)}
 /* about portrait in a glass frame */
 .about-photo{justify-self:center;width:min(380px,100%)}
-.about-photo-btn{display:block;width:100%;padding:22px 0 0;border-radius:36px;overflow:hidden;border:1px solid var(--rim);box-shadow:var(--edge),var(--lift);
-background:linear-gradient(160deg,rgb(186 230 253/.9),rgb(96 165 250/.75) 55%,rgb(67 56 202/.7))}
-.about-photo-btn img{width:100%;height:auto;filter:drop-shadow(0 14px 18px rgb(15 23 60/.35))}
+.about-photo-btn{display:block;width:100%;padding:0;background:#000;border-radius:36px;overflow:hidden;border:1px solid var(--rim);box-shadow:var(--edge),var(--lift);
+line-height:0}
+.about-photo-btn img{width:100%;height:auto}
 /* project + certificate images */
 .card-img{height:230px}
 .card-title{padding:16px 18px 4px}.cert-issuer{padding:0 18px 18px;color:var(--muted)}
