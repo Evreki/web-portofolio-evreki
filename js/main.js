@@ -226,7 +226,7 @@
     function init() {
         const run = fn => { try { fn(); } catch (err) { console.error(err); } };
         document.documentElement.classList.add('is-ready');
-        setTimeout(() => document.getElementById('loader')?.classList.add('is-done'), 650);
+        setTimeout(() => document.getElementById('loader')?.classList.add('is-done'), 1100);
         [initReveals, initTyped, initExperience, initCarousels, initCopy, initSmall].forEach(run);
         if (window.AppTheme) run(window.AppTheme.init);
         if (window.AppMenu) run(window.AppMenu.init);
